@@ -226,6 +226,7 @@
     <string name="live_last_metro">Último metro</string>
     <string name="live_following">Partidas seguintes</string>
     <string name="live_left_ago">Partiu há %d min</string>
+    <string name="live_left_now">Partiu agora</string>
     <string name="live_minutes_unit">min</string>
     <string name="live_minutes_badge">%d min</string>
 </resources>
