@@ -29,6 +29,10 @@
     <color name="linha2">#f7941d</color>
     <color name="linha3">#a2a730</color>
 
+    <color name="live_badge_green">#2E7D32</color>
+    <color name="live_past_bg">#E3E7EE</color>
+    <color name="live_past_text">#5A6270</color>
+
     <color name="White">#FFFFFF</color>
     <color name="Ivory">#FFFFF0</color>
     <color name="LightYellow">#FFFFE0</color>

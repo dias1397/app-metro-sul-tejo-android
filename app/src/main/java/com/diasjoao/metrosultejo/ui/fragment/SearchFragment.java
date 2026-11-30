@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.ui.activity.LiveActivity;
+import com.diasjoao.metrosultejo.ui.activity.LiveV2Activity;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -134,7 +135,7 @@ public class SearchFragment extends Fragment {
     }
 
     private void performSearch() {
-        Intent intent = new Intent(requireActivity(), LiveActivity.class);
+        Intent intent = new Intent(requireActivity(), LiveV2Activity.class);
         intent.putExtra("lineId", spinnerLine.getSelectedItemPosition() + 1);
         intent.putExtra("stationId", spinnerStation.getSelectedItemPosition());
         intent.putExtra("stationName", spinnerStation.getSelectedItem().toString());

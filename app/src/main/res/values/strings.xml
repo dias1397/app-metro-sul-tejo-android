@@ -219,4 +219,13 @@
         <item>10 €</item>
         <item>15 €</item>
     </string-array>
+
+    <string name="live_line">Linha</string>
+    <string name="live_station">Estação</string>
+    <string name="live_next_metro">Próximo metro</string>
+    <string name="live_last_metro">Último metro</string>
+    <string name="live_following">Partidas seguintes</string>
+    <string name="live_left_ago">Partiu há %d min</string>
+    <string name="live_minutes_unit">min</string>
+    <string name="live_minutes_badge">%d min</string>
 </resources>

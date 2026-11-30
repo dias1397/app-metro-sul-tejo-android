@@ -23,4 +23,8 @@
 
     <color name="rowPrimary">#1E1E1E</color>
     <color name="rowAlternate">#121212</color>
+
+    <color name="live_badge_green">#2E7D32</color>
+    <color name="live_past_bg">#2A2A2D</color>
+    <color name="live_past_text">#A9B0BD</color>
 </resources>
