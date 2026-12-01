@@ -10,7 +10,7 @@ import java.util.Objects;
 public final class DeparturesUi {
 
     public static final int MAX_MINUTES_SHOWN = 60;   // badge / "min" only up to this
-    public static final int LAST_WINDOW_MINUTES = 9;  // how long "last metro" stays visible
+    public static final int LAST_WINDOW_MINUTES = 30;  // how long "last metro" stays visible
 
     public final Row last;           // already left (may be null)
     public final Row next;           // blue card (may be null)

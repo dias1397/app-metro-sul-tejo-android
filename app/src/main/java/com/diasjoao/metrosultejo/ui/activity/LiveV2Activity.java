@@ -193,6 +193,7 @@ public class LiveV2Activity extends AppCompatActivity {
     private void onSelectionChanged() {
         loadTimes();
         refresh(true);
+        animateContentIn();
     }
 
     /** Recomputes minutes from the cached times. No file reading here. */
@@ -232,6 +233,15 @@ public class LiveV2Activity extends AppCompatActivity {
             adapter.submitList(ui.following, () -> recyclerView.scrollToPosition(0));
         } else {
             adapter.submitList(ui.following);
+        }
+    }
+
+    private void animateContentIn() {
+        View[] content = {lastRow, nextCard, followingTitle, recyclerView, errorLayout};
+        for (View v : content) {
+            v.animate().cancel();
+            v.setAlpha(0f);
+            v.animate().alpha(1f).setDuration(350).start();
         }
     }
 
