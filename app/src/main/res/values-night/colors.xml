@@ -24,6 +24,9 @@
     <color name="rowPrimary">#1E1E1E</color>
     <color name="rowAlternate">#121212</color>
 
+    <color name="home_accent">#8DB8FF</color>
+    <color name="home_label">#FFB36B</color>
+
     <color name="live_badge_green">#2E7D32</color>
     <color name="live_past_bg">#2A2A2D</color>
     <color name="live_past_text">#A9B0BD</color>
