@@ -41,6 +41,14 @@ import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.TextView;
+import com.diasjoao.metrosultejo.ui.model.DeparturesUi;
+import com.diasjoao.metrosultejo.ui.model.StationSchedule;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class MainV2Activity extends AppCompatActivity {
 
     // Default selection for the next-departure card.
@@ -70,6 +78,25 @@ public class MainV2Activity extends AppCompatActivity {
     private final List<News> newsItems = new ArrayList<>();
     private NewsAdapter newsAdapter;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
+
+    private View nextRow, afterRow;
+    private TextView nextMinutesUnit, nextEmpty;
+
+    private final ExecutorService scheduleExecutor = Executors.newSingleThreadExecutor();
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable tick = new Runnable() {
+        @Override public void run() {
+            refresh();
+            // fire again at the start of the next minute
+            handler.postDelayed(this, 60_000L - (System.currentTimeMillis() % 60_000L));
+        }
+    };
+
+    private List<LocalDateTime> stationTimes = new ArrayList<>();
+    private LocalDateTime timesValidUntil = LocalDateTime.MIN;
+    private boolean loadingTimes;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -116,6 +143,11 @@ public class MainV2Activity extends AppCompatActivity {
         newsProgressBar = findViewById(R.id.news_progress_bar);
         noNewsLayout = findViewById(R.id.no_news_layout);
         adBannerView = findViewById(R.id.adView);
+
+        nextRow = findViewById(R.id.next_row);
+        afterRow = findViewById(R.id.after_row);
+        nextMinutesUnit = findViewById(R.id.next_minutes_unit);
+        nextEmpty = findViewById(R.id.next_empty);
     }
 
     private void setupWindow() {
@@ -153,14 +185,8 @@ public class MainV2Activity extends AppCompatActivity {
     }
 
     private void setupNextDepartureCard() {
-        // STEP 1: dummy data. Step 2 replaces this with the real schedule.
-        nextStation.setText("Corroios");
-        nextLine.setText("Corroios → Cacilhas");
-        nextMinutes.setText("10");
-        nextTime.setText("22:45");
-        chip1.setText("23:00");
-        chip2.setText("23:15");
-        chip3.setText("23:30");
+        nextStation.setText(StationSchedule.stationName(this, DEFAULT_LINE_INDEX, DEFAULT_STATION_INDEX));
+        nextLine.setText(getString(R.string.home_direction, StationSchedule.terminal(DEFAULT_LINE_INDEX)));
 
         nextCard.setOnClickListener(v -> {
             Intent intent = new Intent(this, LiveV2Activity.class);
@@ -268,9 +294,77 @@ public class MainV2Activity extends AppCompatActivity {
         return list;
     }
 
+    /** Runs at the start of every minute. Schedule is loaded in the background when needed. */
+    private void refresh() {
+        LocalDateTime now = LocalDateTime.now();
+        if (!now.isBefore(timesValidUntil)) {   // first run, or crossed 03:00
+            loadTimes();
+            return;
+        }
+        renderNext(DeparturesUi.from(stationTimes, now));
+    }
+
+    private void loadTimes() {
+        if (loadingTimes) return;
+        loadingTimes = true;
+        scheduleExecutor.execute(() -> {
+            StationSchedule schedule = StationSchedule.load(
+                    getApplicationContext(), DEFAULT_LINE_INDEX, DEFAULT_STATION_INDEX);
+            runOnUiThread(() -> {
+                loadingTimes = false;
+                if (isFinishing() || isDestroyed()) return;
+                stationTimes = schedule.times;
+                timesValidUntil = schedule.validUntil;
+                renderNext(DeparturesUi.from(stationTimes, LocalDateTime.now()));
+            });
+        });
+    }
+
+    private void renderNext(DeparturesUi ui) {
+        boolean hasNext = ui.next != null;
+        nextRow.setVisibility(hasNext ? View.VISIBLE : View.GONE);
+        nextEmpty.setVisibility(hasNext ? View.GONE : View.VISIBLE);
+        afterRow.setVisibility(hasNext && !ui.following.isEmpty() ? View.VISIBLE : View.GONE);
+        if (!hasNext) return;
+
+        String time = ui.next.time.format(TIME_FMT);
+        if (ui.next.showBadge()) {                      // 60-minute rule
+            nextMinutes.setText(String.valueOf(ui.next.minutes));
+            nextMinutesUnit.setVisibility(View.VISIBLE);
+            nextTime.setText(time);
+            nextTime.setVisibility(View.VISIBLE);
+        } else {                                        // too far: show only the time, big
+            nextMinutes.setText(time);
+            nextMinutesUnit.setVisibility(View.GONE);
+            nextTime.setVisibility(View.GONE);
+        }
+
+        TextView[] chips = {chip1, chip2, chip3};
+        for (int i = 0; i < chips.length; i++) {
+            if (i < ui.following.size()) {
+                chips[i].setText(ui.following.get(i).time.format(TIME_FMT));
+                chips[i].setVisibility(View.VISIBLE);
+            } else {
+                chips[i].setVisibility(View.GONE);
+            }
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        handler.post(tick);                 // refreshes now, then every minute
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        handler.removeCallbacks(tick);
+    }
     @Override
     protected void onDestroy() {
         super.onDestroy();
         executor.shutdownNow();
+        scheduleExecutor.shutdownNow();
     }
 }

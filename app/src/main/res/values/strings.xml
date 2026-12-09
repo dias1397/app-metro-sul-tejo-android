@@ -224,6 +224,8 @@
     <string name="home_after">Depois</string>
     <string name="home_view_all">Ver todas as partidas</string>
     <string name="schedule_note">Horário programado · atualiza a cada minuto</string>
+    <string name="home_no_more">Sem mais partidas hoje</string>
+    <string name="home_direction">Sentido %s</string>
 
     <string name="live_line">Linha</string>
     <string name="live_station">Estação</string>

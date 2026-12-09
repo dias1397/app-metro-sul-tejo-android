@@ -80,6 +80,7 @@
                         tools:text="Corroios → Cacilhas" />
 
                     <LinearLayout
+                        android:id="@+id/next_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -119,6 +120,18 @@
                             android:textStyle="bold"
                             tools:text="22:45" />
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/next_empty"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/home_no_more"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
 
                     <LinearLayout
                         android:id="@+id/after_row"
