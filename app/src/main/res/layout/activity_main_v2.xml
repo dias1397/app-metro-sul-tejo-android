@@ -31,7 +31,6 @@
         android:clickable="true"
         android:focusable="true"
         app:cardCornerRadius="20dp"
-        app:cardElevation="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toolbar">
@@ -46,17 +45,14 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingHorizontal="18dp"
-                android:paddingVertical="12dp">
+                android:paddingTop="16dp"
+                android:paddingBottom="12dp">
 
                 <TextView
+                    style="@style/HomeSectionLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.05"
-                    android:text="@string/home_next_metro"
-                    android:textAllCaps="true"
-                    android:textColor="@color/home_label"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:text="@string/home_next_metro" />
 
                 <TextView
                     android:id="@+id/next_station"
@@ -74,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="13sp"
-                    tools:text="Corroios → Cacilhas" />
+                    tools:text="Sentido Cacilhas" />
 
                 <LinearLayout
                     android:id="@+id/next_row"
@@ -136,7 +132,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -165,7 +162,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="@string/schedule_note"
+                    android:text="@string/home_schedule_note"
                     android:textColor="?android:attr/textColorSecondary"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -173,7 +170,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/live_past_bg" />
+                android:background="@color/home_divider" />
 
             <TextView
                 android:layout_width="match_parent"

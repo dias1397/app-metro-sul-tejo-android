@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
@@ -13,6 +14,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -195,6 +197,23 @@ public class MainV2Activity extends AppCompatActivity {
             intent.putExtra("stationId", DEFAULT_STATION_INDEX);
             startActivity(intent);
         });
+
+        // TalkBack announces "double tap to ver todas as partidas"
+        ViewCompat.replaceAccessibilityAction(nextCard,
+                AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                getString(R.string.home_view_all), null);
+
+        renderLoading();
+    }
+
+    private void renderLoading() {
+        nextRow.setVisibility(View.VISIBLE);
+        nextEmpty.setVisibility(View.GONE);
+        afterRow.setVisibility(View.GONE);
+        nextMinutes.setText(R.string.home_placeholder);
+        nextMinutesUnit.setVisibility(View.GONE);
+        nextTime.setVisibility(View.GONE);
+        nextCard.setContentDescription(describeBase());
     }
 
     private void setupNews() {
@@ -312,7 +331,12 @@ public class MainV2Activity extends AppCompatActivity {
         nextRow.setVisibility(hasNext ? View.VISIBLE : View.GONE);
         nextEmpty.setVisibility(hasNext ? View.GONE : View.VISIBLE);
         afterRow.setVisibility(hasNext && !ui.following.isEmpty() ? View.VISIBLE : View.GONE);
-        if (!hasNext) return;
+
+        if (!hasNext) {
+            nextCard.setContentDescription(
+                    describeBase() + " " + getString(R.string.home_no_more));
+            return;
+        }
 
         String time = ui.next.time.format(TIME_FMT);
         if (ui.next.showBadge()) {                      // 60-minute rule
@@ -326,15 +350,50 @@ public class MainV2Activity extends AppCompatActivity {
             nextTime.setVisibility(View.GONE);
         }
 
+        // With a large system font, three chips don't fit next to "Depois"
+        int shown = Math.min(ui.following.size(), maxChips());
         TextView[] chips = {chip1, chip2, chip3};
         for (int i = 0; i < chips.length; i++) {
-            if (i < ui.following.size()) {
+            if (i < shown) {
                 chips[i].setText(ui.following.get(i).time.format(TIME_FMT));
                 chips[i].setVisibility(View.VISIBLE);
             } else {
                 chips[i].setVisibility(View.GONE);
             }
         }
+
+        nextCard.setContentDescription(describe(ui, shown));
+    }
+
+    private int maxChips() {
+        return getResources().getConfiguration().fontScale > 1.15f ? 2 : 3;
+    }
+
+    private String describeBase() {
+        return nextStation.getText() + ", " + nextLine.getText() + ".";
+    }
+
+    private String describe(DeparturesUi ui, int shownChips) {
+        StringBuilder sb = new StringBuilder(describeBase()).append(' ');
+        String time = ui.next.time.format(TIME_FMT);
+
+        if (ui.next.showBadge()) {
+            int min = (int) ui.next.minutes;
+            sb.append(getString(R.string.home_a11y_in,
+                    getResources().getQuantityString(R.plurals.home_a11y_minutes, min, min),
+                    time));
+        } else {
+            sb.append(getString(R.string.home_a11y_at, time));
+        }
+
+        if (shownChips > 0) {
+            List<String> after = new ArrayList<>();
+            for (int i = 0; i < shownChips; i++) {
+                after.add(ui.following.get(i).time.format(TIME_FMT));
+            }
+            sb.append(' ').append(getString(R.string.home_a11y_after, TextUtils.join(", ", after)));
+        }
+        return sb.toString();
     }
 
     @Override

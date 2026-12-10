@@ -227,6 +227,18 @@
     <string name="home_no_more">Sem mais partidas hoje</string>
     <string name="home_direction">Sentido %s</string>
 
+    <string name="home_placeholder">--</string>
+    <string name="home_schedule_note">Horário programado</string>
+
+    <string name="home_a11y_in">Próximo metro dentro de %1$s, às %2$s.</string>
+    <string name="home_a11y_at">Próximo metro às %1$s.</string>
+    <string name="home_a11y_after">Depois, às %1$s.</string>
+
+    <plurals name="home_a11y_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+
     <string name="live_line">Linha</string>
     <string name="live_station">Estação</string>
     <string name="live_next_metro">Próximo metro</string>
