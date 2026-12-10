@@ -192,12 +192,12 @@
     <!-- Shortcuts (fixed, compact) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/buttons_card"
+        style="@style/HomeCard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="12dp"
         app:cardCornerRadius="16dp"
-        app:cardElevation="2dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/next_card">
@@ -207,92 +207,56 @@
             android:layout_height="wrap_content"
             android:baselineAligned="false"
             android:orientation="horizontal"
-            android:paddingVertical="8dp">
+            android:padding="4dp">
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:id="@+id/lines_button"
+                style="@style/HomeShortcutItem">
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/lines_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/bus_icon_description"
-                    app:backgroundTint="?attr/colorPrimary"
-                    app:fabSize="mini"
-                    app:srcCompat="@drawable/ic_bus"
-                    app:tint="?attr/colorOnPrimary" />
+                <ImageView
+                    style="@style/HomeShortcutIcon"
+                    android:src="@drawable/ic_bus" />
 
-                <com.google.android.material.textview.MaterialTextView
+                <TextView
                     style="@style/HomeShortcutLabel"
                     android:text="@string/lines" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:id="@+id/schedule_button"
+                style="@style/HomeShortcutItem">
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/schedule_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/clock_icon_description"
-                    app:backgroundTint="?attr/colorPrimary"
-                    app:fabSize="mini"
-                    app:srcCompat="@drawable/ic_clock"
-                    app:tint="?attr/colorOnPrimary" />
+                <ImageView
+                    style="@style/HomeShortcutIcon"
+                    android:src="@drawable/ic_clock" />
 
-                <com.google.android.material.textview.MaterialTextView
+                <TextView
                     style="@style/HomeShortcutLabel"
                     android:text="@string/schedule" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:id="@+id/map_button"
+                style="@style/HomeShortcutItem">
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/map_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/map_icon_description"
-                    app:backgroundTint="?attr/colorPrimary"
-                    app:fabSize="mini"
-                    app:srcCompat="@drawable/ic_map"
-                    app:tint="?attr/colorOnPrimary" />
+                <ImageView
+                    style="@style/HomeShortcutIcon"
+                    android:src="@drawable/ic_map" />
 
-                <com.google.android.material.textview.MaterialTextView
+                <TextView
                     style="@style/HomeShortcutLabel"
                     android:text="@string/map" />
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:id="@+id/tariffs_button"
+                style="@style/HomeShortcutItem">
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/tariffs_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/euro_icon_description"
-                    app:backgroundTint="?attr/colorPrimary"
-                    app:fabSize="mini"
-                    app:srcCompat="@drawable/ic_euro"
-                    app:tint="?attr/colorOnPrimary" />
+                <ImageView
+                    style="@style/HomeShortcutIcon"
+                    android:src="@drawable/ic_euro" />
 
-                <com.google.android.material.textview.MaterialTextView
+                <TextView
                     style="@style/HomeShortcutLabel"
                     android:text="@string/tariffs" />
             </LinearLayout>
