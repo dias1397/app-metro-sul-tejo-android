@@ -24,8 +24,14 @@
     <color name="rowPrimary">#1E1E1E</color>
     <color name="rowAlternate">#121212</color>
 
-    <color name="home_accent">#8DB8FF</color>
-    <color name="home_label">#FFB36B</color>
+    <color name="home_window_bg">#0F0F0F</color>
+    <color name="home_card_bg">#1E1E1E</color>
+    <color name="home_label">#FFB067</color>
+    <color name="home_accent">#8AB4FF</color>
+    <color name="home_chip_bg">#2A2A2A</color>
+    <color name="home_divider">#2E2E2E</color>
+    <color name="home_card_stroke">#2E2E2E</color>
+    <color name="home_shortcut_bg">#005DAA</color>
 
     <color name="live_badge_green">#2E7D32</color>
     <color name="live_past_bg">#2A2A2D</color>

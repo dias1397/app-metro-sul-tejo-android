@@ -7,14 +7,12 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
-import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -27,7 +25,6 @@ import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.navigation.NavigationView;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -43,6 +40,7 @@ import java.util.concurrent.Executors;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.view.ViewGroup;
 import android.widget.TextView;
 import com.diasjoao.metrosultejo.ui.model.DeparturesUi;
 import com.diasjoao.metrosultejo.ui.model.StationSchedule;
@@ -63,8 +61,6 @@ public class MainV2Activity extends AppCompatActivity {
 
     private enum NewsState { LOADING, CONTENT, ERROR }
 
-    private DrawerLayout drawerLayout;
-    private NavigationView navigationView;
     private MaterialToolbar toolbar;
 
     private MaterialCardView nextCard;
@@ -107,13 +103,11 @@ public class MainV2Activity extends AppCompatActivity {
 
         initViews();
         setupWindow();
-        setupDrawer();
+        setupToolbar();
         setupShortcuts();
         setupNextDepartureCard();
         setupNews();
         setupAds();
-        setupBackNavigation();
-
         loadNews();
     }
 
@@ -126,8 +120,6 @@ public class MainV2Activity extends AppCompatActivity {
     }
 
     private void initViews() {
-        drawerLayout = findViewById(R.id.drawer_layout);
-        navigationView = findViewById(R.id.nav_view);
         toolbar = findViewById(R.id.toolbar);
 
         nextCard = findViewById(R.id.next_card);
@@ -151,29 +143,38 @@ public class MainV2Activity extends AppCompatActivity {
     }
 
     private void setupWindow() {
+        final int toolbarBaseHeight = toolbar.getLayoutParams().height;   // actionBarSize in px
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+
+            // The toolbar grows to sit behind the status bar, so the blue goes edge to edge
+            ViewGroup.LayoutParams lp = toolbar.getLayoutParams();
+            lp.height = toolbarBaseHeight + bars.top;
+            toolbar.setLayoutParams(lp);
+            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
+
+            // Content only needs the bottom inset (keeps the ad above the nav bar)
+            v.setPadding(0, 0, 0, bars.bottom);
             return insets;
         });
-        getWindow().setStatusBarColor(getResources().getColor(R.color.colorPrimaryVariant, null));
+
+        // White status-bar icons over the blue bar, in both themes
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
     }
 
-    private void setupDrawer() {
-        setSupportActionBar(toolbar);
-        toolbar.setNavigationIcon(R.drawable.ic_menu);
-        toolbar.setNavigationOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
-
-        navigationView.setNavigationItemSelectedListener(item -> {
+    private void setupToolbar() {
+        toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_lines) openLines();
-            else if (id == R.id.nav_schedule) openSchedule();
-            else if (id == R.id.nav_map) openMap();
-            else if (id == R.id.nav_fares) openTariffs();
-            else if (id == R.id.nav_settings) open(SettingsActivity.class);
-            else if (id == R.id.nav_about) open(AboutActivity.class);
-            drawerLayout.closeDrawer(GravityCompat.START);
-            return true;
+            if (id == R.id.action_settings) {
+                open(SettingsActivity.class);
+                return true;
+            } else if (id == R.id.action_about) {
+                open(AboutActivity.class);
+                return true;
+            }
+            return false;
         });
     }
 
@@ -206,20 +207,6 @@ public class MainV2Activity extends AppCompatActivity {
     private void setupAds() {
         MobileAds.initialize(this, status -> { });
         adBannerView.loadAd(new AdRequest.Builder().build());
-    }
-
-    private void setupBackNavigation() {
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    drawerLayout.closeDrawer(GravityCompat.START);
-                } else {
-                    setEnabled(false);
-                    getOnBackPressedDispatcher().onBackPressed();
-                }
-            }
-        });
     }
 
     // ---------- navigation ----------

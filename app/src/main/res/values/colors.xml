@@ -29,8 +29,14 @@
     <color name="linha2">#f7941d</color>
     <color name="linha3">#a2a730</color>
 
-    <color name="home_accent">#1F4E9C</color>
-    <color name="home_label">#A9520A</color>
+    <color name="home_window_bg">#EEF1F6</color>
+    <color name="home_card_bg">#FFFFFF</color>
+    <color name="home_label">#B05A0F</color>
+    <color name="home_accent">#005DAA</color>
+    <color name="home_chip_bg">#E6EAF0</color>
+    <color name="home_divider">#E3E7EE</color>
+    <color name="home_card_stroke">#00000000</color>
+    <color name="home_shortcut_bg">#005DAA</color>
 
     <color name="live_badge_green">#2E7D32</color>
     <color name="live_past_bg">#E3E7EE</color>
