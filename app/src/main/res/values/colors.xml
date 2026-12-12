@@ -47,6 +47,7 @@
     <color name="tariff_free_fg">#1B5E20</color>
     <color name="tariff_on_primary_variant">#D9FFFFFF</color>
     <color name="tariff_badge_bg">#33FFFFFF</color>
+    <color name="tariff_row_divider">#C7CFDA</color>
 
     <color name="White">#FFFFFF</color>
     <color name="Ivory">#FFFFF0</color>

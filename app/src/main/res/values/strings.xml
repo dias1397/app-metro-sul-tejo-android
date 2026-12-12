@@ -220,6 +220,14 @@
         <item>15 €</item>
     </string-array>
 
+    <string name="tariffs_v2_title">Tarifários</string>
+    <string name="tariffs_v2_filter_all">Todos</string>
+    <string name="tariffs_v2_filter_tickets">Bilhetes</string>
+    <string name="tariffs_v2_filter_passes">Passes</string>
+    <string name="tariffs_v2_filter_complements">Complementos</string>
+    <string name="tariffs_v2_filter_navegante">Navegante</string>
+    <string name="tariffs_v2_free">Gratuito</string>
+
     <string name="home_next_metro">Próximo metro</string>
     <string name="home_after">Depois</string>
     <string name="home_view_all">Ver todas as partidas</string>

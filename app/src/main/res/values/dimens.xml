@@ -12,6 +12,7 @@
     <dimen name="tariff_card_padding">16dp</dimen>
     <dimen name="tariff_hero_padding">20dp</dimen>
     <dimen name="tariff_row_height">48dp</dimen>
+    <dimen name="tariff_row_divider_height">1dp</dimen>
     <dimen name="tariff_chip_height">40dp</dimen>
     <dimen name="tariff_icon_size">20dp</dimen>
     <dimen name="tariff_section_icon_size">22dp</dimen>

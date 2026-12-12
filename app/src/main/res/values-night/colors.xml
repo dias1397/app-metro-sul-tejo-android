@@ -40,4 +40,5 @@
     <color name="tariff_overline">@color/home_label</color>
     <color name="tariff_free_bg">#1F3322</color>
     <color name="tariff_free_fg">#8FD19A</color>
+    <color name="tariff_row_divider">#5A606B</color>
 </resources>
