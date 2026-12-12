@@ -235,7 +235,7 @@ public class MainV2Activity extends AppCompatActivity {
     }
 
     private void openLines() { open(LinesV2Activity.class); }
-    private void openMap() { open(MapActivity.class); }
+    private void openMap() { open(MapV2Activity.class); }
     private void openTariffs() { open(TariffsV2Activity.class); }
 
     private void openSchedule() {

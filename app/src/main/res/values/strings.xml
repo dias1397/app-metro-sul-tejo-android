@@ -21,6 +21,16 @@
     <string name="lines">Linhas</string>
     <string name="schedule">Horários</string>
     <string name="map">Mapa</string>
+    <string name="map_v2_all_lines">Todas</string>
+    <string name="map_v2_view_station">Ver estação</string>
+    <string name="map_v2_dismiss_station_card">Puxe para baixo para fechar os detalhes da estação</string>
+    <string name="map_v2_attribution">© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</string>
+    <string name="map_v2_attribution_description">Mapa por OpenFreeMap e OpenMapTiles, com dados de OpenStreetMap</string>
+    <string name="map_v2_loading">A carregar mapa…</string>
+    <string name="map_v2_error">Não foi possível carregar o mapa. Verifique a ligação à internet.</string>
+    <string name="map_v2_zoom_in">Aumentar zoom</string>
+    <string name="map_v2_zoom_out">Diminuir zoom</string>
+    <string name="map_v2_center_map">Centrar em Cova da Piedade</string>
     <string name="tariffs">Tarifas</string>
     <string name="news">Notícias</string>
     <string name="news_detail_title">Notícia</string>
