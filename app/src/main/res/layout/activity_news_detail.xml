@@ -60,31 +60,58 @@
                 app:strokeWidth="1dp">
 
                 <LinearLayout
+                    android:id="@+id/newsDetailDateRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="18dp">
 
-                    <TextView
-                        android:id="@+id/newsDetailDate"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/ic_clock"
-                        android:drawablePadding="6dp"
-                        android:drawableTint="?android:attr/textColorSecondary"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:textSize="12sp"
-                        tools:text="13 de Novembro de 2026 · 12:13" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/newsDetailTitle"
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="?android:attr/textColorSecondary" />
+
+                        <TextView
+                            android:id="@+id/newsDetailDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:gravity="center_vertical"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:textSize="14sp"
+                            tools:text="13 de Novembro de 2026 · 12:13" />
+                    </LinearLayout>
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textColor="?android:attr/textColorPrimary"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        tools:text="MTS confrontada com novo pré-aviso de greve do SMAQ" />
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="3dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/colorSecondary" />
+
+                        <TextView
+                            android:id="@+id/newsDetailTitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            tools:text="MTS confrontada com novo pré-aviso de greve do SMAQ" />
+                    </LinearLayout>
 
                     <ProgressBar
                         android:id="@+id/newsDetailProgress"

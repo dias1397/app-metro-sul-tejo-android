@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.text.HtmlCompat;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
@@ -51,6 +52,7 @@ public class NewsDetailActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_news_detail);
 
         newsUrl = getIntent().getStringExtra("NEWS_URL");
@@ -68,14 +70,23 @@ public class NewsDetailActivity extends AppCompatActivity {
     }
 
     private void setupSystemBars() {
-        EdgeToEdge.enable(this);
-        View root = findViewById(R.id.newsDetailRoot);
-        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+        MaterialToolbar toolbar = findViewById(R.id.newsDetailToolbar);
+        int toolbarBaseHeight = toolbar.getLayoutParams().height;
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.newsDetailRoot), (root, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+
+            ViewGroup.LayoutParams layoutParams = toolbar.getLayoutParams();
+            layoutParams.height = toolbarBaseHeight + systemBars.top;
+            toolbar.setLayoutParams(layoutParams);
+            toolbar.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+
+            root.setPadding(0, 0, 0, systemBars.bottom);
             return insets;
         });
-        getWindow().setStatusBarColor(getResources().getColor(R.color.colorPrimaryVariant, null));
+
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
     }
 
     private void setupToolbar() {
@@ -103,13 +114,14 @@ public class NewsDetailActivity extends AppCompatActivity {
     private void setupArticleHeader() {
         TextView titleView = findViewById(R.id.newsDetailTitle);
         TextView dateView = findViewById(R.id.newsDetailDate);
+        View dateRow = findViewById(R.id.newsDetailDateRow);
         ImageView imageView = findViewById(R.id.newsDetailImage);
 
         titleView.setText(newsTitle);
 
         String date = getIntent().getStringExtra("NEWS_DATE");
         if (TextUtils.isEmpty(date)) {
-            dateView.setVisibility(View.GONE);
+            dateRow.setVisibility(View.GONE);
         } else {
             dateView.setText(date);
         }
