@@ -118,7 +118,7 @@
                                 android:layout_height="20dp"
                                 android:contentDescription="@string/map_icon_description"
                                 android:src="@drawable/ic_location_pin"
-                                android:tint="?attr/colorOnSurface" />
+                                app:tint="?attr/colorOnSurface" />
 
                             <TextView
                                 android:layout_width="0dp"
@@ -135,7 +135,7 @@
                                 android:layout_height="18dp"
                                 android:contentDescription="@string/station_open_description"
                                 android:src="@drawable/ic_chevron_right"
-                                android:tint="?android:attr/textColorSecondary" />
+                                app:tint="?android:attr/textColorSecondary" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
