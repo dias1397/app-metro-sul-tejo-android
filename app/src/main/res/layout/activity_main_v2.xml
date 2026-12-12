@@ -18,9 +18,8 @@
         app:layout_constraintTop_toTopOf="parent"
         app:menu="@menu/menu_home"
         app:title="@string/app_name"
-        app:titleTextAppearance="@style/HomeToolbarTitle"
-        app:titleTextColor="?attr/colorOnPrimary"
-        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"/>
+        app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline5"
+        app:titleTextColor="?attr/colorOnPrimary"/>
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/next_card"

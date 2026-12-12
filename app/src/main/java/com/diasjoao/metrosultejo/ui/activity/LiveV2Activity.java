@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
@@ -70,6 +71,8 @@ public class LiveV2Activity extends AppCompatActivity {
     private List<LocalDateTime> stationTimes = new ArrayList<>();
     private LocalDateTime timesValidUntil = LocalDateTime.MIN;
 
+    private MaterialToolbar toolbar;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -91,6 +94,7 @@ public class LiveV2Activity extends AppCompatActivity {
     // ---------- setup ----------
 
     private void initViews() {
+        toolbar = findViewById(R.id.toolbar);
         dropdownLine = findViewById(R.id.dropdown_line);
         dropdownStation = findViewById(R.id.dropdown_station);
         lastRow = findViewById(R.id.last_row);
@@ -106,15 +110,22 @@ public class LiveV2Activity extends AppCompatActivity {
     }
 
     private void setupWindow() {
+        final int toolbarBaseHeight = toolbar.getLayoutParams().height;   // actionBarSize in px
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+
+            // The toolbar grows to sit behind the status bar, so the blue goes edge to edge
+            ViewGroup.LayoutParams lp = toolbar.getLayoutParams();
+            lp.height = toolbarBaseHeight + bars.top;
+            toolbar.setLayoutParams(lp);
+            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
+
+            // Content only needs the bottom inset (keeps the ad above the nav bar)
+            v.setPadding(0, 0, 0, bars.bottom);
             return insets;
         });
-        getWindow().setStatusBarColor(getResources().getColor(R.color.colorPrimaryVariant, null));
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
     }
 
