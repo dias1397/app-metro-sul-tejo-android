@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.model.TariffCategory;
 import com.diasjoao.metrosultejo.model.TariffV2;
-import com.diasjoao.metrosultejo.ui.activity.TariffActivity;
+import com.diasjoao.metrosultejo.ui.activity.TariffDetailV2Activity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -101,9 +101,8 @@ public class TariffV2Adapter extends RecyclerView.Adapter<TariffV2Adapter.GroupV
             price.setVisibility(isFree ? View.GONE : View.VISIBLE);
             freeBadge.setVisibility(isFree ? View.VISIBLE : View.GONE);
             row.setOnClickListener(v -> {
-                Intent intent = new Intent(context, TariffActivity.class);
-                intent.putExtra("TARIFF_NAME", tariff.getTitle());
-                intent.putExtra("TARIFF_ID", tariff.getSourceIndex());
+                Intent intent = new Intent(context, TariffDetailV2Activity.class);
+                intent.putExtra(TariffDetailV2Activity.EXTRA_TARIFF_INDEX, tariff.getSourceIndex());
                 context.startActivity(intent);
             });
             holder.rows.addView(row);

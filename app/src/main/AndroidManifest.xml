@@ -55,6 +55,9 @@
             android:name=".ui.activity.TariffActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activity.TariffDetailV2Activity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activity.NewsActivity"
             android:exported="false" />
         <activity
