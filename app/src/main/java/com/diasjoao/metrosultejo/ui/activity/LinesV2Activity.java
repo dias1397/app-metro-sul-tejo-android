@@ -2,6 +2,8 @@ package com.diasjoao.metrosultejo.ui.activity;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,15 +24,13 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.button.MaterialButtonToggleGroup;
-import com.google.android.material.card.MaterialCardView;
 
-public class RedesignedLinesActivity extends AppCompatActivity {
+public class LinesV2Activity extends AppCompatActivity {
 
     private static final int[][] LINE_STATION_RESOURCES = {
-            {R.array.line_11_stations, R.array.line_12_stations},
-            {R.array.line_21_stations, R.array.line_22_stations},
-            {R.array.line_31_stations, R.array.line_32_stations}
+            {R.array.line_11_stations},
+            {R.array.line_21_stations},
+            {R.array.line_31_stations}
     };
     private static final int[] LINE_COLORS = {
             R.color.linha1, R.color.linha2, R.color.linha3
@@ -38,28 +38,19 @@ public class RedesignedLinesActivity extends AppCompatActivity {
     private static final int[] LINE_BUTTON_IDS = {
             R.id.line_one, R.id.line_two, R.id.line_three
     };
-    private static final int[] DIRECTION_BUTTON_IDS = {
-            R.id.direction_forward, R.id.direction_reverse
-    };
-
-    private MaterialButtonToggleGroup lineSelector;
-    private MaterialButtonToggleGroup directionSelector;
-    private MaterialButton forwardButton;
-    private MaterialButton reverseButton;
-    private MaterialCardView routeCard;
+    private View routeLineAccent;
     private TextView routeTitle;
     private TextView stationCount;
     private RecyclerView stationsList;
     private StationAdapter stationAdapter;
 
     private int selectedLine;
-    private int selectedDirection;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_redesigned_lines);
+        setContentView(R.layout.activity_lines_v2);
 
         initViews();
         setupWindow();
@@ -70,11 +61,7 @@ public class RedesignedLinesActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        lineSelector = findViewById(R.id.line_selector);
-        directionSelector = findViewById(R.id.direction_selector);
-        forwardButton = findViewById(R.id.direction_forward);
-        reverseButton = findViewById(R.id.direction_reverse);
-        routeCard = findViewById(R.id.route_card);
+        routeLineAccent = findViewById(R.id.route_line_accent);
         routeTitle = findViewById(R.id.route_title);
         stationCount = findViewById(R.id.station_count);
         stationsList = findViewById(R.id.stations_list);
@@ -96,28 +83,14 @@ public class RedesignedLinesActivity extends AppCompatActivity {
 
     private void setupSelectors() {
         selectedLine = Math.max(0, Math.min(getIntent().getIntExtra("lineId", 0), 2));
-        selectedDirection = 0;
-        lineSelector.check(LINE_BUTTON_IDS[selectedLine]);
-        directionSelector.check(DIRECTION_BUTTON_IDS[selectedDirection]);
-
-        lineSelector.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if (!isChecked) return;
-            selectedLine = lineIndexForButton(checkedId);
-            updateLine();
-        });
-        directionSelector.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if (!isChecked) return;
-            selectedDirection = checkedId == R.id.direction_reverse ? 1 : 0;
-            updateLine();
-        });
-        updateLine();
-    }
-
-    private int lineIndexForButton(int buttonId) {
         for (int i = 0; i < LINE_BUTTON_IDS.length; i++) {
-            if (LINE_BUTTON_IDS[i] == buttonId) return i;
+            final int lineIndex = i;
+            findViewById(LINE_BUTTON_IDS[i]).setOnClickListener(v -> {
+                selectedLine = lineIndex;
+                updateLine();
+            });
         }
-        return 0;
+        updateLine();
     }
 
     private void setupStations() {
@@ -130,36 +103,26 @@ public class RedesignedLinesActivity extends AppCompatActivity {
         int color = getColor(LINE_COLORS[selectedLine]);
         for (int i = 0; i < LINE_BUTTON_IDS.length; i++) {
             MaterialButton button = findViewById(LINE_BUTTON_IDS[i]);
+            button.setInsetTop(0);
+            button.setInsetBottom(0);
             boolean selected = i == selectedLine;
             button.setBackgroundTintList(ColorStateList.valueOf(
                     selected ? color : getColor(R.color.colorSurface)));
-            button.setTextColor(getColor(selected ? R.color.colorOnPrimary : R.color.colorOnSurface));
+            button.setTextColor(getColor(selected ? R.color.colorOnPrimary : R.color.line_chip_text));
+            button.setStrokeColor(ColorStateList.valueOf(getColor(R.color.line_chip_border)));
+            button.setIconTint(ColorStateList.valueOf(getColor(LINE_COLORS[i])));
+            button.setElevation(getResources().getDimension(R.dimen.line_chip_elevation));
         }
 
-        String[] stations = getResources().getStringArray(
-                LINE_STATION_RESOURCES[selectedLine][selectedDirection]);
+        String[] stations = getResources().getStringArray(LINE_STATION_RESOURCES[selectedLine][0]);
         String origin = stations[0];
         String destination = stations[stations.length - 1];
-        forwardButton.setText(selectedDirection == 0 ? origin + "  →  " + destination
-                : getForwardRoute()[0] + "  →  " + getForwardRoute()[1]);
-        reverseButton.setText(selectedDirection == 1 ? origin + "  →  " + destination
-                : getReverseRoute()[0] + "  →  " + getReverseRoute()[1]);
 
-        routeCard.setStrokeColor(color);
+        routeLineAccent.setBackgroundColor(color);
         routeTitle.setText(getString(R.string.redesigned_route, origin, destination));
         stationCount.setText(getResources().getQuantityString(
                 R.plurals.redesigned_station_count, stations.length, stations.length));
-        stationAdapter.submit(stations, color, selectedLine * 2 + selectedDirection + 1);
-    }
-
-    private String[] getForwardRoute() {
-        String[] stations = getResources().getStringArray(LINE_STATION_RESOURCES[selectedLine][0]);
-        return new String[]{stations[0], stations[stations.length - 1]};
-    }
-
-    private String[] getReverseRoute() {
-        String[] stations = getResources().getStringArray(LINE_STATION_RESOURCES[selectedLine][1]);
-        return new String[]{stations[0], stations[stations.length - 1]};
+        stationAdapter.submit(stations, color, selectedLine * 2 + 1);
     }
 
     private final class StationAdapter extends RecyclerView.Adapter<StationViewHolder> {
@@ -186,13 +149,28 @@ public class RedesignedLinesActivity extends AppCompatActivity {
         public void onBindViewHolder(@NonNull StationViewHolder holder, int position) {
             String station = stations[position];
             holder.name.setText(station);
-            holder.connector.setBackgroundColor(lineColor);
-            holder.dot.setBackgroundTintList(ColorStateList.valueOf(lineColor));
-            holder.connector.setVisibility(position == stations.length - 1 ? View.INVISIBLE : View.VISIBLE);
+            boolean isFirst = position == 0;
+            boolean isLast = position == stations.length - 1;
+            holder.connectorBefore.setBackgroundColor(lineColor);
+            holder.connectorAfter.setBackgroundColor(lineColor);
+            holder.connectorBefore.setVisibility(isFirst ? View.INVISIBLE : View.VISIBLE);
+            holder.connectorAfter.setVisibility(isLast ? View.INVISIBLE : View.VISIBLE);
+
+            int dotSize = dp(isFirst || isLast ? 18 : 14);
+            ViewGroup.LayoutParams dotLayout = holder.dot.getLayoutParams();
+            dotLayout.width = dotSize;
+            dotLayout.height = dotSize;
+            holder.dot.setLayoutParams(dotLayout);
+
+            GradientDrawable dotDrawable = new GradientDrawable();
+            dotDrawable.setShape(GradientDrawable.OVAL);
+            dotDrawable.setColor(Color.WHITE);
+            dotDrawable.setStroke(dp(isFirst || isLast ? 3 : 2), lineColor);
+            holder.dot.setBackground(dotDrawable);
             holder.itemView.setOnClickListener(v -> {
                 int clickedPosition = holder.getBindingAdapterPosition();
                 if (clickedPosition == RecyclerView.NO_POSITION) return;
-                Intent intent = new Intent(RedesignedLinesActivity.this, StationActivity.class);
+                Intent intent = new Intent(LinesV2Activity.this, StationActivity.class);
                 intent.putExtra(StationActivity.EXTRA_LINE_ID, lineId);
                 intent.putExtra(StationActivity.EXTRA_STATION_ID, clickedPosition);
                 startActivity(intent);
@@ -203,17 +181,23 @@ public class RedesignedLinesActivity extends AppCompatActivity {
         public int getItemCount() {
             return stations.length;
         }
+
+        private int dp(int value) {
+            return Math.round(value * getResources().getDisplayMetrics().density);
+        }
     }
 
     private static final class StationViewHolder extends RecyclerView.ViewHolder {
         final TextView name;
-        final View connector;
+        final View connectorBefore;
+        final View connectorAfter;
         final View dot;
 
         StationViewHolder(@NonNull View itemView) {
             super(itemView);
             name = itemView.findViewById(R.id.station_name);
-            connector = itemView.findViewById(R.id.station_connector);
+            connectorBefore = itemView.findViewById(R.id.station_connector_before);
+            connectorAfter = itemView.findViewById(R.id.station_connector_after);
             dot = itemView.findViewById(R.id.station_dot);
         }
     }

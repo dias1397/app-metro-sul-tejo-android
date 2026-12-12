@@ -32,6 +32,8 @@
     <color name="home_divider">#2E2E2E</color>
     <color name="home_card_stroke">#2E2E2E</color>
     <color name="home_shortcut_bg">#005DAA</color>
+    <color name="line_chip_border">#454B55</color>
+    <color name="line_chip_text">#E0E0E0</color>
 
     <color name="live_badge_green">#2E7D32</color>
     <color name="live_past_bg">#2A2A2D</color>
