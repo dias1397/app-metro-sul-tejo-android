@@ -40,9 +40,7 @@
                 app:cornerRadius="26dp"
                 app:icon="@drawable/bg_line_chip_dot"
                 app:iconGravity="textStart"
-                app:iconPadding="6dp"
-                app:strokeColor="@color/line_chip_border"
-                app:strokeWidth="1dp" />
+                app:iconPadding="6dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/line_two"
@@ -57,9 +55,7 @@
                 app:cornerRadius="26dp"
                 app:icon="@drawable/bg_line_chip_dot"
                 app:iconGravity="textStart"
-                app:iconPadding="6dp"
-                app:strokeColor="@color/line_chip_border"
-                app:strokeWidth="1dp" />
+                app:iconPadding="6dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/line_three"
@@ -73,9 +69,7 @@
                 app:cornerRadius="26dp"
                 app:icon="@drawable/bg_line_chip_dot"
                 app:iconGravity="textStart"
-                app:iconPadding="6dp"
-                app:strokeColor="@color/line_chip_border"
-                app:strokeWidth="1dp" />
+                app:iconPadding="6dp" />
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView

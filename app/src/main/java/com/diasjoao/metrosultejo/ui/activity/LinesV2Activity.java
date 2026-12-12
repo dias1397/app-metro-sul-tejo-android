@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,6 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,6 +27,11 @@ import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public class LinesV2Activity extends AppCompatActivity {
 
     private static final int[][] LINE_STATION_RESOURCES = {
@@ -32,8 +39,17 @@ public class LinesV2Activity extends AppCompatActivity {
             {R.array.line_21_stations},
             {R.array.line_31_stations}
     };
+    private static final int[] ALL_LINE_STATION_RESOURCES = {
+            R.array.line_11_stations, R.array.line_12_stations,
+            R.array.line_21_stations, R.array.line_22_stations,
+            R.array.line_31_stations, R.array.line_32_stations
+    };
     private static final int[] LINE_COLORS = {
             R.color.linha1, R.color.linha2, R.color.linha3
+    };
+    private static final int[] ALL_LINE_COLORS = {
+            R.color.linha1, R.color.linha1, R.color.linha2,
+            R.color.linha2, R.color.linha3, R.color.linha3
     };
     private static final int[] LINE_BUTTON_IDS = {
             R.id.line_one, R.id.line_two, R.id.line_three
@@ -68,11 +84,21 @@ public class LinesV2Activity extends AppCompatActivity {
     }
 
     private void setupWindow() {
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        int toolbarBaseHeight = toolbar.getLayoutParams().height;
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+
+            ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
+            toolbarParams.height = toolbarBaseHeight + bars.top;
+            toolbar.setLayoutParams(toolbarParams);
+            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
+
+            view.setPadding(0, 0, 0, bars.bottom);
             return insets;
         });
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
     }
 
     private void setupToolbar() {
@@ -155,6 +181,7 @@ public class LinesV2Activity extends AppCompatActivity {
             holder.connectorAfter.setBackgroundColor(lineColor);
             holder.connectorBefore.setVisibility(isFirst ? View.INVISIBLE : View.VISIBLE);
             holder.connectorAfter.setVisibility(isLast ? View.INVISIBLE : View.VISIBLE);
+            holder.separator.setVisibility(isLast ? View.INVISIBLE : View.VISIBLE);
 
             int dotSize = dp(isFirst || isLast ? 18 : 14);
             ViewGroup.LayoutParams dotLayout = holder.dot.getLayoutParams();
@@ -167,6 +194,7 @@ public class LinesV2Activity extends AppCompatActivity {
             dotDrawable.setColor(Color.WHITE);
             dotDrawable.setStroke(dp(isFirst || isLast ? 3 : 2), lineColor);
             holder.dot.setBackground(dotDrawable);
+            bindInterchangeMarkers(holder.interchanges, station, lineColor);
             holder.itemView.setOnClickListener(v -> {
                 int clickedPosition = holder.getBindingAdapterPosition();
                 if (clickedPosition == RecyclerView.NO_POSITION) return;
@@ -185,6 +213,51 @@ public class LinesV2Activity extends AppCompatActivity {
         private int dp(int value) {
             return Math.round(value * getResources().getDisplayMetrics().density);
         }
+
+        private void bindInterchangeMarkers(ViewGroup container, String station, int activeLineColor) {
+            container.removeAllViews();
+            List<Integer> interchangeColors = new ArrayList<>();
+            String canonicalName = canonicalStationName(station);
+
+            for (int i = 0; i < ALL_LINE_STATION_RESOURCES.length; i++) {
+                int candidateColor = getColor(ALL_LINE_COLORS[i]);
+                if (candidateColor == activeLineColor || interchangeColors.contains(candidateColor)) continue;
+
+                String[] lineStations = getResources().getStringArray(ALL_LINE_STATION_RESOURCES[i]);
+                for (String lineStation : lineStations) {
+                    if (canonicalName.equals(canonicalStationName(lineStation))) {
+                        interchangeColors.add(candidateColor);
+                        break;
+                    }
+                }
+            }
+
+            for (int interchangeColor : interchangeColors) {
+                View marker = new View(container.getContext());
+                GradientDrawable markerDrawable = new GradientDrawable();
+                markerDrawable.setShape(GradientDrawable.OVAL);
+                markerDrawable.setColor(interchangeColor);
+                marker.setBackground(markerDrawable);
+
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(7), dp(7));
+                params.setMarginEnd(dp(3));
+                container.addView(marker, params);
+            }
+            container.setVisibility(interchangeColors.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+
+        private String canonicalStationName(String station) {
+            String normalized = Normalizer.normalize(station, Normalizer.Form.NFD)
+                    .replaceAll("\\p{M}", "")
+                    .toLowerCase(Locale.ROOT)
+                    .replaceAll("[^a-z0-9]", "");
+            return switch (normalized) {
+                case "stamaro" -> "santoamaro";
+                case "sjoaobaptista" -> "saojoaobatista";
+                case "montedecaparica" -> "montedacaparica";
+                default -> normalized;
+            };
+        }
     }
 
     private static final class StationViewHolder extends RecyclerView.ViewHolder {
@@ -192,6 +265,8 @@ public class LinesV2Activity extends AppCompatActivity {
         final View connectorBefore;
         final View connectorAfter;
         final View dot;
+        final ViewGroup interchanges;
+        final View separator;
 
         StationViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -199,6 +274,8 @@ public class LinesV2Activity extends AppCompatActivity {
             connectorBefore = itemView.findViewById(R.id.station_connector_before);
             connectorAfter = itemView.findViewById(R.id.station_connector_after);
             dot = itemView.findViewById(R.id.station_dot);
+            interchanges = itemView.findViewById(R.id.station_interchanges);
+            separator = itemView.findViewById(R.id.station_separator);
         }
     }
 }
