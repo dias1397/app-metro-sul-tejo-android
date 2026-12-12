@@ -170,7 +170,7 @@ public class MainV2Activity extends AppCompatActivity {
         toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
             if (id == R.id.action_settings) {
-                open(SettingsActivity.class);
+                open(SettingsV2Activity.class);
                 return true;
             } else if (id == R.id.action_about) {
                 open(AboutActivity.class);

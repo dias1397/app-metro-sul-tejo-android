@@ -40,6 +40,19 @@
     <string name="news_detail_load_error">Não foi possível carregar esta notícia.</string>
     <string name="news_detail_image_description">Imagem da notícia</string>
     <string name="settings">Definições</string>
+    <string name="settings_v2_opinion">Opinião</string>
+    <string name="settings_v2_theme_system">Sistema</string>
+    <string name="settings_v2_theme_light">Claro</string>
+    <string name="settings_v2_theme_dark">Escuro</string>
+    <string name="settings_v2_footer">%1$s · Versão %2$s</string>
+    <string name="settings_v2_language_description">Idioma, Português</string>
+    <string name="settings_v2_share_message">Descubra esta aplicação incrível!\n\nDescarregue agora na Play Store:\n%1$s</string>
+    <string name="settings_v2_share_chooser">Partilhar aplicação via</string>
+    <string name="settings_v2_email_subject">Feedback sobre a aplicação</string>
+    <string name="settings_v2_email_chooser">Enviar email via</string>
+    <string name="settings_v2_email_error">Nenhuma aplicação de email encontrada</string>
+    <string name="settings_v2_confirm">Confirmar</string>
+    <string name="settings_v2_cancel">Cancelar</string>
     <string name="help">Ajuda e Suporte</string>
     <string name="about">Sobre</string>
 
