@@ -61,6 +61,9 @@
             android:name=".ui.activity.NewsActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activity.NewsDetailActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activity.SettingsActivity"
             android:exported="false" />
         <activity

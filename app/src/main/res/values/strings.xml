@@ -13,6 +13,9 @@
     <string name="map">Mapa</string>
     <string name="tariffs">Tarifas</string>
     <string name="news">Notícias</string>
+    <string name="news_detail_title">Notícia</string>
+    <string name="news_detail_load_error">Não foi possível carregar esta notícia.</string>
+    <string name="news_detail_image_description">Imagem da notícia</string>
     <string name="settings">Definições</string>
     <string name="help">Ajuda e Suporte</string>
     <string name="about">Sobre</string>
