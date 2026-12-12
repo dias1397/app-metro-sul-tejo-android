@@ -36,4 +36,8 @@
     <color name="live_badge_green">#2E7D32</color>
     <color name="live_past_bg">#2A2A2D</color>
     <color name="live_past_text">#A9B0BD</color>
+
+    <color name="tariff_overline">@color/home_label</color>
+    <color name="tariff_free_bg">#1F3322</color>
+    <color name="tariff_free_fg">#8FD19A</color>
 </resources>

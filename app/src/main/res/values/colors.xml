@@ -42,6 +42,12 @@
     <color name="live_past_bg">#E3E7EE</color>
     <color name="live_past_text">#5A6270</color>
 
+    <color name="tariff_overline">#9A5207</color>
+    <color name="tariff_free_bg">#E3F1E4</color>
+    <color name="tariff_free_fg">#1B5E20</color>
+    <color name="tariff_on_primary_variant">#D9FFFFFF</color>
+    <color name="tariff_badge_bg">#33FFFFFF</color>
+
     <color name="White">#FFFFFF</color>
     <color name="Ivory">#FFFFF0</color>
     <color name="LightYellow">#FFFFE0</color>

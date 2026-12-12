@@ -248,4 +248,29 @@
     <string name="live_left_now">Partiu agora</string>
     <string name="live_minutes_unit">min</string>
     <string name="live_minutes_badge">%d min</string>
+
+    <string name="tariff_filter_all">Todos</string>
+    <string name="tariff_filter_tickets">Bilhetes</string>
+    <string name="tariff_filter_passes">Passes</string>
+    <string name="tariff_filter_add_ons">Complementos</string>
+    <string name="tariff_filter_navegante">Navegante</string>
+    <string name="tariff_filter_a11y">Filtrar tarifas por categoria</string>
+
+    <string name="tariff_badge_ticket">BILHETE</string>
+    <string name="tariff_badge_pass">PASSE</string>
+    <string name="tariff_badge_add_on">COMPLEMENTO</string>
+    <string name="tariff_badge_navegante">NAVEGANTE</string>
+
+    <string name="tariff_price_label">Preço</string>
+    <string name="tariff_free">Gratuito</string>
+    <string name="tariff_for_whom">Para quem</string>
+    <string name="tariff_section_definition">Definição</string>
+    <string name="tariff_section_validity">Validade</string>
+    <string name="tariff_section_acquisition">Aquisição</string>
+    <string name="tariff_section_support">Suporte</string>
+
+    <string name="tariff_row_a11y">%1$s, preço %2$s</string>
+    <string name="tariff_row_a11y_free">%1$s, gratuito</string>
+    <string name="tariff_state_expanded">Expandido</string>
+    <string name="tariff_state_collapsed">Recolhido</string>
 </resources>
