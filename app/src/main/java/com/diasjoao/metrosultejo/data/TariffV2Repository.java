@@ -11,6 +11,7 @@ import com.google.gson.JsonParser;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,14 +23,14 @@ public final class TariffV2Repository {
 
     public static List<TariffV2> load(Context context) throws IOException {
         try (InputStream inputStream = context.getAssets().open("tariffs.json")) {
-            String json = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
-            return parse(json);
+            try (InputStreamReader reader = new InputStreamReader(inputStream, StandardCharsets.UTF_8)) {
+                return parse(JsonParser.parseReader(reader).getAsJsonObject());
+            }
         }
     }
 
-    public static List<TariffV2> parse(String json) {
+    private static List<TariffV2> parse(JsonObject root) {
         List<TariffV2> tariffs = new ArrayList<>();
-        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
         JsonArray entries = root.getAsJsonArray("tarifarios");
 
         for (int i = 0; i < entries.size(); i++) {
