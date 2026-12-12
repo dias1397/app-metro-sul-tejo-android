@@ -72,55 +72,100 @@
             android:layout_marginEnd="12dp"
             android:orientation="vertical">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/zoom_in"
-                style="@style/Widget.MaterialComponents.Button"
+            <FrameLayout
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:contentDescription="@string/map_v2_zoom_in"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                app:backgroundTint="?attr/colorSurface"
-                app:cornerRadius="24dp"
-                app:icon="@drawable/ic_map_zoom_in"
-                app:iconTint="?attr/colorOnSurface"
-                app:iconSize="24dp" />
+                android:importantForAccessibility="no">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/center_map"
-                style="@style/Widget.MaterialComponents.Button"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/zoom_in"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/map_v2_zoom_in"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    app:backgroundTint="?attr/colorSurface"
+                    app:cornerRadius="24dp" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:elevation="4dp"
+                    android:src="@drawable/ic_map_zoom_in"
+                    app:tint="?attr/colorOnSurface" />
+            </FrameLayout>
+
+            <FrameLayout
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
-                android:contentDescription="@string/map_v2_center_map"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                app:backgroundTint="?attr/colorSurface"
-                app:cornerRadius="24dp"
-                app:icon="@drawable/ic_map_my_location"
-                app:iconTint="?attr/colorOnSurface"
-                app:iconSize="22dp" />
+                android:importantForAccessibility="no">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/zoom_out"
-                style="@style/Widget.MaterialComponents.Button"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/center_map"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/map_v2_center_map"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    app:backgroundTint="?attr/colorSurface"
+                    app:cornerRadius="24dp" />
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:elevation="4dp"
+                    android:src="@drawable/ic_map_my_location"
+                    app:tint="?attr/colorOnSurface" />
+            </FrameLayout>
+
+            <FrameLayout
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_marginTop="6dp"
-                android:contentDescription="@string/map_v2_zoom_out"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                app:backgroundTint="?attr/colorSurface"
-                app:cornerRadius="24dp"
-                app:icon="@drawable/ic_map_zoom_out"
-                app:iconTint="?attr/colorOnSurface"
-                app:iconSize="24dp" />
+                android:importantForAccessibility="no">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/zoom_out"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/map_v2_zoom_out"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    app:backgroundTint="?attr/colorSurface"
+                    app:cornerRadius="24dp" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:elevation="4dp"
+                    android:src="@drawable/ic_map_zoom_out"
+                    app:tint="?attr/colorOnSurface" />
+            </FrameLayout>
         </LinearLayout>
     </FrameLayout>
 
@@ -215,18 +260,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="12dp">
 
             <FrameLayout
                 android:id="@+id/station_card_handle"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="32dp"
                 android:layout_gravity="center_horizontal"
                 android:contentDescription="@string/map_v2_dismiss_station_card"
                 android:importantForAccessibility="yes">
 
                 <View
-                    android:layout_width="36dp"
+                    android:layout_width="40dp"
                     android:layout_height="4dp"
                     android:layout_gravity="center"
                     android:background="@drawable/bg_station_sheet_handle" />
@@ -238,7 +286,7 @@
                 android:layout_height="wrap_content"
                 tools:text="Cova da Piedade"
                 android:textColor="?attr/colorOnSurface"
-                android:textSize="17sp"
+                android:textSize="25sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -258,33 +306,47 @@
                     android:id="@+id/open_station"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="52dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:text="@string/map_v2_view_station"
                     android:textAllCaps="false"
-                    android:textSize="12sp"
-                    app:cornerRadius="22dp"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:textSize="15sp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    app:backgroundTint="?attr/colorSurface"
+                    app:cornerRadius="26dp"
                     app:icon="@drawable/ic_info"
                     app:iconGravity="textStart"
-                    app:iconPadding="4dp"
-                    app:iconSize="16dp" />
+                    app:iconPadding="3dp"
+                    app:iconSize="17dp"
+                    app:iconTint="?attr/colorOnSurface"
+                    app:strokeColor="@color/line_chip_border" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/open_departures"
                     style="@style/Widget.MaterialComponents.Button"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="52dp"
                     android:layout_weight="1"
                     android:text="@string/next_departures"
                     android:textAllCaps="false"
-                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:textSize="15sp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
                     app:backgroundTint="?attr/colorPrimary"
-                    app:cornerRadius="22dp"
+                    app:cornerRadius="26dp"
                     app:icon="@drawable/ic_clock"
                     app:iconGravity="textStart"
-                    app:iconPadding="4dp"
-                    app:iconSize="16dp"
+                    app:iconPadding="3dp"
+                    app:iconSize="17dp"
                     app:iconTint="?attr/colorOnPrimary" />
             </LinearLayout>
         </LinearLayout>
