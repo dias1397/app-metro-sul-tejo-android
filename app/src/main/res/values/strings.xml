@@ -6,6 +6,18 @@
 
     <string name="line_selection">Selecione a Linha</string>
     <string name="station_selection">Selecione a Estação</string>
+    <string name="redesigned_route">%1$s → %2$s</string>
+    <plurals name="redesigned_station_count">
+        <item quantity="one">%d estação · Toque para ver detalhes</item>
+        <item quantity="other">%d estações · Toque numa estação para ver detalhes</item>
+    </plurals>
+    <string name="station_open_description">Abrir detalhes da estação</string>
+    <string name="station_image_description">Imagem da estação %1$s</string>
+    <string name="station_image_caption">%1$s</string>
+    <string name="station_lines_heading">LINHAS NESTA ESTAÇÃO</string>
+    <string name="station_schematic_heading">LIGAÇÕES</string>
+    <string name="station_open_map">Abrir no mapa</string>
+    <string name="station_direction">%1$s → %2$s</string>
 
     <string name="homepage">Homepage</string>
     <string name="lines">Linhas</string>
