@@ -1,32 +1,42 @@
 package com.diasjoao.metrosultejo.ui.activity;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.data.MapDataManager;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
+
+import org.osmdroid.config.Configuration;
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.MapView;
+import org.osmdroid.views.overlay.Marker;
+import org.osmdroid.views.overlay.Polyline;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class StationActivity extends AppCompatActivity {
 
@@ -38,21 +48,31 @@ public class StationActivity extends AppCompatActivity {
             R.array.line_21_stations, R.array.line_22_stations,
             R.array.line_31_stations, R.array.line_32_stations
     };
-    private static final int[] LINE_COLORS = {
-            R.color.linha1, R.color.linha1, R.color.linha2,
-            R.color.linha2, R.color.linha3, R.color.linha3
+    private static final int[] UNIQUE_LINE_STATIONS = {
+            R.array.line_11_stations, R.array.line_21_stations, R.array.line_31_stations
     };
-    private static final int[] LINE_LABELS = {
-            R.string.line_1, R.string.line_1,
-            R.string.line_2, R.string.line_2,
-            R.string.line_3, R.string.line_3
+    private static final int[] UNIQUE_LINE_COLORS = {
+            R.color.linha1, R.color.linha2, R.color.linha3
     };
+    private static final int[] UNIQUE_LINE_LABELS = {
+            R.string.line_1, R.string.line_2, R.string.line_3
+    };
+    private static final int[] UNIQUE_LINE_DIRECTIONS = {
+            R.string.line_11_name, R.string.line_21_name, R.string.line_31_name
+    };
+    private static final Map<String, Integer> MAP_LINE_COLORS = Map.of(
+            "linha1", R.color.linha1,
+            "linha2", R.color.linha2,
+            "linha3", R.color.linha3
+    );
+    private static final double DEFAULT_LATITUDE = 38.6662430;
+    private static final double DEFAULT_LONGITUDE = -9.1779545;
 
     private int selectedLineId;
     private int stationIndex;
     private String stationName;
     private LinearLayout servedLines;
-    private LinearLayout schematic;
+    private MapView mapPreview;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,11 +103,21 @@ public class StationActivity extends AppCompatActivity {
     }
 
     private void setupWindow() {
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        int toolbarBaseHeight = toolbar.getLayoutParams().height;
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+
+            ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
+            toolbarParams.height = toolbarBaseHeight + bars.top;
+            toolbar.setLayoutParams(toolbarParams);
+            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
+
+            view.setPadding(0, 0, 0, bars.bottom);
             return insets;
         });
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
     }
 
     private void setupToolbar() {
@@ -98,119 +128,115 @@ public class StationActivity extends AppCompatActivity {
     }
 
     private void setupStationContent() {
-        TextView imageCaption = findViewById(R.id.station_image_caption);
         ImageView image = findViewById(R.id.station_image);
         servedLines = findViewById(R.id.served_lines);
-        schematic = findViewById(R.id.station_schematic);
+        mapPreview = findViewById(R.id.map_preview);
 
-        imageCaption.setText(getString(R.string.station_image_caption, stationName));
         image.setContentDescription(getString(R.string.station_image_description, stationName));
+        mapPreview.setContentDescription(getString(R.string.station_map_preview_description, stationName));
         int imageResource = getResources().getIdentifier(
                 "station_" + imageSlug(stationName), "drawable", getPackageName());
         image.setImageResource(imageResource != 0 ? imageResource : R.drawable.station_image_placeholder);
 
         addServedLineRows();
-        addSchematicRows();
-        findViewById(R.id.open_map).setOnClickListener(v ->
-                startActivity(new Intent(this, MapActivity.class)));
+        setupMapPreview();
+        View.OnClickListener openMap = v ->
+                startActivity(new Intent(this, MapActivity.class));
+        findViewById(R.id.map_preview_card).setOnClickListener(openMap);
+        findViewById(R.id.map_preview_action).setOnClickListener(openMap);
     }
 
     private void addServedLineRows() {
-        for (int lineIndex = 0; lineIndex < LINE_STATIONS.length; lineIndex++) {
-            String[] stations = getResources().getStringArray(LINE_STATIONS[lineIndex]);
-            int matchingIndex = indexOfStation(stations, stationName);
-            if (matchingIndex < 0) continue;
+        for (int lineIndex = 0; lineIndex < UNIQUE_LINE_STATIONS.length; lineIndex++) {
+            String[] stations = getResources().getStringArray(UNIQUE_LINE_STATIONS[lineIndex]);
+            if (indexOfStation(stations, stationName) < 0) continue;
 
-            int lineColor = getColor(LINE_COLORS[lineIndex]);
-            MaterialCardView card = new MaterialCardView(this);
-            LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            cardParams.bottomMargin = dp(8);
-            card.setLayoutParams(cardParams);
-            card.setCardBackgroundColor(getColor(R.color.colorSurface));
-            card.setRadius(dp(12));
-            card.setCardElevation(dp(1));
-
+            int lineColor = getColor(UNIQUE_LINE_COLORS[lineIndex]);
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(12), dp(10), dp(10), dp(10));
+            row.setPadding(dp(4), dp(10), dp(4), dp(10));
 
             View stripe = new View(this);
             stripe.setBackgroundColor(lineColor);
-            LinearLayout.LayoutParams stripeParams = new LinearLayout.LayoutParams(dp(4), dp(42));
+            LinearLayout.LayoutParams stripeParams = new LinearLayout.LayoutParams(dp(4), dp(28));
             stripeParams.setMarginEnd(dp(12));
             row.addView(stripe, stripeParams);
 
             LinearLayout labels = new LinearLayout(this);
             labels.setOrientation(LinearLayout.VERTICAL);
+
             TextView lineName = new TextView(this);
-            lineName.setText(getString(LINE_LABELS[lineIndex]));
+            lineName.setText(getString(UNIQUE_LINE_LABELS[lineIndex]));
             lineName.setTextColor(getColor(R.color.colorOnSurface));
             lineName.setTextSize(14);
             lineName.setTypeface(null, android.graphics.Typeface.BOLD);
+
             TextView direction = new TextView(this);
-            direction.setText(getString(R.string.station_direction, stations[0],
-                    stations[stations.length - 1]));
+            direction.setText(getString(UNIQUE_LINE_DIRECTIONS[lineIndex]));
             direction.setTextColor(getColor(R.color.colorOnSurface));
             direction.setTextSize(12);
+
             labels.addView(lineName);
             labels.addView(direction);
-            row.addView(labels, new LinearLayout.LayoutParams(0,
-                    LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-
-            MaterialButton departures = new MaterialButton(this, null,
-                    com.google.android.material.R.attr.materialButtonOutlinedStyle);
-            departures.setText(R.string.next_departures);
-            departures.setTextSize(11);
-            departures.setMinHeight(dp(40));
-            departures.setInsetTop(0);
-            departures.setInsetBottom(0);
-            int departureLineId = lineIndex + 1;
-            int departureStationId = matchingIndex;
-            departures.setOnClickListener(v -> openDepartures(departureLineId, departureStationId));
-            row.addView(departures);
-            card.addView(row);
-            servedLines.addView(card);
+            row.addView(labels);
+            servedLines.addView(row);
         }
     }
 
-    private void addSchematicRows() {
-        List<Integer> colors = new ArrayList<>();
-        for (int i = 0; i < LINE_STATIONS.length; i++) {
-            if (indexOfStation(getResources().getStringArray(LINE_STATIONS[i]), stationName) >= 0
-                    && !colors.contains(LINE_COLORS[i])) {
-                colors.add(LINE_COLORS[i]);
+    private void setupMapPreview() {
+        Configuration.getInstance().setUserAgentValue(getPackageName());
+        mapPreview.setTileSource(TileSourceFactory.MAPNIK);
+        mapPreview.setMultiTouchControls(false);
+        mapPreview.setBuiltInZoomControls(false);
+
+        Drawable markerDrawable = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_map_marker, null);
+        MapDataManager mapDataManager = new MapDataManager(this);
+        GeoPoint selectedStation = null;
+
+        for (MapDataManager.Line line : mapDataManager.getLines()) {
+            int lineColor = getColor(MAP_LINE_COLORS.getOrDefault(line.getColor(), R.color.Black));
+            Polyline polyline = new Polyline();
+            polyline.setColor(lineColor);
+            polyline.setWidth(dp(4));
+
+            List<GeoPoint> points = new ArrayList<>();
+            for (MapDataManager.Station station : line.getStations()) {
+                GeoPoint point = station.getGeoPoint().clone();
+                offsetPreviewPoint(point, line.getColor());
+                points.add(point);
+                if (indexOfStation(new String[]{station.getName()}, stationName) >= 0) {
+                    selectedStation = station.getGeoPoint().clone();
+                }
             }
+            polyline.setPoints(points);
+            mapPreview.getOverlays().add(polyline);
         }
-        for (int colorResource : colors) {
-            LinearLayout track = new LinearLayout(this);
-            track.setGravity(Gravity.CENTER_VERTICAL);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, dp(36));
-
-            View leftTrack = new View(this);
-            leftTrack.setBackgroundColor(getColor(colorResource));
-            track.addView(leftTrack, new LinearLayout.LayoutParams(0, dp(4), 1));
-
-            View stop = new View(this);
-            stop.setBackgroundResource(R.drawable.bg_station_schematic_stop);
-            stop.setBackgroundTintList(ColorStateList.valueOf(getColor(colorResource)));
-            LinearLayout.LayoutParams stopParams = new LinearLayout.LayoutParams(dp(16), dp(16));
-            stopParams.setMargins(dp(8), 0, dp(8), 0);
-            track.addView(stop, stopParams);
-
-            View rightTrack = new View(this);
-            rightTrack.setBackgroundColor(getColor(colorResource));
-            track.addView(rightTrack, new LinearLayout.LayoutParams(0, dp(4), 1));
-            schematic.addView(track, params);
+        if (selectedStation == null) {
+            selectedStation = new GeoPoint(DEFAULT_LATITUDE, DEFAULT_LONGITUDE);
+        } else if (markerDrawable != null) {
+            Marker marker = new Marker(mapPreview);
+            marker.setPosition(selectedStation);
+            marker.setTitle(stationName);
+            marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER);
+            marker.setIcon(markerDrawable);
+            mapPreview.getOverlays().add(marker);
         }
+
+        mapPreview.getController().setZoom(15.5);
+        mapPreview.getController().setCenter(selectedStation);
+        mapPreview.invalidate();
     }
 
-    private void openDepartures(int lineId, int stationId) {
-        Intent intent = new Intent(this, LiveV2Activity.class);
-        intent.putExtra(EXTRA_LINE_ID, lineId);
-        intent.putExtra(EXTRA_STATION_ID, stationId);
-        startActivity(intent);
+    private void offsetPreviewPoint(GeoPoint point, String lineColor) {
+        if ("linha1".equals(lineColor)) {
+            point.setLongitude(point.getLongitude() + 0.0002);
+        } else if ("linha2".equals(lineColor)) {
+            point.setLatitude(point.getLatitude() - 0.0002);
+            point.setLongitude(point.getLongitude() - 0.0002);
+        } else if ("linha3".equals(lineColor)) {
+            point.setLatitude(point.getLatitude() + 0.0002);
+            point.setLongitude(point.getLongitude() - 0.0002);
+        }
     }
 
     private int indexOfStation(String[] stations, String name) {
@@ -222,10 +248,16 @@ public class StationActivity extends AppCompatActivity {
     }
 
     private String normalizeStation(String name) {
-        return Normalizer.normalize(name, Normalizer.Form.NFD)
+        String normalized = Normalizer.normalize(name, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .toLowerCase(Locale.ROOT)
                 .replaceAll("[^a-z0-9]", "");
+        return switch (normalized) {
+            case "stamaro" -> "santoamaro";
+            case "sjoaobaptista" -> "saojoaobatista";
+            case "montedecaparica" -> "montedacaparica";
+            default -> normalized;
+        };
     }
 
     private String imageSlug(String name) {
@@ -238,5 +270,23 @@ public class StationActivity extends AppCompatActivity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mapPreview != null) mapPreview.onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        if (mapPreview != null) mapPreview.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (mapPreview != null) mapPreview.onDetach();
+        super.onDestroy();
     }
 }

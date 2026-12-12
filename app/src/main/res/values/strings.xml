@@ -13,11 +13,9 @@
     </plurals>
     <string name="station_open_description">Abrir detalhes da estação</string>
     <string name="station_image_description">Imagem da estação %1$s</string>
-    <string name="station_image_caption">%1$s</string>
     <string name="station_lines_heading">LINHAS NESTA ESTAÇÃO</string>
-    <string name="station_schematic_heading">LIGAÇÕES</string>
     <string name="station_open_map">Abrir no mapa</string>
-    <string name="station_direction">%1$s → %2$s</string>
+    <string name="station_map_preview_description">Pré-visualização do mapa da estação %1$s</string>
 
     <string name="homepage">Homepage</string>
     <string name="lines">Linhas</string>
