@@ -2,8 +2,12 @@ package com.diasjoao.metrosultejo.ui.activity;
 
 import android.content.res.Configuration;
 import android.content.res.ColorStateList;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.location.LocationManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
@@ -11,10 +15,14 @@ import android.view.ViewGroup;
 import android.view.ViewConfiguration;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -33,11 +41,16 @@ import com.google.android.material.shape.ShapeAppearanceModel;
 import org.maplibre.android.MapLibre;
 import org.maplibre.android.camera.CameraUpdateFactory;
 import org.maplibre.android.geometry.LatLng;
+import org.maplibre.android.location.LocationComponent;
+import org.maplibre.android.location.LocationComponentActivationOptions;
+import org.maplibre.android.location.modes.CameraMode;
+import org.maplibre.android.location.modes.RenderMode;
 import org.maplibre.android.maps.MapLibreMap;
 import org.maplibre.android.maps.MapView;
 import org.maplibre.android.maps.Style;
 import org.maplibre.android.style.layers.CircleLayer;
 import org.maplibre.android.style.layers.LineLayer;
+import org.maplibre.android.style.layers.Property;
 import org.maplibre.android.style.layers.PropertyFactory;
 import org.maplibre.android.style.layers.SymbolLayer;
 import org.maplibre.android.style.sources.GeoJsonSource;
@@ -55,9 +68,14 @@ import java.util.Map;
 
 public class MapV2Activity extends AppCompatActivity {
 
+    public static final String EXTRA_STATION_NAME = "stationName";
+
     private static final String STYLE_LIGHT = "https://tiles.openfreemap.org/styles/bright";
-    private static final String STYLE_DARK = "https://tiles.openfreemap.org/styles/dark";
+    private static final String STYLE_DARK = "https://tiles.openfreemap.org/styles/fiord";
     private static final LatLng INITIAL_CENTER = new LatLng(38.6678100, -9.1647400);
+    private static final int[] FORWARD_LINE_STATIONS = {
+            R.array.line_11_stations, R.array.line_21_stations, R.array.line_31_stations
+    };
     private static final Map<String, Integer> LINE_COLORS = Map.of(
             "linha1", R.color.linha1,
             "linha2", R.color.linha2,
@@ -72,14 +90,19 @@ public class MapV2Activity extends AppCompatActivity {
 
     private MapView mapView;
     private MapLibreMap mapLibreMap;
+    private ActivityResultLauncher<String[]> locationPermissionLauncher;
     private TextView mapStatus;
     private View stationCard;
     private TextView selectedStationName;
     private LinearLayout selectedStationLines;
+    private GeoJsonSource stationSource;
     private GeoJsonSource selectedStationSource;
     private StationMarker selectedStation;
+    private int selectedLineFilter = -1;
+    private boolean locationRequested;
     private MapDataManager mapDataManager;
     private final Map<String, StationMarker> stationMarkers = new LinkedHashMap<>();
+    private final Map<Integer, LineLayer> routeLayers = new LinkedHashMap<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,6 +111,16 @@ public class MapV2Activity extends AppCompatActivity {
         MapLibre.getInstance(this);
         setContentView(R.layout.activity_map_v2);
 
+        locationPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestMultiplePermissions(), permissions -> {
+                    if (hasLocationPermission()) {
+                        locationRequested = true;
+                        enableUserLocation();
+                    } else {
+                        Toast.makeText(this, R.string.map_v2_location_permission_denied,
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
         mapView = findViewById(R.id.map_view);
         mapStatus = findViewById(R.id.map_status);
         stationCard = findViewById(R.id.selected_station_card);
@@ -128,8 +161,18 @@ public class MapV2Activity extends AppCompatActivity {
 
     private void setupLineFilters() {
         for (int i = 0; i < FILTER_BUTTON_IDS.length; i++) {
+            final int filterIndex = i - 1;
             MaterialButton button = findViewById(FILTER_BUTTON_IDS[i]);
-            boolean selected = i == 0;
+            button.setOnClickListener(v -> selectLineFilter(filterIndex));
+        }
+        updateLineFilterChips();
+    }
+
+    private void updateLineFilterChips() {
+        int selectedButton = selectedLineFilter + 1;
+        for (int i = 0; i < FILTER_BUTTON_IDS.length; i++) {
+            boolean selected = i == selectedButton;
+            MaterialButton button = findViewById(FILTER_BUTTON_IDS[i]);
             button.setInsetTop(0);
             button.setInsetBottom(0);
             button.setBackgroundTintList(ColorStateList.valueOf(getColor(
@@ -140,6 +183,38 @@ public class MapV2Activity extends AppCompatActivity {
             if (i > 0) {
                 button.setIconTint(ColorStateList.valueOf(getColor(FILTER_LINE_COLORS[i])));
             }
+        }
+    }
+
+    private void selectLineFilter(int lineIndex) {
+        selectedLineFilter = lineIndex;
+        updateLineFilterChips();
+        applyLineFilter();
+    }
+
+    private void applyLineFilter() {
+        if (mapLibreMap == null || mapLibreMap.getStyle() == null || stationSource == null) return;
+        int lineIndex = selectedLineFilter;
+
+        for (Map.Entry<Integer, LineLayer> entry : routeLayers.entrySet()) {
+            boolean visible = lineIndex < 0 || entry.getKey() == lineIndex;
+            entry.getValue().setProperties(PropertyFactory.visibility(
+                    visible ? Property.VISIBLE : Property.NONE));
+        }
+
+        List<Feature> visibleStations = new ArrayList<>();
+        for (Map.Entry<String, StationMarker> entry : stationMarkers.entrySet()) {
+            StationMarker station = entry.getValue();
+            if (lineIndex < 0 || station.lineIndexes.contains(lineIndex)) {
+                Feature feature = stationFeature(entry.getKey(), station);
+                visibleStations.add(feature);
+            }
+        }
+        stationSource.setGeoJson(FeatureCollection.fromFeatures(visibleStations));
+
+        if (selectedStation != null && lineIndex >= 0
+                && !selectedStation.lineIndexes.contains(lineIndex)) {
+            clearStationSelection();
         }
     }
 
@@ -157,18 +232,29 @@ public class MapV2Activity extends AppCompatActivity {
                 }
                 addRouteLayers(style);
                 addStationLayers(style);
+                applyLineFilter();
                 map.setCameraPosition(new org.maplibre.android.camera.CameraPosition.Builder()
                         .target(INITIAL_CENTER)
                         .zoom(13.5)
                         .build());
                 map.addOnMapClickListener(point -> selectStationAt(point));
                 mapStatus.setVisibility(View.GONE);
+                String initialStation = getIntent().getStringExtra(EXTRA_STATION_NAME);
+                if (initialStation != null) {
+                    String stationKey = canonicalName(initialStation);
+                    if (stationMarkers.containsKey(stationKey)) {
+                        selectStation(stationKey);
+                    }
+                }
+                if (locationRequested && hasLocationPermission()) enableUserLocation();
             });
         });
     }
 
     private void addRouteLayers(Style style) {
-        for (MapDataManager.Line line : mapDataManager.getLines()) {
+        List<MapDataManager.Line> lines = mapDataManager.getLines();
+        for (int lineIndex = 0; lineIndex < lines.size(); lineIndex++) {
+            MapDataManager.Line line = lines.get(lineIndex);
             Integer colorResource = LINE_COLORS.get(line.getColor());
             if (colorResource == null || line.getStations().size() < 2) continue;
 
@@ -191,6 +277,7 @@ public class MapV2Activity extends AppCompatActivity {
                     PropertyFactory.lineJoin("round")
             );
             style.addLayer(layer);
+            routeLayers.put(lineIndex, layer);
         }
     }
 
@@ -214,16 +301,12 @@ public class MapV2Activity extends AppCompatActivity {
 
         List<Feature> stationFeatures = new ArrayList<>();
         for (Map.Entry<String, StationMarker> entry : stationMarkers.entrySet()) {
-            StationMarker marker = entry.getValue();
-            Feature feature = Feature.fromGeometry(Point.fromLngLat(marker.longitude, marker.latitude));
-            feature.addStringProperty("name", marker.name);
-            feature.addStringProperty("station_key", entry.getKey());
-            stationFeatures.add(feature);
+            stationFeatures.add(stationFeature(entry.getKey(), entry.getValue()));
         }
 
         String stationSourceId = "stations-source";
-        style.addSource(new GeoJsonSource(stationSourceId,
-                FeatureCollection.fromFeatures(stationFeatures)));
+        stationSource = new GeoJsonSource(stationSourceId, FeatureCollection.fromFeatures(stationFeatures));
+        style.addSource(stationSource);
         CircleLayer stationLayer = new CircleLayer("stations-layer", stationSourceId);
         stationLayer.setProperties(
                 PropertyFactory.circleRadius(4.5f),
@@ -260,47 +343,56 @@ public class MapV2Activity extends AppCompatActivity {
         style.addLayer(selectedLayer);
     }
 
+    private Feature stationFeature(String key, StationMarker station) {
+        Feature feature = Feature.fromGeometry(Point.fromLngLat(station.longitude, station.latitude));
+        feature.addStringProperty("name", station.name);
+        feature.addStringProperty("station_key", key);
+        return feature;
+    }
+
     private boolean selectStationAt(LatLng point) {
         if (mapLibreMap == null) return false;
         PointF screenPoint = mapLibreMap.getProjection().toScreenLocation(point);
         List<Feature> features = mapLibreMap.queryRenderedFeatures(screenPoint, "stations-layer");
-        if (features.isEmpty()) return false;
+        if (features.isEmpty()) {
+            clearStationSelection();
+            return false;
+        }
 
         String stationKey = features.get(0).getStringProperty("station_key");
-        for (MapDataManager.Line line : mapDataManager.getLines()) {
-            for (MapDataManager.Station station : line.getStations()) {
-                if (stationKey.equals(canonicalName(station.getName()))) {
-                    selectStation(stationKey);
-                    return true;
-                }
-            }
-        }
-        return false;
+        selectStation(stationKey);
+        return true;
     }
 
     private void selectStation(String stationKey) {
-        StationMarker station = null;
-        for (MapDataManager.Line line : mapDataManager.getLines()) {
-            for (MapDataManager.Station lineStation : line.getStations()) {
-                String key = canonicalName(lineStation.getName());
-                StationMarker marker = stationMarkers.get(key);
-                if (marker != null && key.equals(stationKey)) {
-                    station = marker;
-                }
-            }
-        }
+        StationMarker station = stationMarkers.get(stationKey);
         if (station == null) return;
 
         selectedStation = station;
-        Feature feature = Feature.fromGeometry(Point.fromLngLat(station.longitude, station.latitude));
-        feature.addStringProperty("name", station.name);
-        feature.addStringProperty("station_key", stationKey);
-        if (selectedStationSource != null) selectedStationSource.setGeoJson(feature);
+        if (selectedStationSource != null) {
+            selectedStationSource.setGeoJson(stationFeature(stationKey, station));
+        }
 
         selectedStationName.setText(station.name);
         bindStationLineChips(station);
         stationCard.setTranslationY(0);
         stationCard.setVisibility(View.VISIBLE);
+        stationCard.post(() -> {
+            if (selectedStation != station || mapLibreMap == null) return;
+            mapLibreMap.animateCamera(CameraUpdateFactory.newLatLngPadding(
+                    new LatLng(station.latitude, station.longitude),
+                    0, dp(140), 0, stationCard.getHeight()), 250);
+        });
+    }
+
+    private void clearStationSelection() {
+        selectedStation = null;
+        stationCard.animate().cancel();
+        stationCard.setTranslationY(0);
+        stationCard.setVisibility(View.GONE);
+        if (selectedStationSource != null) {
+            selectedStationSource.setGeoJson(FeatureCollection.fromFeatures(new ArrayList<>()));
+        }
     }
 
     private void bindStationLineChips(StationMarker station) {
@@ -381,12 +473,7 @@ public class MapV2Activity extends AppCompatActivity {
                 .setDuration(160)
                 .withEndAction(() -> {
                     stationCard.setVisibility(View.GONE);
-                    stationCard.setTranslationY(0);
-                    selectedStation = null;
-                    if (selectedStationSource != null) {
-                        selectedStationSource.setGeoJson(
-                                FeatureCollection.fromFeatures(new ArrayList<>()));
-                    }
+                    clearStationSelection();
                 })
                 .start();
     }
@@ -417,11 +504,101 @@ public class MapV2Activity extends AppCompatActivity {
         findViewById(R.id.zoom_out).setOnClickListener(v -> {
             if (mapLibreMap != null) mapLibreMap.animateCamera(CameraUpdateFactory.zoomOut());
         });
-        findViewById(R.id.center_map).setOnClickListener(v -> {
-            if (mapLibreMap != null) {
-                mapLibreMap.animateCamera(CameraUpdateFactory.newLatLngZoom(INITIAL_CENTER, 13.5));
-            }
+        findViewById(R.id.center_map).setOnClickListener(v -> requestUserLocation());
+        findViewById(R.id.open_station).setOnClickListener(v -> openSelectedStation());
+        findViewById(R.id.open_departures).setOnClickListener(v -> openSelectedDepartures());
+    }
+
+    private void requestUserLocation() {
+        if (hasLocationPermission()) {
+            locationRequested = true;
+            enableUserLocation();
+            return;
+        }
+        locationPermissionLauncher.launch(new String[]{
+                android.Manifest.permission.ACCESS_COARSE_LOCATION,
+                android.Manifest.permission.ACCESS_FINE_LOCATION
         });
+    }
+
+    private boolean hasLocationPermission() {
+        return ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED
+                || ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void enableUserLocation() {
+        if (mapLibreMap == null || mapLibreMap.getStyle() == null) return;
+        LocationManager locationManager = getSystemService(LocationManager.class);
+        boolean locationEnabled = locationManager != null && (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                ? locationManager.isLocationEnabled()
+                : locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+                || locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER));
+        if (!locationEnabled) {
+            locationRequested = false;
+            Toast.makeText(this, R.string.map_v2_location_services_disabled,
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            LocationComponent locationComponent = mapLibreMap.getLocationComponent();
+            if (!locationComponent.isLocationComponentActivated()) {
+                locationComponent.activateLocationComponent(
+                        LocationComponentActivationOptions.builder(this, mapLibreMap.getStyle())
+                                .useDefaultLocationEngine(true)
+                                .build());
+            }
+            locationComponent.setLocationComponentEnabled(true);
+            locationComponent.setRenderMode(RenderMode.GPS);
+            locationComponent.setCameraMode(CameraMode.TRACKING);
+        } catch (SecurityException exception) {
+            locationRequested = false;
+            Toast.makeText(this, R.string.map_v2_location_permission_denied,
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void openSelectedStation() {
+        StationRouteSelection selection = getSelectedStationRoute();
+        if (selection == null) {
+            showStationUnavailable();
+            return;
+        }
+        Intent intent = new Intent(this, StationActivity.class);
+        intent.putExtra(StationActivity.EXTRA_LINE_ID, selection.lineId);
+        intent.putExtra(StationActivity.EXTRA_STATION_ID, selection.stationIndex);
+        startActivity(intent);
+    }
+
+    private void openSelectedDepartures() {
+        StationRouteSelection selection = getSelectedStationRoute();
+        if (selection == null) {
+            showStationUnavailable();
+            return;
+        }
+        Intent intent = new Intent(this, LiveV2Activity.class);
+        intent.putExtra(StationActivity.EXTRA_LINE_ID, selection.lineId);
+        intent.putExtra(StationActivity.EXTRA_STATION_ID, selection.stationIndex);
+        startActivity(intent);
+    }
+
+    private StationRouteSelection getSelectedStationRoute() {
+        if (selectedStation == null) return null;
+        for (int lineIndex : selectedStation.lineIndexes) {
+            if (lineIndex < 0 || lineIndex >= FORWARD_LINE_STATIONS.length) continue;
+            String[] stations = getResources().getStringArray(FORWARD_LINE_STATIONS[lineIndex]);
+            for (int stationIndex = 0; stationIndex < stations.length; stationIndex++) {
+                if (canonicalName(stations[stationIndex]).equals(canonicalName(selectedStation.name))) {
+                    return new StationRouteSelection(lineIndex * 2 + 1, stationIndex);
+                }
+            }
+        }
+        return null;
+    }
+
+    private void showStationUnavailable() {
+        Toast.makeText(this, R.string.map_v2_station_not_available, Toast.LENGTH_SHORT).show();
     }
 
     private int dp(int value) {
@@ -439,10 +616,16 @@ public class MapV2Activity extends AppCompatActivity {
     }
 
     private String canonicalName(String name) {
-        return Normalizer.normalize(name, Normalizer.Form.NFD)
+        String normalized = Normalizer.normalize(name, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .toLowerCase(Locale.ROOT)
                 .replaceAll("[^a-z0-9]", "");
+        return switch (normalized) {
+            case "stamaro" -> "santoamaro";
+            case "sjoaobaptista" -> "saojoaobatista";
+            case "montedecaparica" -> "montedacaparica";
+            default -> normalized;
+        };
     }
 
     @NonNull
@@ -503,6 +686,16 @@ public class MapV2Activity extends AppCompatActivity {
             this.name = name;
             this.longitude = longitude;
             this.latitude = latitude;
+        }
+    }
+
+    private static final class StationRouteSelection {
+        final int lineId;
+        final int stationIndex;
+
+        StationRouteSelection(int lineId, int stationIndex) {
+            this.lineId = lineId;
+            this.stationIndex = stationIndex;
         }
     }
 }

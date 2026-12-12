@@ -30,7 +30,10 @@
     <string name="map_v2_error">Não foi possível carregar o mapa. Verifique a ligação à internet.</string>
     <string name="map_v2_zoom_in">Aumentar zoom</string>
     <string name="map_v2_zoom_out">Diminuir zoom</string>
-    <string name="map_v2_center_map">Centrar em Cova da Piedade</string>
+    <string name="map_v2_center_map">Mostrar a minha localização</string>
+    <string name="map_v2_location_permission_denied">A localização foi recusada. Pode continuar a usar o mapa.</string>
+    <string name="map_v2_location_services_disabled">Ative os serviços de localização para mostrar a sua posição.</string>
+    <string name="map_v2_station_not_available">Não foi possível abrir esta estação.</string>
     <string name="tariffs">Tarifas</string>
     <string name="news">Notícias</string>
     <string name="news_detail_title">Notícia</string>

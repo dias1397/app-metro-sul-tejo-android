@@ -140,8 +140,11 @@ public class StationActivity extends AppCompatActivity {
 
         addServedLineRows();
         setupMapPreview();
-        View.OnClickListener openMap = v ->
-                startActivity(new Intent(this, MapActivity.class));
+        View.OnClickListener openMap = v -> {
+            Intent intent = new Intent(this, MapV2Activity.class);
+            intent.putExtra(MapV2Activity.EXTRA_STATION_NAME, stationName);
+            startActivity(intent);
+        };
         findViewById(R.id.map_preview_card).setOnClickListener(openMap);
         findViewById(R.id.map_preview_action).setOnClickListener(openMap);
     }
