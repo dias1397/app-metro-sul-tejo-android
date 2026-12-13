@@ -170,13 +170,13 @@ public class ScheduleV2Activity extends AppCompatActivity {
                 updateFilterPickerLayout(right - left));
         filterControls.addOnLayoutChangeListener((view, left, top, right, bottom,
                                                   oldLeft, oldTop, oldRight, oldBottom) ->
-                updateFilterControlsLayout(right - left));
+                updateFilterControlsLayout());
 
         updateDayButtons();
         updateSeasonLabels();
     }
 
-    private void updateFilterControlsLayout(int availableWidth) {
+    private void updateFilterControlsLayout() {
         boolean landscape = getResources().getConfiguration().orientation
                 == Configuration.ORIENTATION_LANDSCAPE;
         boolean horizontal = filterControls.getOrientation() == LinearLayout.HORIZONTAL;
