@@ -15,6 +15,9 @@
     <string name="station_image_description">Imagem da estação %1$s</string>
     <string name="station_lines_heading">LINHAS NESTA ESTAÇÃO</string>
     <string name="station_open_map">Abrir no mapa</string>
+    <string name="station_departures_choose_route">Escolha a linha e o sentido</string>
+    <string name="station_departures_route">%1$s · %2$s → %3$s</string>
+    <string name="station_departures_unavailable">Não foi possível encontrar partidas para esta estação.</string>
     <string name="station_map_preview_description">Pré-visualização do mapa da estação %1$s</string>
 
     <string name="homepage">Homepage</string>

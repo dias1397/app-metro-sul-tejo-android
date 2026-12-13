@@ -23,6 +23,7 @@ import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.data.MapDataManager;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import org.osmdroid.config.Configuration;
@@ -59,6 +60,11 @@ public class StationActivity extends AppCompatActivity {
     };
     private static final int[] UNIQUE_LINE_DIRECTIONS = {
             R.string.line_11_name, R.string.line_21_name, R.string.line_31_name
+    };
+    private static final int[] ROUTE_LINE_LABELS = {
+            R.string.line_1, R.string.line_1,
+            R.string.line_2, R.string.line_2,
+            R.string.line_3, R.string.line_3
     };
     private static final Map<String, Integer> MAP_LINE_COLORS = Map.of(
             "linha1", R.color.linha1,
@@ -147,6 +153,62 @@ public class StationActivity extends AppCompatActivity {
         };
         findViewById(R.id.map_preview_card).setOnClickListener(openMap);
         findViewById(R.id.map_preview_action).setOnClickListener(openMap);
+        findViewById(R.id.next_departures_button).setOnClickListener(v -> showDepartureRoutes());
+    }
+
+    private void showDepartureRoutes() {
+        List<StationRoute> routes = getDepartureRoutes();
+        if (routes.isEmpty()) {
+            android.widget.Toast.makeText(this, R.string.station_departures_unavailable,
+                    android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String[] routeLabels = new String[routes.size()];
+        for (int i = 0; i < routes.size(); i++) {
+            StationRoute route = routes.get(i);
+            routeLabels[i] = getString(R.string.station_departures_route,
+                    getString(ROUTE_LINE_LABELS[route.lineId - 1]),
+                    stationName,
+                    route.destination);
+        }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.station_departures_choose_route)
+                .setItems(routeLabels, (dialog, which) -> openDepartures(routes.get(which)))
+                .show();
+    }
+
+    private List<StationRoute> getDepartureRoutes() {
+        List<StationRoute> routes = new ArrayList<>();
+        for (int lineIndex = 0; lineIndex < LINE_STATIONS.length; lineIndex++) {
+            String[] stations = getResources().getStringArray(LINE_STATIONS[lineIndex]);
+            int currentStationIndex = indexOfStation(stations, stationName);
+            if (currentStationIndex < 0 || currentStationIndex == stations.length - 1) continue;
+
+            routes.add(new StationRoute(lineIndex + 1, currentStationIndex,
+                    stations[stations.length - 1]));
+        }
+        return routes;
+    }
+
+    private void openDepartures(StationRoute route) {
+        Intent intent = new Intent(this, LiveV2Activity.class);
+        intent.putExtra(EXTRA_LINE_ID, route.lineId);
+        intent.putExtra(EXTRA_STATION_ID, route.stationIndex);
+        startActivity(intent);
+    }
+
+    private static class StationRoute {
+        final int lineId;
+        final int stationIndex;
+        final String destination;
+
+        StationRoute(int lineId, int stationIndex, String destination) {
+            this.lineId = lineId;
+            this.stationIndex = stationIndex;
+            this.destination = destination;
+        }
     }
 
     private void addServedLineRows() {

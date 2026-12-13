@@ -35,6 +35,7 @@ import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.shape.CornerFamily;
 import com.google.android.material.shape.ShapeAppearanceModel;
 
@@ -75,6 +76,16 @@ public class MapV2Activity extends AppCompatActivity {
     private static final LatLng INITIAL_CENTER = new LatLng(38.6678100, -9.1647400);
     private static final int[] FORWARD_LINE_STATIONS = {
             R.array.line_11_stations, R.array.line_21_stations, R.array.line_31_stations
+    };
+    private static final int[] ROUTE_LINE_STATIONS = {
+            R.array.line_11_stations, R.array.line_12_stations,
+            R.array.line_21_stations, R.array.line_22_stations,
+            R.array.line_31_stations, R.array.line_32_stations
+    };
+    private static final int[] ROUTE_LINE_LABELS = {
+            R.string.line_1, R.string.line_1,
+            R.string.line_2, R.string.line_2,
+            R.string.line_3, R.string.line_3
     };
     private static final Map<String, Integer> LINE_COLORS = Map.of(
             "linha1", R.color.linha1,
@@ -572,11 +583,52 @@ public class MapV2Activity extends AppCompatActivity {
     }
 
     private void openSelectedDepartures() {
-        StationRouteSelection selection = getSelectedStationRoute();
-        if (selection == null) {
+        List<StationRouteSelection> routes = getSelectedDepartureRoutes();
+        if (routes.isEmpty()) {
             showStationUnavailable();
             return;
         }
+
+        String[] routeLabels = new String[routes.size()];
+        for (int i = 0; i < routes.size(); i++) {
+            StationRouteSelection route = routes.get(i);
+            routeLabels[i] = getString(R.string.station_departures_route,
+                    getString(ROUTE_LINE_LABELS[route.lineId - 1]),
+                    selectedStation.name,
+                    route.destination);
+        }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.station_departures_choose_route)
+                .setItems(routeLabels, (dialog, which) -> openDepartures(routes.get(which)))
+                .show();
+    }
+
+    private List<StationRouteSelection> getSelectedDepartureRoutes() {
+        List<StationRouteSelection> routes = new ArrayList<>();
+        if (selectedStation == null) return routes;
+
+        for (int lineIndex : selectedStation.lineIndexes) {
+            if (lineIndex < 0 || lineIndex >= FORWARD_LINE_STATIONS.length) continue;
+            for (int direction = 0; direction < 2; direction++) {
+                int routeIndex = lineIndex * 2 + direction;
+                String[] stations = getResources().getStringArray(ROUTE_LINE_STATIONS[routeIndex]);
+                int stationIndex = -1;
+                for (int i = 0; i < stations.length; i++) {
+                    if (canonicalName(stations[i]).equals(canonicalName(selectedStation.name))) {
+                        stationIndex = i;
+                        break;
+                    }
+                }
+                if (stationIndex < 0 || stationIndex == stations.length - 1) continue;
+                routes.add(new StationRouteSelection(routeIndex + 1, stationIndex,
+                        stations[stations.length - 1]));
+            }
+        }
+        return routes;
+    }
+
+    private void openDepartures(StationRouteSelection selection) {
         Intent intent = new Intent(this, LiveV2Activity.class);
         intent.putExtra(StationActivity.EXTRA_LINE_ID, selection.lineId);
         intent.putExtra(StationActivity.EXTRA_STATION_ID, selection.stationIndex);
@@ -692,10 +744,16 @@ public class MapV2Activity extends AppCompatActivity {
     private static final class StationRouteSelection {
         final int lineId;
         final int stationIndex;
+        final String destination;
 
         StationRouteSelection(int lineId, int stationIndex) {
+            this(lineId, stationIndex, null);
+        }
+
+        StationRouteSelection(int lineId, int stationIndex, String destination) {
             this.lineId = lineId;
             this.stationIndex = stationIndex;
+            this.destination = destination;
         }
     }
 }
