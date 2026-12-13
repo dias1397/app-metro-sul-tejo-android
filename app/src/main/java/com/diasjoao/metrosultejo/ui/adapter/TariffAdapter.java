@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.model.Tariff;
-import com.diasjoao.metrosultejo.ui.activity.TariffActivity;
 
 import java.util.List;
 
@@ -40,13 +39,6 @@ public class TariffAdapter extends RecyclerView.Adapter<TariffAdapter.TariffView
 
         holder.ticketNameTextView.setText(tariff.getName());
         holder.ticketPriceTextView.setText(String.format("Preço: %s", tariff.getPrice()));
-
-        holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, TariffActivity.class);
-            intent.putExtra("TARIFF_NAME", tariff.getName());
-            intent.putExtra("TARIFF_ID", position);
-            context.startActivity(intent);
-        });
     }
 
     @Override

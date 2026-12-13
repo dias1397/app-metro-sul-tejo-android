@@ -54,13 +54,7 @@
             android:name=".ui.activity.MapV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.TariffsActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.TariffsV2Activity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.TariffActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activity.TariffDetailV2Activity"

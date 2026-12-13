@@ -146,8 +146,6 @@ public class MainActivity extends AppCompatActivity {
                 Intent scheduleIntent = new Intent(MainActivity.this, ScheduleActivity.class);
                 scheduleIntent.putExtra("seasonId", 2);
                 startActivity(scheduleIntent);
-            } else if (id == R.id.nav_fares) {
-                startActivity(new Intent(MainActivity.this, TariffsActivity.class));
             }
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
@@ -158,7 +156,6 @@ public class MainActivity extends AppCompatActivity {
             scheduleIntent.putExtra("seasonId", 2);
             startActivity(scheduleIntent);
         });
-        tariffFab.setOnClickListener(view -> startActivity(new Intent(MainActivity.this, TariffsActivity.class)));
     }
 
     @SuppressLint("NotifyDataSetChanged")
