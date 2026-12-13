@@ -142,19 +142,8 @@ public class MainActivity extends AppCompatActivity {
     private void setupListeners() {
         navigationView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_schedule) {
-                Intent scheduleIntent = new Intent(MainActivity.this, ScheduleActivity.class);
-                scheduleIntent.putExtra("seasonId", 2);
-                startActivity(scheduleIntent);
-            }
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
-        });
-
-        scheduleFab.setOnClickListener(view -> {
-            Intent scheduleIntent = new Intent(MainActivity.this, ScheduleActivity.class);
-            scheduleIntent.putExtra("seasonId", 2);
-            startActivity(scheduleIntent);
         });
     }
 
