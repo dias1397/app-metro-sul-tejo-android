@@ -4,8 +4,6 @@
     <string name="version">Versão</string>
     <string name="appVersionNumber">2.3</string>
 
-    <string name="line_selection">Selecione a Linha</string>
-    <string name="station_selection">Selecione a Estação</string>
     <string name="redesigned_route">%1$s → %2$s</string>
     <plurals name="redesigned_station_count">
         <item quantity="one">%d estação · Toque para ver detalhes</item>
@@ -89,8 +87,6 @@
     <string name="schedule_saturday">Sábado</string>
     <string name="schedule_sunday">Domingo</string>
     <string name="schedule_empty">Não há horários disponíveis para esta seleção.</string>
-
-    <string name="placeholder_text">Placeholder text</string>
 
     <string name="app_logo_description">App logo</string>
     <string name="map_icon_description">Map icon</string>
@@ -237,4 +233,5 @@
     <string name="live_left_now">Partiu agora</string>
     <string name="live_minutes_unit">min</string>
     <string name="live_minutes_badge">%d min</string>
+    <string name="station">Station</string>
 </resources>

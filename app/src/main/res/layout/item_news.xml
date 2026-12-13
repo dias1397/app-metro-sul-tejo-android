@@ -37,7 +37,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:maxLines="3"
-                android:text="News title"
                 android:textAppearance="@style/TextAppearance.AppCompat.Subhead" />
 
             <View
@@ -49,8 +48,7 @@
                 android:id="@+id/news_date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="right"
-                android:text="News date"
+                android:gravity="end"
                 android:textAppearance="@style/TextAppearance.AppCompat.Caption" />
         </LinearLayout>
     </LinearLayout>

@@ -19,5 +19,5 @@
         android:padding="16dp"
         android:textColor="?attr/colorOnBackground"
         android:textSize="20sp"
-        android:text="Station"/>
+        android:text="@string/station"/>
 </LinearLayout>
