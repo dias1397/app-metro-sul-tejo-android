@@ -20,7 +20,7 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".ui.activity.MainV2Activity"
+            android:name=".feature.home.MainV2Activity"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -29,34 +29,34 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.activity.LiveV2Activity"
+            android:name=".feature.departures.LiveV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.LinesV2Activity"
+            android:name=".feature.lines.LinesV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.StationActivity"
+            android:name=".feature.lines.StationActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ScheduleV2Activity"
+            android:name=".feature.schedule.ScheduleV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.MapV2Activity"
+            android:name=".feature.map.MapV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.TariffsV2Activity"
+            android:name=".feature.tariffs.TariffsV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.TariffDetailV2Activity"
+            android:name=".feature.tariffs.TariffDetailV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.NewsDetailActivity"
+            android:name=".feature.news.NewsDetailActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.SettingsV2Activity"
+            android:name=".feature.settings.SettingsV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.AboutV2Activity"
+            android:name=".feature.settings.AboutV2Activity"
             android:exported="false" />
 
         <meta-data

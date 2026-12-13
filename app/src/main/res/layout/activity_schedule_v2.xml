@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
     android:orientation="vertical"
-    tools:context=".ui.activity.ScheduleV2Activity">
+    tools:context=".feature.schedule.ScheduleV2Activity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"

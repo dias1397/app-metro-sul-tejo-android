@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/home_window_bg"
-    tools:context=".ui.activity.MainV2Activity">
+    tools:context=".feature.home.MainV2Activity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"

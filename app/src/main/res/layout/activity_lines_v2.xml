@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
     android:orientation="vertical"
-    tools:context=".ui.activity.LinesV2Activity">
+    tools:context=".feature.lines.LinesV2Activity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"

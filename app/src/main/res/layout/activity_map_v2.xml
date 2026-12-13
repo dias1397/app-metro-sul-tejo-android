@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/home_window_bg"
-    tools:context=".ui.activity.MapV2Activity">
+    tools:context=".feature.map.MapV2Activity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
