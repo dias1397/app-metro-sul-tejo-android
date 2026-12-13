@@ -9,8 +9,4 @@
         app:iconTint="?attr/colorOnPrimary"
         app:showAsAction="always" />
 
-    <item
-        android:id="@+id/action_about"
-        android:title="@string/about"
-        app:showAsAction="never" />
 </menu>

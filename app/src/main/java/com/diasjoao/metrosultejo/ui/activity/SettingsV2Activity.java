@@ -45,6 +45,7 @@ public class SettingsV2Activity extends AppCompatActivity {
         preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         setupLanguage();
         setupThemeOptions();
+        findViewById(R.id.about_row).setOnClickListener(v -> openAbout());
         setupOpinionActions();
 
         MaterialTextView footer = findViewById(R.id.settings_footer);
@@ -141,6 +142,10 @@ public class SettingsV2Activity extends AppCompatActivity {
         findViewById(R.id.rate_row).setOnClickListener(v -> openPlayStoreForRating());
         findViewById(R.id.share_row).setOnClickListener(v -> shareApp());
         findViewById(R.id.email_row).setOnClickListener(v -> sendEmail());
+    }
+
+    private void openAbout() {
+        startActivity(new Intent(this, AboutV2Activity.class));
     }
 
     private void openPlayStoreForRating() {

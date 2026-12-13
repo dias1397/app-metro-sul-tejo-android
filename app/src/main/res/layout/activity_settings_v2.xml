@@ -111,6 +111,26 @@
                             style="@style/SettingsChevron"
                             android:contentDescription="@null" />
                     </LinearLayout>
+
+                    <View style="@style/SettingsDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/about_row"
+                        style="@style/SettingsActionRow">
+
+                        <ImageView
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_info" />
+
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/about" />
+
+                        <ImageView
+                            style="@style/SettingsChevron"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

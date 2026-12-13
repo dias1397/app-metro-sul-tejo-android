@@ -172,9 +172,6 @@ public class MainV2Activity extends AppCompatActivity {
             if (id == R.id.action_settings) {
                 open(SettingsV2Activity.class);
                 return true;
-            } else if (id == R.id.action_about) {
-                open(AboutV2Activity.class);
-                return true;
             }
             return false;
         });
