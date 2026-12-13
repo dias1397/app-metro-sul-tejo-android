@@ -5,8 +5,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -20,7 +20,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.textview.MaterialTextView;
 
 public class SettingsV2Activity extends AppCompatActivity {
 
@@ -33,7 +32,7 @@ public class SettingsV2Activity extends AppCompatActivity {
     };
 
     private SharedPreferences preferences;
-    private MaterialTextView themeValue;
+    private TextView themeValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +47,7 @@ public class SettingsV2Activity extends AppCompatActivity {
         findViewById(R.id.about_row).setOnClickListener(v -> openAbout());
         setupOpinionActions();
 
-        MaterialTextView footer = findViewById(R.id.settings_footer);
+        TextView footer = findViewById(R.id.settings_footer);
         footer.setText(getString(R.string.settings_v2_footer, getString(R.string.app_name),
                 getString(R.string.appVersionNumber)));
     }
