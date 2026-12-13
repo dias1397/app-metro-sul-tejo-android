@@ -83,6 +83,9 @@
         <activity
             android:name=".ui.activity.AboutActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.activity.AboutV2Activity"
+            android:exported="false" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

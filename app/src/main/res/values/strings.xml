@@ -55,6 +55,8 @@
     <string name="settings_v2_cancel">Cancelar</string>
     <string name="help">Ajuda e Suporte</string>
     <string name="about">Sobre</string>
+    <string name="about_v2_operator">Operadora de metro de superfície · Almada e Seixal</string>
+    <string name="about_v2_rate">Avaliar a app</string>
 
     <string name="rate">Avalie</string>
     <string name="share">Partilhe</string>
