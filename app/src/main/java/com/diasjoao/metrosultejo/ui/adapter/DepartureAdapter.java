@@ -45,14 +45,17 @@ public class DepartureAdapter extends ListAdapter<Row, DepartureAdapter.VH> {
         h.time.setText(row.time.format(TIME_FMT));
         h.badge.setVisibility(row.showBadge() ? View.VISIBLE : View.GONE);
         h.badge.setText(h.itemView.getContext().getString(R.string.live_minutes_badge, row.minutes));
+        h.divider.setVisibility(position == getItemCount() - 1 ? View.GONE : View.VISIBLE);
     }
 
     static class VH extends RecyclerView.ViewHolder {
         final TextView time, badge;
+        final View divider;
         VH(View v) {
             super(v);
             time = v.findViewById(R.id.time);
             badge = v.findViewById(R.id.badge);
+            divider = v.findViewById(R.id.divider);
         }
     }
 }

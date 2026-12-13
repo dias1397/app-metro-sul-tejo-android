@@ -36,6 +36,7 @@ import java.util.stream.Collectors;
 
 public class LiveV2Activity extends AppCompatActivity {
 
+    private static final int MAX_FOLLOWING_COLLAPSED = 5;
     private static final int[] LINE_NAMES = {
             R.string.line_11_name, R.string.line_12_name, R.string.line_21_name,
             R.string.line_22_name, R.string.line_31_name, R.string.line_32_name
@@ -47,6 +48,7 @@ public class LiveV2Activity extends AppCompatActivity {
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
     private static final String STATE_LINE = "line";
     private static final String STATE_STATION = "station";
+    private static final String STATE_FOLLOWING_EXPANDED = "following_expanded";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
@@ -61,12 +63,16 @@ public class LiveV2Activity extends AppCompatActivity {
     private DepartureAdapter adapter;
 
     private AutoCompleteTextView dropdownLine, dropdownStation;
-    private View lastRow, nextCard, followingTitle, errorLayout;
+    private View lastRow, nextCard, followingCard, errorLayout;
     private RecyclerView recyclerView;
     private TextView lastTime, lastAgo, nextMinutes, nextMinutesUnit, nextTime;
+    private View showMore;
+    private TextView showMoreLabel;
+    private View showMoreIcon;
 
     private int lineIndex;      // 0-based
     private int stationIndex;   // 0-based
+    private boolean followingExpanded;
 
     private List<LocalDateTime> stationTimes = new ArrayList<>();
     private LocalDateTime timesValidUntil = LocalDateTime.MIN;
@@ -104,9 +110,16 @@ public class LiveV2Activity extends AppCompatActivity {
         nextMinutes = findViewById(R.id.next_minutes);
         nextMinutesUnit = findViewById(R.id.next_minutes_unit);
         nextTime = findViewById(R.id.next_time);
-        followingTitle = findViewById(R.id.following_title);
+        followingCard = findViewById(R.id.following_card);
         recyclerView = findViewById(R.id.recyclerView);
+        showMore = findViewById(R.id.show_more);
+        showMoreLabel = findViewById(R.id.show_more_label);
+        showMoreIcon = findViewById(R.id.show_more_icon);
         errorLayout = findViewById(R.id.no_times_layout);
+        showMore.setOnClickListener(v -> {
+            followingExpanded = !followingExpanded;
+            refresh(false);
+        });
     }
 
     private void setupWindow() {
@@ -133,6 +146,7 @@ public class LiveV2Activity extends AppCompatActivity {
         if (saved != null) {
             lineIndex = saved.getInt(STATE_LINE);
             stationIndex = saved.getInt(STATE_STATION);
+            followingExpanded = saved.getBoolean(STATE_FOLLOWING_EXPANDED);
         } else {
             Intent intent = getIntent();
             lineIndex = intent.getIntExtra("lineId", 1) - 1;
@@ -202,6 +216,7 @@ public class LiveV2Activity extends AppCompatActivity {
     }
 
     private void onSelectionChanged() {
+        followingExpanded = false;
         loadTimes();
         refresh(true);
         animateContentIn();
@@ -228,8 +243,8 @@ public class LiveV2Activity extends AppCompatActivity {
         }
 
         nextCard.setVisibility(hasNext ? View.VISIBLE : View.GONE);
-        recyclerView.setVisibility(hasNext ? View.VISIBLE : View.GONE);
-        followingTitle.setVisibility(hasNext && !ui.following.isEmpty() ? View.VISIBLE : View.GONE);
+        boolean hasFollowing = hasNext && !ui.following.isEmpty();
+        followingCard.setVisibility(hasFollowing ? View.VISIBLE : View.GONE);
         errorLayout.setVisibility(hasNext ? View.GONE : View.VISIBLE);
 
         if (hasNext) {
@@ -240,15 +255,26 @@ public class LiveV2Activity extends AppCompatActivity {
             nextMinutes.setText(String.valueOf(ui.next.minutes));
         }
 
+        int shownCount = followingExpanded
+                ? ui.following.size()
+                : Math.min(MAX_FOLLOWING_COLLAPSED, ui.following.size());
+        List<DeparturesUi.Row> shownFollowing =
+                new ArrayList<>(ui.following.subList(0, shownCount));
+        showMore.setVisibility(ui.following.size() > MAX_FOLLOWING_COLLAPSED
+                ? View.VISIBLE : View.GONE);
+        showMoreLabel.setText(followingExpanded
+                ? R.string.live_show_less : R.string.live_show_all);
+        showMoreIcon.setRotation(followingExpanded ? 180f : 0f);
+
         if (scrollToTop) {
-            adapter.submitList(ui.following, () -> recyclerView.scrollToPosition(0));
+            adapter.submitList(shownFollowing, () -> recyclerView.scrollToPosition(0));
         } else {
-            adapter.submitList(ui.following);
+            adapter.submitList(shownFollowing);
         }
     }
 
     private void animateContentIn() {
-        View[] content = {lastRow, nextCard, followingTitle, recyclerView, errorLayout};
+        View[] content = {lastRow, nextCard, followingCard, errorLayout};
         for (View v : content) {
             v.animate().cancel();
             v.setAlpha(0f);
@@ -275,5 +301,6 @@ public class LiveV2Activity extends AppCompatActivity {
         super.onSaveInstanceState(outState);
         outState.putInt(STATE_LINE, lineIndex);
         outState.putInt(STATE_STATION, stationIndex);
+        outState.putBoolean(STATE_FOLLOWING_EXPANDED, followingExpanded);
     }
 }

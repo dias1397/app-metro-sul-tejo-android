@@ -35,7 +35,8 @@
     <color name="line_chip_border">#454B55</color>
     <color name="line_chip_text">#E0E0E0</color>
 
-    <color name="live_badge_green">#2E7D32</color>
+    <color name="live_badge_bg">#1F3322</color>
+    <color name="live_badge_text">#8FD19A</color>
     <color name="live_past_bg">#2A2A2D</color>
     <color name="live_past_text">#A9B0BD</color>
 

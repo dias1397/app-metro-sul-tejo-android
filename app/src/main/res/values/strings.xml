@@ -309,6 +309,8 @@
     <string name="live_next_metro">Próximo metro</string>
     <string name="live_last_metro">Último metro</string>
     <string name="live_following">Partidas seguintes</string>
+    <string name="live_show_all">Ver todas as partidas</string>
+    <string name="live_show_less">Mostrar menos</string>
     <string name="live_left_ago">Partiu há %d min</string>
     <string name="live_left_now">Partiu agora</string>
     <string name="live_minutes_unit">min</string>
