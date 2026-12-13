@@ -54,9 +54,6 @@
             android:name=".ui.activity.ScheduleV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.MapActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.MapV2Activity"
             android:exported="false" />
         <activity
@@ -72,19 +69,10 @@
             android:name=".ui.activity.TariffDetailV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.NewsActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.NewsDetailActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.SettingsActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.SettingsV2Activity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.AboutActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activity.AboutV2Activity"

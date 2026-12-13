@@ -148,8 +148,6 @@ public class MainActivity extends AppCompatActivity {
                 Intent scheduleIntent = new Intent(MainActivity.this, ScheduleActivity.class);
                 scheduleIntent.putExtra("seasonId", 2);
                 startActivity(scheduleIntent);
-            } else if (id == R.id.nav_map) {
-                startActivity(new Intent(MainActivity.this, MapActivity.class));
             } else if (id == R.id.nav_fares) {
                 startActivity(new Intent(MainActivity.this, TariffsActivity.class));
             }
@@ -163,7 +161,6 @@ public class MainActivity extends AppCompatActivity {
             scheduleIntent.putExtra("seasonId", 2);
             startActivity(scheduleIntent);
         });
-        mapFab.setOnClickListener(view -> startActivity(new Intent(MainActivity.this, MapActivity.class)));
         tariffFab.setOnClickListener(view -> startActivity(new Intent(MainActivity.this, TariffsActivity.class)));
 
         line1Layout.setOnClickListener(view -> startRouteActivity(0));
