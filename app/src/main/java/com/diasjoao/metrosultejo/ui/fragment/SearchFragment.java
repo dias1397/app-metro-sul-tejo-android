@@ -14,7 +14,6 @@ import android.widget.Spinner;
 import androidx.fragment.app.Fragment;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.ui.activity.LiveActivity;
 import com.diasjoao.metrosultejo.ui.activity.LiveV2Activity;
 
 import java.util.ArrayList;
