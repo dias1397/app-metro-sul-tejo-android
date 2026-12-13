@@ -174,8 +174,6 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:drawableEnd="@drawable/ic_chevron_right"
-                android:drawableTint="@color/home_accent"
                 android:gravity="center_vertical"
                 android:letterSpacing="0.05"
                 android:minHeight="48dp"
@@ -184,7 +182,9 @@
                 android:textAllCaps="true"
                 android:textColor="@color/home_accent"
                 android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                app:drawableEndCompat="@drawable/ic_chevron_right"
+                app:drawableTint="@color/home_accent" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
