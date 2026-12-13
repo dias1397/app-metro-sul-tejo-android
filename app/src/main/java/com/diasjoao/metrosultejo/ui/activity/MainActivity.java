@@ -142,9 +142,7 @@ public class MainActivity extends AppCompatActivity {
     private void setupListeners() {
         navigationView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_lines) {
-                startActivity(new Intent(MainActivity.this, LinesActivity.class));
-            } else if (id == R.id.nav_schedule) {
+            if (id == R.id.nav_schedule) {
                 Intent scheduleIntent = new Intent(MainActivity.this, ScheduleActivity.class);
                 scheduleIntent.putExtra("seasonId", 2);
                 startActivity(scheduleIntent);
@@ -155,23 +153,12 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        routeLinesFab.setOnClickListener(view -> startActivity(new Intent(MainActivity.this, LinesActivity.class)));
         scheduleFab.setOnClickListener(view -> {
             Intent scheduleIntent = new Intent(MainActivity.this, ScheduleActivity.class);
             scheduleIntent.putExtra("seasonId", 2);
             startActivity(scheduleIntent);
         });
         tariffFab.setOnClickListener(view -> startActivity(new Intent(MainActivity.this, TariffsActivity.class)));
-
-        line1Layout.setOnClickListener(view -> startRouteActivity(0));
-        line2Layout.setOnClickListener(view -> startRouteActivity(1));
-        line3Layout.setOnClickListener(view -> startRouteActivity(2));
-    }
-
-    private void startRouteActivity(int lineId) {
-        Intent routeIntent = new Intent(MainActivity.this, LinesActivity.class);
-        routeIntent.putExtra("lineId", lineId);
-        startActivity(routeIntent);
     }
 
     @SuppressLint("NotifyDataSetChanged")

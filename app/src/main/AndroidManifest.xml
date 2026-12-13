@@ -39,9 +39,6 @@
             android:name=".ui.activity.LiveV2Activity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.LinesActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.LinesV2Activity"
             android:exported="false" />
         <activity
