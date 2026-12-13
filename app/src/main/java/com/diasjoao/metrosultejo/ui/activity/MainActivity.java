@@ -154,8 +154,6 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(MainActivity.this, TariffsActivity.class));
             } else if (id == R.id.nav_settings) {
                 startActivity(new Intent(MainActivity.this, SettingsActivity.class));
-            } else if (id == R.id.nav_about) {
-                startActivity(new Intent(MainActivity.this, AboutActivity.class));
             }
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
