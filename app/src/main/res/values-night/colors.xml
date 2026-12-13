@@ -15,11 +15,7 @@
     <!-- Text and icons in dark mode -->
     <color name="colorOnPrimary">#FFFFFF</color>  <!-- White text on primary -->
     <color name="colorOnSecondary">#FFFFFF</color>  <!-- White text on secondary -->
-    <color name="colorOnBackground">#E0E0E0</color>  <!-- Light gray for better readability -->
     <color name="colorOnSurface">#E0E0E0</color>  <!-- Light gray text on surfaces -->
-
-    <!-- Error text color -->
-    <color name="colorOnError">#FFFFFF</color>  <!-- White text on error -->
 
     <color name="rowPrimary">#1E1E1E</color>
     <color name="rowAlternate">#121212</color>
