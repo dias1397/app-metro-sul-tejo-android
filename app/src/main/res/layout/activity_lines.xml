@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
     android:orientation="vertical"
-    tools:context=".feature.lines.LinesV2Activity">
+    tools:context=".feature.lines.LinesActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -133,7 +133,7 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingBottom="8dp"
-        tools:listitem="@layout/item_redesigned_station" />
+        tools:listitem="@layout/item_line_station" />
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/adView"

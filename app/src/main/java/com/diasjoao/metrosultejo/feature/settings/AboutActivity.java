@@ -16,13 +16,13 @@ import androidx.core.view.WindowInsetsCompat;
 import com.diasjoao.metrosultejo.R;
 import com.google.android.material.appbar.MaterialToolbar;
 
-public class AboutV2Activity extends AppCompatActivity {
+public class AboutActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_about_v2);
+        setContentView(R.layout.activity_about);
 
         setupWindow();
         setupToolbar();

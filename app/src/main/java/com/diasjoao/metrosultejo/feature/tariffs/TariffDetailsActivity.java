@@ -17,9 +17,9 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.data.tariffs.TariffV2Repository;
+import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffV2;
+import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
@@ -29,10 +29,10 @@ import com.google.android.material.card.MaterialCardView;
 import java.io.IOException;
 import java.util.List;
 
-public class TariffDetailV2Activity extends AppCompatActivity {
+public class TariffDetailsActivity extends AppCompatActivity {
 
-    public static final String EXTRA_TARIFF_INDEX = "TARIFF_V2_SOURCE_INDEX";
-    private static final String TAG = "TariffDetailV2";
+    public static final String EXTRA_TARIFF_INDEX = "TARIFF_SOURCE_INDEX";
+    private static final String TAG = "TariffDetailsActivity";
 
     private TextView categoryBadge;
     private TextView title;
@@ -46,7 +46,7 @@ public class TariffDetailV2Activity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_tariff_detail_v2);
+        setContentView(R.layout.activity_tariff_details);
 
         initViews();
         setupWindow();
@@ -91,7 +91,7 @@ public class TariffDetailV2Activity extends AppCompatActivity {
         }
 
         try {
-            List<TariffV2> tariffs = TariffV2Repository.load(this);
+            List<Tariff> tariffs = TariffRepository.load(this);
             if (sourceIndex >= tariffs.size()) {
                 showLoadError(null);
                 return;
@@ -102,7 +102,7 @@ public class TariffDetailV2Activity extends AppCompatActivity {
         }
     }
 
-    private void render(TariffV2 tariff) {
+    private void render(Tariff tariff) {
         categoryBadge.setText(categoryLabel(tariff.getCategory()));
         title.setText(tariff.getTitle());
         price.setText(tariff.getPrice());
@@ -136,7 +136,7 @@ public class TariffDetailV2Activity extends AppCompatActivity {
         if (!hasText(content)) return expandByDefault;
 
         View section = getLayoutInflater().inflate(
-                R.layout.item_tariff_detail_section_v2, sections, false);
+                R.layout.item_tariff_detail_section, sections, false);
         TextView sectionTitle = section.findViewById(R.id.section_title);
         TextView sectionContent = section.findViewById(R.id.section_content);
         ImageView sectionIcon = section.findViewById(R.id.section_icon);

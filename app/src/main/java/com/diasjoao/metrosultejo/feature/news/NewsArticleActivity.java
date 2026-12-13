@@ -36,9 +36,9 @@ import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class NewsDetailActivity extends AppCompatActivity {
+public class NewsArticleActivity extends AppCompatActivity {
 
-    private static final String TAG = "NewsDetailActivity";
+    private static final String TAG = "NewsArticleActivity";
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
@@ -53,7 +53,7 @@ public class NewsDetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_news_detail);
+        setContentView(R.layout.activity_news_article);
 
         newsUrl = getIntent().getStringExtra("NEWS_URL");
         newsTitle = getIntent().getStringExtra("NEWS_TITLE");

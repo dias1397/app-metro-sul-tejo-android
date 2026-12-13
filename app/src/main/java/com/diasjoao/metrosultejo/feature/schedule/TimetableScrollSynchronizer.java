@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-public class ScheduleV2ScrollSync {
+public class TimetableScrollSynchronizer {
 
     private final Set<RecyclerView> recyclers = Collections.newSetFromMap(new IdentityHashMap<>());
     private int scrollOffset;

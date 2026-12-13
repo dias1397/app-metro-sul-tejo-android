@@ -21,8 +21,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
-import com.diasjoao.metrosultejo.feature.departures.LiveV2Activity;
-import com.diasjoao.metrosultejo.feature.map.MapV2Activity;
+import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
+import com.diasjoao.metrosultejo.feature.map.NetworkMapActivity;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -41,7 +41,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class StationActivity extends AppCompatActivity {
+public class StationDetailsActivity extends AppCompatActivity {
 
     public static final String EXTRA_LINE_ID = "lineId";
     public static final String EXTRA_STATION_ID = "stationId";
@@ -86,7 +86,7 @@ public class StationActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_station);
+        setContentView(R.layout.activity_station_details);
 
         if (!readSelection()) {
             finish();
@@ -149,8 +149,8 @@ public class StationActivity extends AppCompatActivity {
         addServedLineRows();
         setupMapPreview();
         View.OnClickListener openMap = v -> {
-            Intent intent = new Intent(this, MapV2Activity.class);
-            intent.putExtra(MapV2Activity.EXTRA_STATION_NAME, stationName);
+            Intent intent = new Intent(this, NetworkMapActivity.class);
+            intent.putExtra(NetworkMapActivity.EXTRA_STATION_NAME, stationName);
             startActivity(intent);
         };
         findViewById(R.id.map_preview_card).setOnClickListener(openMap);
@@ -195,7 +195,7 @@ public class StationActivity extends AppCompatActivity {
     }
 
     private void openDepartures(StationRoute route) {
-        Intent intent = new Intent(this, LiveV2Activity.class);
+        Intent intent = new Intent(this, DeparturesActivity.class);
         intent.putExtra(EXTRA_LINE_ID, route.lineId);
         intent.putExtra(EXTRA_STATION_ID, route.stationIndex);
         startActivity(intent);

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/home_window_bg"
-    tools:context=".feature.settings.AboutV2Activity">
+    tools:context=".feature.settings.AboutActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -48,7 +48,7 @@
                 android:contentDescription="@string/app_logo_description"
                 android:elevation="6dp"
                 android:src="@mipmap/ic_launcher"
-                app:shapeAppearanceOverlay="@style/AboutV2LogoShape" />
+                app:shapeAppearanceOverlay="@style/AboutLogoShape" />
 
             <TextView
                 android:layout_width="wrap_content"

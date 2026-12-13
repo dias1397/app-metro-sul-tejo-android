@@ -1,6 +1,6 @@
 package com.diasjoao.metrosultejo.data.tariffs.model;
 
-public class TariffV2 {
+public class Tariff {
 
     private final String title;
     private final String price;
@@ -12,7 +12,7 @@ public class TariffV2 {
     private final TariffCategory category;
     private final int sourceIndex;
 
-    public TariffV2(String title, String price, String description, String definition,
+    public Tariff(String title, String price, String description, String definition,
                     String validity, String acquisition, String support,
                     TariffCategory category, int sourceIndex) {
         this.title = title;

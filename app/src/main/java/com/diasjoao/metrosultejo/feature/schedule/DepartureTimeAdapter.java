@@ -13,7 +13,7 @@ import com.diasjoao.metrosultejo.R;
 import java.util.Collections;
 import java.util.List;
 
-public class ScheduleV2TimeAdapter extends RecyclerView.Adapter<ScheduleV2TimeAdapter.TimeViewHolder> {
+public class DepartureTimeAdapter extends RecyclerView.Adapter<DepartureTimeAdapter.TimeViewHolder> {
 
     private List<String> times = Collections.emptyList();
 

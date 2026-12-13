@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
     android:orientation="vertical"
-    tools:context=".feature.schedule.ScheduleV2Activity">
+    tools:context=".feature.schedule.TimetableActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -182,7 +182,7 @@
                     android:overScrollMode="never"
                     android:scrollbars="vertical"
                     tools:itemCount="12"
-                    tools:listitem="@layout/item_schedule_v2_row" />
+                    tools:listitem="@layout/item_timetable_station" />
 
                 <ProgressBar
                     android:id="@+id/progress_bar"

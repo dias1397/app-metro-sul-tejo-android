@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class LinesV2Activity extends AppCompatActivity {
+public class LinesActivity extends AppCompatActivity {
 
     private static final int[][] LINE_STATION_RESOURCES = {
             {R.array.line_11_stations},
@@ -66,7 +66,7 @@ public class LinesV2Activity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_lines_v2);
+        setContentView(R.layout.activity_lines);
 
         initViews();
         setupWindow();
@@ -145,9 +145,9 @@ public class LinesV2Activity extends AppCompatActivity {
         String destination = stations[stations.length - 1];
 
         routeLineAccent.setBackgroundColor(color);
-        routeTitle.setText(getString(R.string.redesigned_route, origin, destination));
+        routeTitle.setText(getString(R.string.line_route, origin, destination));
         stationCount.setText(getResources().getQuantityString(
-                R.plurals.redesigned_station_count, stations.length, stations.length));
+                R.plurals.line_station_count, stations.length, stations.length));
         stationAdapter.submit(stations, color, selectedLine * 2 + 1);
     }
 
@@ -167,7 +167,7 @@ public class LinesV2Activity extends AppCompatActivity {
         @Override
         public StationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             View view = LayoutInflater.from(parent.getContext())
-                    .inflate(R.layout.item_redesigned_station, parent, false);
+                    .inflate(R.layout.item_line_station, parent, false);
             return new StationViewHolder(view);
         }
 
@@ -198,9 +198,9 @@ public class LinesV2Activity extends AppCompatActivity {
             holder.itemView.setOnClickListener(v -> {
                 int clickedPosition = holder.getBindingAdapterPosition();
                 if (clickedPosition == RecyclerView.NO_POSITION) return;
-                Intent intent = new Intent(LinesV2Activity.this, StationActivity.class);
-                intent.putExtra(StationActivity.EXTRA_LINE_ID, lineId);
-                intent.putExtra(StationActivity.EXTRA_STATION_ID, clickedPosition);
+                Intent intent = new Intent(LinesActivity.this, StationDetailsActivity.class);
+                intent.putExtra(StationDetailsActivity.EXTRA_LINE_ID, lineId);
+                intent.putExtra(StationDetailsActivity.EXTRA_STATION_ID, clickedPosition);
                 startActivity(intent);
             });
         }

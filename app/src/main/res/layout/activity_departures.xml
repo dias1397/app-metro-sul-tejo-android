@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".feature.departures.LiveV2Activity">
+    tools:context=".feature.departures.DeparturesActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -249,7 +249,7 @@
                 android:clipToPadding="false"
                 android:paddingHorizontal="4dp"
                 tools:itemCount="5"
-                tools:listitem="@layout/item_live_departure" />
+                tools:listitem="@layout/item_departure" />
 
             <LinearLayout
                 android:id="@+id/show_more"

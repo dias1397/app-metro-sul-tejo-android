@@ -21,12 +21,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.feature.news.News;
 import com.diasjoao.metrosultejo.feature.news.NewsAdapter;
-import com.diasjoao.metrosultejo.feature.departures.LiveV2Activity;
-import com.diasjoao.metrosultejo.feature.lines.LinesV2Activity;
-import com.diasjoao.metrosultejo.feature.map.MapV2Activity;
-import com.diasjoao.metrosultejo.feature.schedule.ScheduleV2Activity;
-import com.diasjoao.metrosultejo.feature.settings.SettingsV2Activity;
-import com.diasjoao.metrosultejo.feature.tariffs.TariffsV2Activity;
+import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
+import com.diasjoao.metrosultejo.feature.lines.LinesActivity;
+import com.diasjoao.metrosultejo.feature.map.NetworkMapActivity;
+import com.diasjoao.metrosultejo.feature.schedule.TimetableActivity;
+import com.diasjoao.metrosultejo.feature.settings.SettingsActivity;
+import com.diasjoao.metrosultejo.feature.tariffs.TariffsActivity;
 import com.diasjoao.metrosultejo.common.util.NetworkUtils;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
@@ -51,11 +51,11 @@ import android.os.Looper;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
-import com.diasjoao.metrosultejo.feature.departures.StationSchedule;
+import com.diasjoao.metrosultejo.feature.departures.ScheduleTimes;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class MainV2Activity extends AppCompatActivity {
+public class HomeActivity extends AppCompatActivity {
 
     // Default selection for the next-departure card.
     // Temporary: will be replaced by the user's favourite line/station (future feature).
@@ -107,7 +107,7 @@ public class MainV2Activity extends AppCompatActivity {
         applySavedTheme();
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main_v2);
+        setContentView(R.layout.activity_home);
 
         initViews();
         setupWindow();
@@ -176,7 +176,7 @@ public class MainV2Activity extends AppCompatActivity {
         toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
             if (id == R.id.action_settings) {
-                open(SettingsV2Activity.class);
+                open(SettingsActivity.class);
                 return true;
             }
             return false;
@@ -191,11 +191,11 @@ public class MainV2Activity extends AppCompatActivity {
     }
 
     private void setupNextDepartureCard() {
-        nextStation.setText(StationSchedule.stationName(this, DEFAULT_LINE_INDEX, DEFAULT_STATION_INDEX));
-        nextLine.setText(getString(R.string.home_direction, StationSchedule.terminal(DEFAULT_LINE_INDEX)));
+        nextStation.setText(ScheduleTimes.stationName(this, DEFAULT_LINE_INDEX, DEFAULT_STATION_INDEX));
+        nextLine.setText(getString(R.string.home_direction, ScheduleTimes.terminal(DEFAULT_LINE_INDEX)));
 
         nextCard.setOnClickListener(v -> {
-            Intent intent = new Intent(this, LiveV2Activity.class);
+            Intent intent = new Intent(this, DeparturesActivity.class);
             intent.putExtra("lineId", DEFAULT_LINE_INDEX + 1);   // live screen expects 1-based
             intent.putExtra("stationId", DEFAULT_STATION_INDEX);
             startActivity(intent);
@@ -237,12 +237,12 @@ public class MainV2Activity extends AppCompatActivity {
         startActivity(new Intent(this, target));
     }
 
-    private void openLines() { open(LinesV2Activity.class); }
-    private void openMap() { open(MapV2Activity.class); }
-    private void openTariffs() { open(TariffsV2Activity.class); }
+    private void openLines() { open(LinesActivity.class); }
+    private void openMap() { open(NetworkMapActivity.class); }
+    private void openTariffs() { open(TariffsActivity.class); }
 
     private void openSchedule() {
-        Intent intent = new Intent(this, ScheduleV2Activity.class);
+        Intent intent = new Intent(this, TimetableActivity.class);
         intent.putExtra("seasonId", 2);
         startActivity(intent);
     }
@@ -317,7 +317,7 @@ public class MainV2Activity extends AppCompatActivity {
         if (loadingTimes) return;
         loadingTimes = true;
         scheduleExecutor.execute(() -> {
-            StationSchedule schedule = StationSchedule.load(
+            ScheduleTimes schedule = ScheduleTimes.load(
                     getApplicationContext(), DEFAULT_LINE_INDEX, DEFAULT_STATION_INDEX);
             runOnUiThread(() -> {
                 loadingTimes = false;

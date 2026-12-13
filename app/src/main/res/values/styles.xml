@@ -80,7 +80,7 @@
         <item name="strokeWidth">@dimen/home_card_stroke_width</item>
     </style>
 
-    <style name="AboutV2LogoShape">
+    <style name="AboutLogoShape">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>

@@ -21,7 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
-import com.diasjoao.metrosultejo.feature.departures.DepartureAdapter;
+import com.diasjoao.metrosultejo.feature.departures.UpcomingDeparturesAdapter;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
 import com.diasjoao.metrosultejo.common.util.DateUtils;
 import com.google.android.gms.ads.AdRequest;
@@ -34,7 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class LiveV2Activity extends AppCompatActivity {
+public class DeparturesActivity extends AppCompatActivity {
 
     private static final int MAX_FOLLOWING_COLLAPSED = 5;
     private static final int[] LINE_NAMES = {
@@ -60,7 +60,7 @@ public class LiveV2Activity extends AppCompatActivity {
     };
 
     private ScheduleRepository repository;
-    private DepartureAdapter adapter;
+    private UpcomingDeparturesAdapter adapter;
 
     private AutoCompleteTextView dropdownLine, dropdownStation;
     private View lastRow, nextCard, followingCard, errorLayout;
@@ -83,7 +83,7 @@ public class LiveV2Activity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_live_v2);
+        setContentView(R.layout.activity_departures);
 
         repository = new ScheduleRepository(this);
 
@@ -185,7 +185,7 @@ public class LiveV2Activity extends AppCompatActivity {
     }
 
     private void setupList() {
-        adapter = new DepartureAdapter();
+        adapter = new UpcomingDeparturesAdapter();
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
         recyclerView.setItemAnimator(null);   // avoids every row flashing on each minute update

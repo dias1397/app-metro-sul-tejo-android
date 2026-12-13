@@ -14,10 +14,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.data.tariffs.TariffV2Repository;
+import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffV2;
-import com.diasjoao.metrosultejo.feature.tariffs.TariffV2Adapter;
+import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
+import com.diasjoao.metrosultejo.feature.tariffs.TariffAdapter;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
@@ -26,17 +26,17 @@ import com.google.android.material.appbar.MaterialToolbar;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TariffsV2Activity extends AppCompatActivity {
+public class TariffsActivity extends AppCompatActivity {
 
-    private final List<TariffV2> tariffs = new ArrayList<>();
-    private TariffV2Adapter adapter;
+    private final List<Tariff> tariffs = new ArrayList<>();
+    private TariffAdapter adapter;
     private TextView[] filters;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_tariffs_v2);
+        setContentView(R.layout.activity_tariffs);
 
         setupWindow();
         loadTariffs();
@@ -65,7 +65,7 @@ public class TariffsV2Activity extends AppCompatActivity {
     private void loadTariffs() {
         try {
             tariffs.clear();
-            tariffs.addAll(TariffV2Repository.load(this));
+            tariffs.addAll(TariffRepository.load(this));
         } catch (Exception exception) {
             exception.printStackTrace();
         }
@@ -73,7 +73,7 @@ public class TariffsV2Activity extends AppCompatActivity {
 
     private void setupRecycler() {
         RecyclerView recyclerView = findViewById(R.id.tariffs_recycler);
-        adapter = new TariffV2Adapter(this, tariffs);
+        adapter = new TariffAdapter(this, tariffs);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
         recyclerView.setItemAnimator(null);

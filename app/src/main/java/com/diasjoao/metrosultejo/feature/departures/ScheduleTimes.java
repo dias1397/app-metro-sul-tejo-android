@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public final class StationSchedule {
+public final class ScheduleTimes {
 
     private static final int[] LINE_STATIONS = {
             R.array.line_11_stations, R.array.line_12_stations, R.array.line_21_stations,
@@ -26,13 +26,13 @@ public final class StationSchedule {
     public final List<LocalDateTime> times;
     public final LocalDateTime validUntil;   // end of the service day (03:00)
 
-    private StationSchedule(List<LocalDateTime> times, LocalDateTime validUntil) {
+    private ScheduleTimes(List<LocalDateTime> times, LocalDateTime validUntil) {
         this.times = times;
         this.validUntil = validUntil;
     }
 
     /** Reads schedule.json: call off the main thread. Indexes are 0-based. */
-    public static StationSchedule load(Context context, int lineIndex, int stationIndex) {
+    public static ScheduleTimes load(Context context, int lineIndex, int stationIndex) {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime serviceNow = now.minusHours(3);   // service day ends at 03:00
         int seasonId = DateUtils.getSeasonId(serviceNow);
@@ -50,7 +50,7 @@ public final class StationSchedule {
                             && t.isBefore(validUntil))
                     .collect(Collectors.toList());
         }
-        return new StationSchedule(times, validUntil);
+        return new ScheduleTimes(times, validUntil);
     }
 
     public static String stationName(Context context, int lineIndex, int stationIndex) {

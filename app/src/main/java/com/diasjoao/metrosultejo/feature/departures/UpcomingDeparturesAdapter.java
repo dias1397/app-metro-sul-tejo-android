@@ -15,7 +15,7 @@ import com.diasjoao.metrosultejo.feature.departures.DeparturesUi.Row;
 
 import java.time.format.DateTimeFormatter;
 
-public class DepartureAdapter extends ListAdapter<Row, DepartureAdapter.VH> {
+public class UpcomingDeparturesAdapter extends ListAdapter<Row, UpcomingDeparturesAdapter.VH> {
 
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
 
@@ -28,7 +28,7 @@ public class DepartureAdapter extends ListAdapter<Row, DepartureAdapter.VH> {
         }
     };
 
-    public DepartureAdapter() {
+    public UpcomingDeparturesAdapter() {
         super(DIFF);
     }
 
@@ -36,7 +36,7 @@ public class DepartureAdapter extends ListAdapter<Row, DepartureAdapter.VH> {
     @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         return new VH(LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_live_departure, parent, false));
+                .inflate(R.layout.item_departure, parent, false));
     }
 
     @Override

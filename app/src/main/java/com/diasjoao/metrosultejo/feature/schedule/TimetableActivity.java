@@ -25,8 +25,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
-import com.diasjoao.metrosultejo.feature.schedule.ScheduleV2Adapter;
-import com.diasjoao.metrosultejo.feature.schedule.ScheduleV2ScrollSync;
+import com.diasjoao.metrosultejo.feature.schedule.TimetableStationAdapter;
+import com.diasjoao.metrosultejo.feature.schedule.TimetableScrollSynchronizer;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
@@ -42,7 +42,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class ScheduleV2Activity extends AppCompatActivity {
+public class TimetableActivity extends AppCompatActivity {
 
     private static final int[] LINE_COLORS = {
             R.color.linha1, R.color.linha1, R.color.linha2,
@@ -69,14 +69,14 @@ public class ScheduleV2Activity extends AppCompatActivity {
     private ProgressBar progressBar;
     private RecyclerView timetable;
     private AdView adView;
-    private ScheduleV2Adapter scheduleAdapter;
-    private ScheduleV2ScrollSync scrollSync;
+    private TimetableStationAdapter scheduleAdapter;
+    private TimetableScrollSynchronizer scrollSync;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_schedule_v2);
+        setContentView(R.layout.activity_timetable);
 
         selectedSeasonId = getIntent().getIntExtra("seasonId", 1);
         initViews();
@@ -246,8 +246,8 @@ public class ScheduleV2Activity extends AppCompatActivity {
     }
 
     private void setupTimetable() {
-        scrollSync = new ScheduleV2ScrollSync();
-        scheduleAdapter = new ScheduleV2Adapter(scrollSync);
+        scrollSync = new TimetableScrollSynchronizer();
+        scheduleAdapter = new TimetableStationAdapter(scrollSync);
         timetable.setLayoutManager(new LinearLayoutManager(this));
         timetable.setAdapter(scheduleAdapter);
     }

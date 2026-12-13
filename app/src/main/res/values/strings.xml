@@ -4,8 +4,8 @@
     <string name="version">Versão</string>
     <string name="appVersionNumber">2.3</string>
 
-    <string name="redesigned_route">%1$s → %2$s</string>
-    <plurals name="redesigned_station_count">
+    <string name="line_route">%1$s → %2$s</string>
+    <plurals name="line_station_count">
         <item quantity="one">%d estação · Toque para ver detalhes</item>
         <item quantity="other">%d estações · Toque numa estação para ver detalhes</item>
     </plurals>

@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.feature.news.News;
-import com.diasjoao.metrosultejo.feature.news.NewsDetailActivity;
+import com.diasjoao.metrosultejo.feature.news.NewsArticleActivity;
 import com.squareup.picasso.Picasso;
 
 import java.util.List;
@@ -61,7 +61,7 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
         }
 
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, NewsDetailActivity.class);
+            Intent intent = new Intent(context, NewsArticleActivity.class);
             intent.putExtra("NEWS_TITLE", news.getTitle());
             intent.putExtra("NEWS_URL", news.getUrl());
             intent.putExtra("NEWS_DETAILS", news.getDetails());

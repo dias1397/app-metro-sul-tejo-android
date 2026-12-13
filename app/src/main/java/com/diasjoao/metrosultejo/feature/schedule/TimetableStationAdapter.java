@@ -18,14 +18,14 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class ScheduleV2Adapter extends RecyclerView.Adapter<ScheduleV2Adapter.StationViewHolder> {
+public class TimetableStationAdapter extends RecyclerView.Adapter<TimetableStationAdapter.StationViewHolder> {
 
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
-    private final ScheduleV2ScrollSync scrollSync;
+    private final TimetableScrollSynchronizer scrollSync;
     private List<Station> stations = Collections.emptyList();
     private int lineColor;
 
-    public ScheduleV2Adapter(ScheduleV2ScrollSync scrollSync) {
+    public TimetableStationAdapter(TimetableScrollSynchronizer scrollSync) {
         this.scrollSync = scrollSync;
     }
 
@@ -40,7 +40,7 @@ public class ScheduleV2Adapter extends RecyclerView.Adapter<ScheduleV2Adapter.St
     @Override
     public StationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_schedule_v2_row, parent, false);
+                .inflate(R.layout.item_timetable_station, parent, false);
         return new StationViewHolder(view);
     }
 
@@ -75,7 +75,7 @@ public class ScheduleV2Adapter extends RecyclerView.Adapter<ScheduleV2Adapter.St
         final TextView stationName;
         final View lineAccent;
         final RecyclerView times;
-        final ScheduleV2TimeAdapter timeAdapter;
+        final DepartureTimeAdapter timeAdapter;
 
         StationViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -85,7 +85,7 @@ public class ScheduleV2Adapter extends RecyclerView.Adapter<ScheduleV2Adapter.St
             times.setLayoutManager(new LinearLayoutManager(
                     itemView.getContext(), RecyclerView.HORIZONTAL, false));
             times.setNestedScrollingEnabled(false);
-            timeAdapter = new ScheduleV2TimeAdapter();
+            timeAdapter = new DepartureTimeAdapter();
             times.setAdapter(timeAdapter);
         }
     }

@@ -21,7 +21,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.diasjoao.metrosultejo.R;
 import com.google.android.material.appbar.MaterialToolbar;
 
-public class SettingsV2Activity extends AppCompatActivity {
+public class SettingsActivity extends AppCompatActivity {
 
     private static final String PREFS_NAME = "settings";
     private static final String THEME_KEY = "theme_mode";
@@ -38,7 +38,7 @@ public class SettingsV2Activity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_settings_v2);
+        setContentView(R.layout.activity_settings);
 
         setupWindow();
         preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
@@ -144,7 +144,7 @@ public class SettingsV2Activity extends AppCompatActivity {
     }
 
     private void openAbout() {
-        startActivity(new Intent(this, AboutV2Activity.class));
+        startActivity(new Intent(this, AboutActivity.class));
     }
 
     private void openPlayStoreForRating() {

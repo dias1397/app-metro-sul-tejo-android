@@ -13,19 +13,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffV2;
-import com.diasjoao.metrosultejo.feature.tariffs.TariffDetailV2Activity;
+import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
+import com.diasjoao.metrosultejo.feature.tariffs.TariffDetailsActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class TariffV2Adapter extends RecyclerView.Adapter<TariffV2Adapter.GroupViewHolder> {
+public class TariffAdapter extends RecyclerView.Adapter<TariffAdapter.GroupViewHolder> {
 
     private final Context context;
-    private final List<TariffV2> tariffs;
+    private final List<Tariff> tariffs;
     private final List<Row> rows = new ArrayList<>();
 
-    public TariffV2Adapter(Context context, List<TariffV2> tariffs) {
+    public TariffAdapter(Context context, List<Tariff> tariffs) {
         this.context = context;
         this.tariffs = tariffs;
         setCategory(null);
@@ -39,8 +39,8 @@ public class TariffV2Adapter extends RecyclerView.Adapter<TariffV2Adapter.GroupV
                 : new TariffCategory[]{category};
 
         for (TariffCategory current : categories) {
-            List<TariffV2> grouped = new ArrayList<>();
-            for (TariffV2 tariff : tariffs) {
+            List<Tariff> grouped = new ArrayList<>();
+            for (Tariff tariff : tariffs) {
                 if (tariff.getCategory() == current) {
                     grouped.add(tariff);
                 }
@@ -55,7 +55,7 @@ public class TariffV2Adapter extends RecyclerView.Adapter<TariffV2Adapter.GroupV
     @Override
     public GroupViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_tariff_v2_group, parent, false);
+                .inflate(R.layout.item_tariff_group, parent, false);
         return new GroupViewHolder(view);
     }
 
@@ -85,13 +85,13 @@ public class TariffV2Adapter extends RecyclerView.Adapter<TariffV2Adapter.GroupV
         }
     }
 
-    private void bindGroup(GroupViewHolder holder, List<TariffV2> tariffs) {
+    private void bindGroup(GroupViewHolder holder, List<Tariff> tariffs) {
         holder.rows.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(holder.rows.getContext());
 
         for (int i = 0; i < tariffs.size(); i++) {
-            TariffV2 tariff = tariffs.get(i);
-            View row = inflater.inflate(R.layout.item_tariff_v2, holder.rows, false);
+            Tariff tariff = tariffs.get(i);
+            View row = inflater.inflate(R.layout.item_tariff, holder.rows, false);
             TextView name = row.findViewById(R.id.tariff_name);
             TextView price = row.findViewById(R.id.tariff_price);
             TextView freeBadge = row.findViewById(R.id.tariff_free_badge);
@@ -101,8 +101,8 @@ public class TariffV2Adapter extends RecyclerView.Adapter<TariffV2Adapter.GroupV
             price.setVisibility(isFree ? View.GONE : View.VISIBLE);
             freeBadge.setVisibility(isFree ? View.VISIBLE : View.GONE);
             row.setOnClickListener(v -> {
-                Intent intent = new Intent(context, TariffDetailV2Activity.class);
-                intent.putExtra(TariffDetailV2Activity.EXTRA_TARIFF_INDEX, tariff.getSourceIndex());
+                Intent intent = new Intent(context, TariffDetailsActivity.class);
+                intent.putExtra(TariffDetailsActivity.EXTRA_TARIFF_INDEX, tariff.getSourceIndex());
                 context.startActivity(intent);
             });
             holder.rows.addView(row);
@@ -121,9 +121,9 @@ public class TariffV2Adapter extends RecyclerView.Adapter<TariffV2Adapter.GroupV
 
     static class Row {
         final TariffCategory category;
-        final List<TariffV2> tariffs;
+        final List<Tariff> tariffs;
 
-        Row(TariffCategory category, List<TariffV2> tariffs) {
+        Row(TariffCategory category, List<Tariff> tariffs) {
             this.category = category;
             this.tariffs = tariffs;
         }

@@ -30,8 +30,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
-import com.diasjoao.metrosultejo.feature.departures.LiveV2Activity;
-import com.diasjoao.metrosultejo.feature.lines.StationActivity;
+import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
+import com.diasjoao.metrosultejo.feature.lines.StationDetailsActivity;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -69,7 +69,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class MapV2Activity extends AppCompatActivity {
+public class NetworkMapActivity extends AppCompatActivity {
 
     public static final String EXTRA_STATION_NAME = "stationName";
 
@@ -122,7 +122,7 @@ public class MapV2Activity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         MapLibre.getInstance(this);
-        setContentView(R.layout.activity_map_v2);
+        setContentView(R.layout.activity_network_map);
 
         locationPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestMultiplePermissions(), permissions -> {
@@ -445,7 +445,7 @@ public class MapV2Activity extends AppCompatActivity {
         handle.setOnTouchListener(new View.OnTouchListener() {
             private float downY;
             private boolean dragging;
-            private final int touchSlop = ViewConfiguration.get(MapV2Activity.this).getScaledTouchSlop();
+            private final int touchSlop = ViewConfiguration.get(NetworkMapActivity.this).getScaledTouchSlop();
 
             @Override
             public boolean onTouch(View view, MotionEvent event) {
@@ -578,9 +578,9 @@ public class MapV2Activity extends AppCompatActivity {
             showStationUnavailable();
             return;
         }
-        Intent intent = new Intent(this, StationActivity.class);
-        intent.putExtra(StationActivity.EXTRA_LINE_ID, selection.lineId);
-        intent.putExtra(StationActivity.EXTRA_STATION_ID, selection.stationIndex);
+        Intent intent = new Intent(this, StationDetailsActivity.class);
+        intent.putExtra(StationDetailsActivity.EXTRA_LINE_ID, selection.lineId);
+        intent.putExtra(StationDetailsActivity.EXTRA_STATION_ID, selection.stationIndex);
         startActivity(intent);
     }
 
@@ -631,9 +631,9 @@ public class MapV2Activity extends AppCompatActivity {
     }
 
     private void openDepartures(StationRouteSelection selection) {
-        Intent intent = new Intent(this, LiveV2Activity.class);
-        intent.putExtra(StationActivity.EXTRA_LINE_ID, selection.lineId);
-        intent.putExtra(StationActivity.EXTRA_STATION_ID, selection.stationIndex);
+        Intent intent = new Intent(this, DeparturesActivity.class);
+        intent.putExtra(StationDetailsActivity.EXTRA_LINE_ID, selection.lineId);
+        intent.putExtra(StationDetailsActivity.EXTRA_STATION_ID, selection.stationIndex);
         startActivity(intent);
     }
 

@@ -3,7 +3,7 @@ package com.diasjoao.metrosultejo.data.tariffs;
 import android.content.Context;
 
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffV2;
+import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -16,12 +16,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class TariffV2Repository {
+public final class TariffRepository {
 
-    private TariffV2Repository() {
+    private TariffRepository() {
     }
 
-    public static List<TariffV2> load(Context context) throws IOException {
+    public static List<Tariff> load(Context context) throws IOException {
         try (InputStream inputStream = context.getAssets().open("tariffs.json")) {
             try (InputStreamReader reader = new InputStreamReader(inputStream, StandardCharsets.UTF_8)) {
                 return parse(JsonParser.parseReader(reader).getAsJsonObject());
@@ -29,8 +29,8 @@ public final class TariffV2Repository {
         }
     }
 
-    private static List<TariffV2> parse(JsonObject root) {
-        List<TariffV2> tariffs = new ArrayList<>();
+    private static List<Tariff> parse(JsonObject root) {
+        List<Tariff> tariffs = new ArrayList<>();
         JsonArray entries = root.getAsJsonArray("tarifarios");
 
         for (int i = 0; i < entries.size(); i++) {
@@ -38,7 +38,7 @@ public final class TariffV2Repository {
             String title = getOptionalString(entry, "title");
             String price = getOptionalString(entry, "price");
 
-            tariffs.add(new TariffV2(
+            tariffs.add(new Tariff(
                     title,
                     price,
                     getOptionalString(entry, "descrição"),
