@@ -51,6 +51,9 @@
             android:name=".ui.activity.ScheduleActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activity.ScheduleV2Activity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activity.MapActivity"
             android:exported="false" />
         <activity

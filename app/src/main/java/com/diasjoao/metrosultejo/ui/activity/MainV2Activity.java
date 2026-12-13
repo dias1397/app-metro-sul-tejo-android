@@ -236,7 +236,7 @@ public class MainV2Activity extends AppCompatActivity {
     private void openTariffs() { open(TariffsV2Activity.class); }
 
     private void openSchedule() {
-        Intent intent = new Intent(this, ScheduleActivity.class);
+        Intent intent = new Intent(this, ScheduleV2Activity.class);
         intent.putExtra("seasonId", 2);
         startActivity(intent);
     }

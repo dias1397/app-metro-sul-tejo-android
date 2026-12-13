@@ -93,6 +93,11 @@
     <string name="season_of_the_year">Estação do ano</string>
     <string name="summer">Verão</string>
     <string name="winter">Inverno</string>
+    <string name="schedule_line_direction">Linha e sentido</string>
+    <string name="schedule_weekdays">Dias úteis</string>
+    <string name="schedule_saturday">Sábado</string>
+    <string name="schedule_sunday">Domingo</string>
+    <string name="schedule_empty">Não há horários disponíveis para esta seleção.</string>
 
     <string name="placeholder_text">Placeholder text</string>
 

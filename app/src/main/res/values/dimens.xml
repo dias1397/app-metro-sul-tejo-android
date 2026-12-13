@@ -3,6 +3,7 @@
     <dimen name="line_chip_elevation">1dp</dimen>
     <dimen name="home_card_elevation">2dp</dimen>
     <dimen name="home_card_stroke_width">0dp</dimen>
+    <dimen name="schedule_station_name_width">108dp</dimen>
 
     <dimen name="tariff_radius_group">16dp</dimen>
     <dimen name="tariff_radius_hero">20dp</dimen>
