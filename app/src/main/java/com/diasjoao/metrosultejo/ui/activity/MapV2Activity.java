@@ -284,8 +284,8 @@ public class MapV2Activity extends AppCompatActivity {
             layer.setProperties(
                     PropertyFactory.lineColor(colorHex(getColor(colorResource))),
                     PropertyFactory.lineWidth(4.0f),
-                    PropertyFactory.lineCap("round"),
-                    PropertyFactory.lineJoin("round")
+                    PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+                    PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)
             );
             style.addLayer(layer);
             routeLayers.put(lineIndex, layer);
@@ -334,7 +334,7 @@ public class MapV2Activity extends AppCompatActivity {
                 PropertyFactory.textColor("#FFFFFF"),
                 PropertyFactory.textHaloColor("#17212B"),
                 PropertyFactory.textHaloWidth(1.5f),
-                PropertyFactory.textAnchor("left"),
+                PropertyFactory.textAnchor(Property.TEXT_ANCHOR_LEFT),
                 PropertyFactory.textOffset(new Float[]{0.8f, 0.0f}),
                 PropertyFactory.textAllowOverlap(false)
         );
