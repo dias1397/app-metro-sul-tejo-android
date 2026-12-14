@@ -23,6 +23,10 @@
         <item name="navigationIconTint">?attr/colorOnPrimary</item>
     </style>
 
+    <style name="AppBannerSlot">
+        <item name="android:background">@color/colorSurface</item>
+    </style>
+
     <style name="AppToolbarTitle" parent="TextAppearance.MaterialComponents.Headline5">
         <item name="android:textColor">?attr/colorOnPrimary</item>
         <item name="android:textSize">@dimen/app_toolbar_title_size</item>

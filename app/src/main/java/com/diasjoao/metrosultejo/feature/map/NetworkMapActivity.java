@@ -29,10 +29,10 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
 import com.diasjoao.metrosultejo.feature.lines.StationDetailsActivity;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -147,7 +147,7 @@ public class NetworkMapActivity extends AppCompatActivity {
         setupMap(savedInstanceState);
         setupMapControls();
         setupStationCardDrag();
-        ((AdView) findViewById(R.id.ad_view)).loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, (AdView) findViewById(R.id.ad_view));
     }
 
     private void setupWindow() {

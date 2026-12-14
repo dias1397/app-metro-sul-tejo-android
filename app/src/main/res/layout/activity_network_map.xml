@@ -6,21 +6,19 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/home_window_bg"
+    android:background="?android:attr/colorBackground"
     tools:context=".feature.map.NetworkMapActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/AppToolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="?attr/colorOnPrimary"
-        app:title="@string/map"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        app:title="@string/map" />
 
     <FrameLayout
         android:id="@+id/map_container"
@@ -354,10 +352,10 @@
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/ad_view"
+        style="@style/AppBannerSlot"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:elevation="8dp"
-        app:adSize="BANNER"
         app:adUnitId="@string/map_activity_banner_ad"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

@@ -9,16 +9,17 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
 import com.diasjoao.metrosultejo.feature.tariffs.TariffAdapter;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -58,6 +59,8 @@ public class TariffsActivity extends AppCompatActivity {
             v.setPadding(0, 0, 0, bars.bottom);
             return insets;
         });
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
 
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
     }
@@ -117,6 +120,6 @@ public class TariffsActivity extends AppCompatActivity {
     private void setupAds() {
         MobileAds.initialize(this, initializationStatus -> {});
         AdView adView = findViewById(R.id.adView);
-        adView.loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, adView);
     }
 }

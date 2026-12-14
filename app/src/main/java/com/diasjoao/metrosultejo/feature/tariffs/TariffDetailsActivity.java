@@ -17,10 +17,10 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -195,6 +195,6 @@ public class TariffDetailsActivity extends AppCompatActivity {
     private void setupAds() {
         MobileAds.initialize(this, initializationStatus -> {});
         AdView adView = findViewById(R.id.adView);
-        adView.loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, adView);
     }
 }

@@ -11,13 +11,11 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/AppToolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="?attr/colorOnPrimary"
-        app:title="@string/schedule"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        app:title="@string/schedule" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/filter_card"
@@ -207,8 +205,8 @@
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/adView"
+        style="@style/AppBannerSlot"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:adSize="BANNER"
         app:adUnitId="@string/schedule_activity_banner_ad" />
 </LinearLayout>

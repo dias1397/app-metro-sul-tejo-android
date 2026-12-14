@@ -5,22 +5,20 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/home_window_bg"
+    android:background="?android:attr/colorBackground"
     tools:context=".feature.settings.SettingsActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/AppToolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="?attr/colorOnPrimary"
         app:title="@string/settings"
-        app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline5"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        />
 
     <ScrollView
         android:layout_width="0dp"

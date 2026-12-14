@@ -23,11 +23,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
 import com.diasjoao.metrosultejo.feature.schedule.TimetableStationAdapter;
 import com.diasjoao.metrosultejo.feature.schedule.TimetableScrollSynchronizer;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -254,7 +254,7 @@ public class TimetableActivity extends AppCompatActivity {
 
     private void setupAds() {
         MobileAds.initialize(this, status -> { });
-        adView.loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, adView);
     }
 
     private void updateDayButtons() {

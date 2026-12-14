@@ -10,18 +10,15 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/newsDetailToolbar"
+        style="@style/AppToolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:menu="@menu/news_detail_menu"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="?attr/colorOnPrimary"
-        app:title="@string/news_detail_title"
-        app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        app:title="@string/news_detail_title" />
 
     <ScrollView
         android:id="@+id/newsDetailScroll"
@@ -139,9 +136,9 @@
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/newsDetailAdView"
+        style="@style/AppBannerSlot"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:adSize="BANNER"
         app:adUnitId="@string/news_activity_banner_ad"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

@@ -14,17 +14,18 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
 import com.diasjoao.metrosultejo.feature.departures.UpcomingDeparturesAdapter;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
 import com.diasjoao.metrosultejo.common.util.DateUtils;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 
@@ -94,7 +95,7 @@ public class DeparturesActivity extends AppCompatActivity {
         setupList();
         loadTimes();
 
-        ((AdView) findViewById(R.id.adView)).loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, (AdView) findViewById(R.id.adView));
     }
 
     // ---------- setup ----------
@@ -138,6 +139,8 @@ public class DeparturesActivity extends AppCompatActivity {
             v.setPadding(0, 0, 0, bars.bottom);
             return insets;
         });
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
 
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
     }

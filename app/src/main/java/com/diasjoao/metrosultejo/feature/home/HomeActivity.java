@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.feature.news.News;
 import com.diasjoao.metrosultejo.feature.news.NewsAdapter;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
@@ -28,7 +29,6 @@ import com.diasjoao.metrosultejo.feature.schedule.TimetableActivity;
 import com.diasjoao.metrosultejo.feature.settings.SettingsActivity;
 import com.diasjoao.metrosultejo.feature.tariffs.TariffsActivity;
 import com.diasjoao.metrosultejo.common.util.NetworkUtils;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -228,7 +228,7 @@ public class HomeActivity extends AppCompatActivity {
 
     private void setupAds() {
         MobileAds.initialize(this, status -> { });
-        adBannerView.loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, adBannerView);
     }
 
     // ---------- navigation ----------

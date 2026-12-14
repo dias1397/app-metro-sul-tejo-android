@@ -5,21 +5,19 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/home_window_bg"
+    android:background="?android:attr/colorBackground"
     tools:context=".feature.home.HomeActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/AppToolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:menu="@menu/menu_home"
-        app:title="@string/app_name"
-        app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline5"
-        app:titleTextColor="?attr/colorOnPrimary"/>
+        app:title="@string/app_name" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/next_card"
@@ -338,9 +336,9 @@
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/adView"
+        style="@style/AppBannerSlot"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:adSize="BANNER"
         app:adUnitId="@string/main_activity_banner_ad"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

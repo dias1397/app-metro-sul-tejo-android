@@ -21,7 +21,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
-import com.google.android.gms.ads.AdRequest;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -156,7 +156,7 @@ public class NewsArticleActivity extends AppCompatActivity {
     private void setupAds() {
         MobileAds.initialize(this, initializationStatus -> { });
         adBannerView = findViewById(R.id.newsDetailAdView);
-        adBannerView.loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, adBannerView);
     }
 
     private void loadArticle() {

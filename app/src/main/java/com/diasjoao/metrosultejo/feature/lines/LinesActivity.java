@@ -22,7 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
-import com.google.android.gms.ads.AdRequest;
+import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -73,7 +73,7 @@ public class LinesActivity extends AppCompatActivity {
         setupToolbar();
         setupStations();
         setupSelectors();
-        ((AdView) findViewById(R.id.adView)).loadAd(new AdRequest.Builder().build());
+        AnchoredBannerAd.load(this, (AdView) findViewById(R.id.adView));
     }
 
     private void initViews() {
