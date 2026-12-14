@@ -37,29 +37,38 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_all"
-                style="@style/TariffFilterSelected"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
                 android:text="@string/tariffs_v2_filter_all" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_tickets"
-                style="@style/TariffFilter"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
                 android:text="@string/tariffs_v2_filter_tickets" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_passes"
-                style="@style/TariffFilter"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
                 android:text="@string/tariffs_v2_filter_passes" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_complements"
-                style="@style/TariffFilter"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
                 android:text="@string/tariffs_v2_filter_complements" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_navegante"
-                style="@style/TariffFilter"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
                 android:text="@string/tariffs_v2_filter_navegante" />
         </LinearLayout>
     </HorizontalScrollView>

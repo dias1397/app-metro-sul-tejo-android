@@ -3,7 +3,6 @@ package com.diasjoao.metrosultejo.feature.tariffs;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
@@ -23,6 +23,7 @@ import com.diasjoao.metrosultejo.feature.tariffs.TariffAdapter;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +32,7 @@ public class TariffsActivity extends AppCompatActivity {
 
     private final List<Tariff> tariffs = new ArrayList<>();
     private TariffAdapter adapter;
-    private TextView[] filters;
+    private MaterialButton[] filters;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,7 +84,7 @@ public class TariffsActivity extends AppCompatActivity {
     }
 
     private void setupFilters() {
-        filters = new TextView[]{
+        filters = new MaterialButton[]{
                 findViewById(R.id.filter_all),
                 findViewById(R.id.filter_tickets),
                 findViewById(R.id.filter_passes),
@@ -96,24 +97,21 @@ public class TariffsActivity extends AppCompatActivity {
         bindFilter(filters[2], TariffCategory.PASSES);
         bindFilter(filters[3], TariffCategory.COMPLEMENTOS);
         bindFilter(filters[4], TariffCategory.NAVEGANTE);
+        selectFilter(filters[0]);
     }
 
-    private void bindFilter(TextView filter, TariffCategory category) {
+    private void bindFilter(MaterialButton filter, TariffCategory category) {
         filter.setOnClickListener(v -> {
             selectFilter(filter);
             adapter.setCategory(category);
         });
     }
 
-    private void selectFilter(TextView selected) {
-        for (TextView filter : filters) {
+    private void selectFilter(MaterialButton selected) {
+        for (MaterialButton filter : filters) {
             boolean isSelected = filter == selected;
-            filter.setBackgroundResource(isSelected
-                    ? R.drawable.shape_tariff_filter_selected
-                    : R.drawable.shape_tariff_filter);
-            filter.setTextColor(isSelected
-                    ? getResources().getColor(R.color.White, getTheme())
-                    : getResources().getColor(R.color.colorOnSurface, getTheme()));
+            FilterChipStyler.apply(
+                    this, filter, isSelected, R.color.colorPrimary, R.color.colorPrimary);
         }
     }
 

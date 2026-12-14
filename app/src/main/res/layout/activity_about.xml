@@ -161,14 +161,9 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/about_rate_button"
+                style="@style/AppButtonPrimary"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
                 android:text="@string/about_v2_rate"
-                android:textAllCaps="false"
-                android:textSize="13sp"
-                app:backgroundTint="@color/home_shortcut_bg"
-                app:cornerRadius="20dp"
                 app:icon="@drawable/ic_star"
                 app:iconGravity="textStart"
                 app:iconTint="?attr/colorOnPrimary" />

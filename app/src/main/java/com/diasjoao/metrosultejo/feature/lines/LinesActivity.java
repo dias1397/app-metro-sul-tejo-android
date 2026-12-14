@@ -1,7 +1,6 @@
 package com.diasjoao.metrosultejo.feature.lines;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -22,6 +21,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -129,15 +129,8 @@ public class LinesActivity extends AppCompatActivity {
         int color = getColor(LINE_COLORS[selectedLine]);
         for (int i = 0; i < LINE_BUTTON_IDS.length; i++) {
             MaterialButton button = findViewById(LINE_BUTTON_IDS[i]);
-            button.setInsetTop(0);
-            button.setInsetBottom(0);
             boolean selected = i == selectedLine;
-            button.setBackgroundTintList(ColorStateList.valueOf(
-                    selected ? color : getColor(R.color.colorSurface)));
-            button.setTextColor(getColor(selected ? R.color.colorOnPrimary : R.color.line_chip_text));
-            button.setStrokeColor(ColorStateList.valueOf(getColor(R.color.line_chip_border)));
-            button.setIconTint(ColorStateList.valueOf(getColor(LINE_COLORS[i])));
-            button.setElevation(getResources().getDimension(R.dimen.line_chip_elevation));
+            FilterChipStyler.apply(this, button, selected, LINE_COLORS[i], LINE_COLORS[i]);
         }
 
         String[] stations = getResources().getStringArray(LINE_STATION_RESOURCES[selectedLine][0]);

@@ -1,6 +1,5 @@
 package com.diasjoao.metrosultejo.feature.schedule;
 
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -23,6 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
@@ -275,14 +275,8 @@ public class TimetableActivity extends AppCompatActivity {
     }
 
     private void styleButton(MaterialButton button, boolean selected, int selectedColor) {
-        button.setInsetTop(0);
-        button.setInsetBottom(0);
-        button.setInsetLeft(0);
-        button.setInsetRight(0);
-        button.setBackgroundTintList(ColorStateList.valueOf(
-                getColor(selected ? selectedColor : R.color.colorSurface)));
-        button.setTextColor(getColor(selected ? R.color.colorOnPrimary : R.color.line_chip_text));
-        button.setStrokeColor(ColorStateList.valueOf(getColor(R.color.line_chip_border)));
+        FilterChipStyler.apply(
+                this, button, selected, selectedColor, R.color.colorPrimary);
     }
 
     private void loadSchedule() {

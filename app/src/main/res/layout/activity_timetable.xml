@@ -43,7 +43,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/line_input_layout"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    style="@style/AppDropdownField"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/schedule_line_direction">
@@ -75,38 +75,23 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/day_weekdays"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/AppSegmentedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:minWidth="0dp"
-                        android:paddingHorizontal="8dp"
                         android:text="@string/schedule_weekdays"
-                        android:textAllCaps="false"
-                        android:textSize="12sp"
                         app:cornerRadius="20dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/day_saturday"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/AppSegmentedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:minWidth="0dp"
-                        android:paddingHorizontal="8dp"
                         android:text="@string/schedule_saturday"
-                        android:textAllCaps="false"
-                        android:textSize="12sp"
                         app:cornerRadius="20dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/day_sunday"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/AppSegmentedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:minWidth="0dp"
-                        android:paddingHorizontal="8dp"
                         android:text="@string/schedule_sunday"
-                        android:textAllCaps="false"
-                        android:textSize="12sp"
                         app:cornerRadius="20dp" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
@@ -129,6 +114,7 @@
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
                         android:id="@+id/season_switch"
+                        style="@style/AppSeasonSwitch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="false"

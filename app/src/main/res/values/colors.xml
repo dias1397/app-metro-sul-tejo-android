@@ -13,6 +13,9 @@
     <color name="colorSurface">#FFFFFF</color>  <!-- White surface -->
     <color name="colorError">#B00020</color>  <!-- Red for errors -->
     <color name="app_section_label">@color/colorPrimary</color>
+    <color name="app_switch_thumb_unchecked">#F1F1F1</color>
+    <color name="app_switch_track_checked">#66005DAA</color>
+    <color name="app_switch_track_unchecked">#61000000</color>
 
     <!-- Text and icons on primary and secondary -->
     <color name="colorOnPrimary">#FFFFFF</color>  <!-- White text on primary -->

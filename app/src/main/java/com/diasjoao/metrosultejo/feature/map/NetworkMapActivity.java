@@ -29,6 +29,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
@@ -186,16 +187,9 @@ public class NetworkMapActivity extends AppCompatActivity {
         for (int i = 0; i < FILTER_BUTTON_IDS.length; i++) {
             boolean selected = i == selectedButton;
             MaterialButton button = findViewById(FILTER_BUTTON_IDS[i]);
-            button.setInsetTop(0);
-            button.setInsetBottom(0);
-            button.setBackgroundTintList(ColorStateList.valueOf(getColor(
-                    selected ? R.color.colorPrimary : R.color.colorSurface)));
-            button.setTextColor(getColor(
-                    selected ? R.color.colorOnPrimary : R.color.line_chip_text));
-            button.setStrokeColor(ColorStateList.valueOf(getColor(R.color.line_chip_border)));
-            if (i > 0) {
-                button.setIconTint(ColorStateList.valueOf(getColor(FILTER_LINE_COLORS[i])));
-            }
+            int selectedColor = i == 0 ? R.color.colorPrimary : FILTER_LINE_COLORS[i];
+            int iconColor = i == 0 ? R.color.colorPrimary : FILTER_LINE_COLORS[i];
+            FilterChipStyler.apply(this, button, selected, selectedColor, iconColor);
         }
     }
 

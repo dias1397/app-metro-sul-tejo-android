@@ -189,52 +189,36 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_all"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/AppFilterChip"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
                 android:layout_marginEnd="6dp"
-                android:text="@string/map_v2_all_lines"
-                android:textAllCaps="false"
-                android:textSize="14sp"
-                app:cornerRadius="22dp" />
+                android:text="@string/map_v2_all_lines" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_line_one"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/AppFilterChip"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
                 android:layout_marginEnd="6dp"
                 android:text="@string/line_1"
-                android:textAllCaps="false"
-                android:textSize="14sp"
-                app:cornerRadius="22dp"
                 app:icon="@drawable/bg_line_chip_dot"
                 app:iconGravity="textStart"
                 app:iconPadding="5dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_line_two"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/AppFilterChip"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
                 android:layout_marginEnd="6dp"
                 android:text="@string/line_2"
-                android:textAllCaps="false"
-                android:textSize="14sp"
-                app:cornerRadius="22dp"
                 app:icon="@drawable/bg_line_chip_dot"
                 app:iconGravity="textStart"
                 app:iconPadding="5dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/filter_line_three"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/AppFilterChip"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
                 android:text="@string/line_3"
-                android:textAllCaps="false"
-                android:textSize="14sp"
-                app:cornerRadius="22dp"
                 app:icon="@drawable/bg_line_chip_dot"
                 app:iconGravity="textStart"
                 app:iconPadding="5dp" />
@@ -302,45 +286,33 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/open_station"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/AppButtonSecondary"
                     android:layout_width="0dp"
-                    android:layout_height="52dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:text="@string/map_v2_view_station"
-                    android:textAllCaps="false"
                     android:maxLines="1"
                     android:paddingStart="4dp"
                     android:paddingEnd="4dp"
-                    android:textSize="15sp"
-                    android:textColor="?attr/colorOnSurface"
                     android:insetLeft="0dp"
                     android:insetRight="0dp"
-                    app:backgroundTint="?attr/colorSurface"
-                    app:cornerRadius="26dp"
                     app:icon="@drawable/ic_info"
                     app:iconGravity="textStart"
                     app:iconPadding="3dp"
                     app:iconSize="17dp"
-                    app:iconTint="?attr/colorOnSurface"
-                    app:strokeColor="@color/line_chip_border" />
+                    app:iconTint="?attr/colorOnSurface" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/open_departures"
-                    style="@style/Widget.MaterialComponents.Button"
+                    style="@style/AppButtonPrimary"
                     android:layout_width="0dp"
-                    android:layout_height="52dp"
                     android:layout_weight="1"
                     android:text="@string/next_departures"
-                    android:textAllCaps="false"
                     android:maxLines="1"
                     android:paddingStart="4dp"
                     android:paddingEnd="4dp"
-                    android:textSize="15sp"
                     android:insetLeft="0dp"
                     android:insetRight="0dp"
-                    app:backgroundTint="?attr/colorPrimary"
-                    app:cornerRadius="26dp"
                     app:icon="@drawable/ic_clock"
                     app:iconGravity="textStart"
                     app:iconPadding="3dp"
