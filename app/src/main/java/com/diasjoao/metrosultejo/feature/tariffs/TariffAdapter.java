@@ -111,9 +111,9 @@ public class TariffAdapter extends RecyclerView.Adapter<TariffAdapter.GroupViewH
                 View divider = new View(holder.rows.getContext());
                 divider.setLayoutParams(new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
-                        context.getResources().getDimensionPixelSize(R.dimen.tariff_row_divider_height)));
+                        context.getResources().getDimensionPixelSize(R.dimen.app_divider_height)));
                 divider.setBackgroundColor(context.getResources().getColor(
-                        R.color.tariff_row_divider, context.getTheme()));
+                        R.color.app_divider, context.getTheme()));
                 holder.rows.addView(divider);
             }
         }

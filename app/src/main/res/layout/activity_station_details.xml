@@ -47,12 +47,10 @@
                 android:paddingBottom="8dp">
 
                 <com.google.android.material.card.MaterialCardView
+                    style="@style/AppCard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    app:cardBackgroundColor="?attr/colorSurface"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="1dp">
+                    android:layout_marginTop="8dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -79,14 +77,12 @@
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/map_preview_card"
+                    style="@style/AppCard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="?attr/colorSurface"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="1dp">
+                    android:focusable="true">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -129,11 +125,9 @@
                                 android:textSize="14sp" />
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                style="@style/AppChevron"
                                 android:contentDescription="@string/station_open_description"
-                                android:src="@drawable/ic_chevron_right"
-                                app:tint="?android:attr/textColorSecondary" />
+                                android:importantForAccessibility="no" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

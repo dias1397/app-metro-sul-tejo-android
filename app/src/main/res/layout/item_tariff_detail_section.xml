@@ -39,19 +39,14 @@
 
             <ImageView
                 android:id="@+id/section_expand_icon"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_chevron_right"
-                app:tint="?android:attr/textColorSecondary" />
+                style="@style/AppChevron"
+                android:importantForAccessibility="no" />
         </LinearLayout>
 
         <View
             android:id="@+id/section_divider"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/tariff_row_divider"
-            android:visibility="gone" />
+            style="@style/AppDivider"
+            android:visibility="gone"/>
 
         <TextView
             android:id="@+id/section_content"
@@ -67,7 +62,5 @@
 
         <View
             android:id="@+id/section_bottom_divider"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/tariff_row_divider" />
+            style="@style/AppDivider" />
 </LinearLayout>

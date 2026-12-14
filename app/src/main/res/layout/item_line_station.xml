@@ -41,13 +41,13 @@
 
         <TextView
             android:id="@+id/station_name"
+            style="@style/AppListRowText"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:paddingStart="10dp"
-            android:textColor="?attr/colorOnBackground"
-            android:textSize="16sp"
+            android:textColor="?attr/colorOnSurface"
             tools:ignore="MissingPrefix" />
 
         <LinearLayout
@@ -58,18 +58,14 @@
             android:orientation="horizontal" />
 
         <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            style="@style/AppChevron"
             android:contentDescription="@string/station_open_description"
-            android:src="@drawable/ic_chevron_right"
-            app:tint="?android:attr/textColorSecondary" />
+            android:importantForAccessibility="no" />
     </LinearLayout>
 
     <View
         android:id="@+id/station_separator"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
+        style="@style/AppDivider"
         android:layout_marginStart="34dp"
-        android:background="@color/home_divider"
         android:visibility="gone" />
 </LinearLayout>

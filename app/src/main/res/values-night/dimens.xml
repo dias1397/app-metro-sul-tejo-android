@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="line_chip_elevation">1dp</dimen>
-    <dimen name="home_card_elevation">0dp</dimen>
-    <dimen name="home_card_stroke_width">1dp</dimen>
-
-    <dimen name="tariff_radius_group">16dp</dimen>
-    <dimen name="tariff_radius_hero">20dp</dimen>
-
+    <dimen name="app_card_stroke_width">1dp</dimen>
     <dimen name="tariff_card_padding">16dp</dimen>
     <dimen name="tariff_hero_padding">20dp</dimen>
     <dimen name="tariff_icon_size">20dp</dimen>

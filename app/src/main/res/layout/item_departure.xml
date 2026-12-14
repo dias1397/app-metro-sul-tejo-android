@@ -38,8 +38,7 @@
 
     <View
         android:id="@+id/divider"
+        style="@style/AppDivider"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginHorizontal="12dp"
-        android:background="@color/home_divider" />
+        android:layout_marginHorizontal="12dp" />
 </LinearLayout>

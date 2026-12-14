@@ -21,6 +21,7 @@
     <color name="colorOnPrimary">#FFFFFF</color>  <!-- White text on primary -->
     <color name="colorOnSecondary">#000000</color>  <!-- Dark blue text on secondary -->
     <color name="colorOnSurface">#002855</color>  <!-- Dark blue text on surface -->
+    <color name="app_on_surface_variant">#5A6270</color>
 
     <color name="rowPrimary">#FFFFFF</color>
     <color name="rowAlternate">#F1F1F1</color>
@@ -30,12 +31,11 @@
     <color name="linha3">#a2a730</color>
 
     <color name="home_window_bg">#EEF1F6</color>
-    <color name="home_card_bg">#FFFFFF</color>
     <color name="home_label">#B05A0F</color>
     <color name="home_accent">#005DAA</color>
     <color name="home_chip_bg">#E6EAF0</color>
-    <color name="home_divider">#E3E7EE</color>
-    <color name="home_card_stroke">#00000000</color>
+    <color name="app_divider">#E3E7EE</color>
+    <color name="app_card_stroke">#00000000</color>
     <color name="home_shortcut_bg">#005DAA</color>
     <color name="line_chip_border">#D8DDE5</color>
     <color name="line_chip_text">#000000</color>
@@ -45,10 +45,8 @@
     <color name="live_past_bg">#E3E7EE</color>
     <color name="live_past_text">#5A6270</color>
 
-    <color name="tariff_overline">#9A5207</color>
     <color name="tariff_free_bg">#E3F1E4</color>
     <color name="tariff_free_fg">#1B5E20</color>
-    <color name="tariff_row_divider">#C7CFDA</color>
     <color name="tariff_detail_hero">@color/colorPrimary</color>
     <color name="tariff_hero_secondary_text">#D9FFFFFF</color>
     <color name="tariff_hero_badge_bg">#33FFFFFF</color>

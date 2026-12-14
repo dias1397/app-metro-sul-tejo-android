@@ -47,14 +47,6 @@
         <item name="android:textSize">@dimen/app_supporting_text_size</item>
     </style>
 
-    <style name="AppSectionLabel" parent="TextAppearance.MaterialComponents.Caption">
-        <item name="android:textColor">@color/app_section_label</item>
-        <item name="android:textSize">@dimen/app_section_label_size</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:letterSpacing">0.05</item>
-    </style>
-
     <style name="AppScreenContainer">
         <item name="android:paddingHorizontal">@dimen/screen_margin</item>
     </style>
@@ -63,6 +55,35 @@
         <item name="cardBackgroundColor">?attr/colorSurface</item>
         <item name="cardCornerRadius">@dimen/app_card_corner_radius</item>
         <item name="cardElevation">@dimen/app_card_elevation</item>
+        <item name="strokeColor">@color/app_card_stroke</item>
+        <item name="strokeWidth">@dimen/app_card_stroke_width</item>
+    </style>
+
+    <style name="AppListRowText" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">@dimen/app_row_text_size</item>
+    </style>
+
+    <style name="AppChevron">
+        <item name="android:layout_width">@dimen/app_chevron_size</item>
+        <item name="android:layout_height">@dimen/app_chevron_size</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="android:tint">@color/app_on_surface_variant</item>
+    </style>
+
+    <style name="AppDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/app_divider_height</item>
+        <item name="android:background">@color/app_divider</item>
+    </style>
+
+    <style name="AppSectionLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/app_section_label</item>
+        <item name="android:textSize">@dimen/app_section_label_size</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.05</item>
     </style>
 
     <style name="AppFilterChip" parent="Widget.MaterialComponents.Button.OutlinedButton">
@@ -163,21 +184,6 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="HomeSectionLabel">
-        <item name="android:textSize">12sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:letterSpacing">0.05</item>
-        <item name="android:textColor">@color/home_label</item>
-    </style>
-
-    <style name="HomeCard" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/home_card_bg</item>
-        <item name="cardElevation">@dimen/home_card_elevation</item>
-        <item name="strokeColor">@color/home_card_stroke</item>
-        <item name="strokeWidth">@dimen/home_card_stroke_width</item>
-    </style>
-
     <style name="AboutLogoShape">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
@@ -208,7 +214,7 @@
         <item name="android:layout_marginStart">10dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">@dimen/app_row_text_size</item>
     </style>
 
     <style name="SettingsRowValue">
@@ -216,20 +222,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginEnd">6dp</item>
         <item name="android:textColor">@color/home_accent</item>
-        <item name="android:textSize">13sp</item>
-    </style>
-
-    <style name="SettingsChevron">
-        <item name="android:layout_width">18dp</item>
-        <item name="android:layout_height">18dp</item>
-        <item name="android:src">@drawable/ic_chevron_right</item>
-        <item name="android:tint">?attr/colorOnSurface</item>
-    </style>
-
-    <style name="SettingsDivider">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">1dp</item>
-        <item name="android:background">@color/home_divider</item>
+        <item name="android:textSize">@dimen/app_supporting_text_size</item>
     </style>
 
 </resources>

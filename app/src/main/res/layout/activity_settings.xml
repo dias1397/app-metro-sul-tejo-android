@@ -40,22 +40,17 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/HomeSectionLabel"
+                style="@style/AppSectionLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_marginBottom="6dp"
-                android:text="@string/application"
-                android:textSize="13sp" />
+                android:text="@string/application" />
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/AppCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/home_card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="1dp"
-                app:strokeColor="@color/home_card_stroke"
-                app:strokeWidth="1dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -81,11 +76,11 @@
                             android:text="@string/portuguese" />
 
                         <ImageView
-                            style="@style/SettingsChevron"
+                            style="@style/AppChevron"
                             android:contentDescription="@null" />
                     </LinearLayout>
 
-                    <View style="@style/SettingsDivider" />
+                    <View style="@style/AppDivider" />
 
                     <LinearLayout
                         android:id="@+id/theme_row"
@@ -106,11 +101,11 @@
                             tools:text="@string/settings_v2_theme_system" />
 
                         <ImageView
-                            style="@style/SettingsChevron"
+                            style="@style/AppChevron"
                             android:contentDescription="@null" />
                     </LinearLayout>
 
-                    <View style="@style/SettingsDivider" />
+                    <View style="@style/AppDivider" />
 
                     <LinearLayout
                         android:id="@+id/about_row"
@@ -126,30 +121,25 @@
                             android:text="@string/about" />
 
                         <ImageView
-                            style="@style/SettingsChevron"
+                            style="@style/AppChevron"
                             android:contentDescription="@null" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                style="@style/HomeSectionLabel"
+                style="@style/AppSectionLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_marginTop="14dp"
                 android:layout_marginBottom="6dp"
-                android:text="@string/settings_v2_opinion"
-                android:textSize="13sp" />
+                android:text="@string/settings_v2_opinion" />
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/AppCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/home_card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="1dp"
-                app:strokeColor="@color/home_card_stroke"
-                app:strokeWidth="1dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -170,11 +160,11 @@
                             android:text="@string/rate" />
 
                         <ImageView
-                            style="@style/SettingsChevron"
+                            style="@style/AppChevron"
                             android:contentDescription="@null" />
                     </LinearLayout>
 
-                    <View style="@style/SettingsDivider" />
+                    <View style="@style/AppDivider" />
 
                     <LinearLayout
                         android:id="@+id/share_row"
@@ -190,11 +180,11 @@
                             android:text="@string/share" />
 
                         <ImageView
-                            style="@style/SettingsChevron"
+                            style="@style/AppChevron"
                             android:contentDescription="@null" />
                     </LinearLayout>
 
-                    <View style="@style/SettingsDivider" />
+                    <View style="@style/AppDivider" />
 
                     <LinearLayout
                         android:id="@+id/email_row"
@@ -210,7 +200,7 @@
                             android:text="@string/talkWithUs" />
 
                         <ImageView
-                            style="@style/SettingsChevron"
+                            style="@style/AppChevron"
                             android:contentDescription="@null" />
                     </LinearLayout>
                 </LinearLayout>

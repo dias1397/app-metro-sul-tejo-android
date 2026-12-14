@@ -47,14 +47,10 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/newsDetailCard"
+                style="@style/AppCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="-20dp"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:strokeColor="@color/home_card_stroke"
-                app:strokeWidth="1dp">
+                android:layout_marginTop="-20dp">
 
                 <LinearLayout
                     android:id="@+id/newsDetailDateRow"
