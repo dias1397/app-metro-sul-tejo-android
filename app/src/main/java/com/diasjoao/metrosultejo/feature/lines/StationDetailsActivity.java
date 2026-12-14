@@ -21,11 +21,10 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
 import com.diasjoao.metrosultejo.feature.map.NetworkMapActivity;
-import com.google.android.gms.ads.AdView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.appbar.MaterialToolbar;
 
@@ -82,6 +81,7 @@ public class StationDetailsActivity extends AppCompatActivity {
     private String stationName;
     private LinearLayout servedLines;
     private MapView mapPreview;
+    private AdsManager ads;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,7 +97,13 @@ public class StationDetailsActivity extends AppCompatActivity {
         setupWindow();
         setupToolbar();
         setupStationContent();
-        AnchoredBannerAd.load(this, (AdView) findViewById(R.id.adView));
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.routes_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
     }
 
     private boolean readSelection() {
@@ -350,17 +356,20 @@ public class StationDetailsActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (mapPreview != null) mapPreview.onResume();
+        if (ads != null) ads.resume();
     }
 
     @Override
     protected void onPause() {
         if (mapPreview != null) mapPreview.onPause();
+        if (ads != null) ads.pause();
         super.onPause();
     }
 
     @Override
     protected void onDestroy() {
         if (mapPreview != null) mapPreview.onDetach();
+        if (ads != null) ads.destroy();
         super.onDestroy();
     }
 }

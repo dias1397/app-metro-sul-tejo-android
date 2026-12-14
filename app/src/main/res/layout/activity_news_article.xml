@@ -26,7 +26,7 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/newsDetailAdView"
+        app:layout_constraintBottom_toTopOf="@id/ad_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/newsDetailToolbar">
@@ -130,12 +130,11 @@
         </LinearLayout>
     </ScrollView>
 
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/newsDetailAdView"
+    <FrameLayout
+        android:id="@+id/ad_container"
         style="@style/AppBannerSlot"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:adUnitId="@string/news_activity_banner_ad"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

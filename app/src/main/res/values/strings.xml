@@ -241,4 +241,5 @@
     <string name="live_minutes_unit">min</string>
     <string name="live_minutes_badge">%d min</string>
     <string name="station">Station</string>
+    <string name="privacy_options">Privacy options</string>
 </resources>

@@ -19,7 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.feature.news.News;
 import com.diasjoao.metrosultejo.feature.news.NewsAdapter;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
@@ -29,8 +29,6 @@ import com.diasjoao.metrosultejo.feature.schedule.TimetableActivity;
 import com.diasjoao.metrosultejo.feature.settings.SettingsActivity;
 import com.diasjoao.metrosultejo.feature.tariffs.TariffsActivity;
 import com.diasjoao.metrosultejo.common.util.NetworkUtils;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 
@@ -77,7 +75,7 @@ public class HomeActivity extends AppCompatActivity {
 
     private RecyclerView newsRecyclerView;
     private View newsProgressBar, noNewsLayout;
-    private AdView adBannerView;
+    private AdsManager ads;
 
     private final List<News> newsItems = new ArrayList<>();
     private NewsAdapter newsAdapter;
@@ -142,8 +140,6 @@ public class HomeActivity extends AppCompatActivity {
         newsRecyclerView = findViewById(R.id.news_recycler_view);
         newsProgressBar = findViewById(R.id.news_progress_bar);
         noNewsLayout = findViewById(R.id.no_news_layout);
-        adBannerView = findViewById(R.id.adView);
-
         nextRow = findViewById(R.id.next_row);
         afterRow = findViewById(R.id.after_row);
         nextMinutesUnit = findViewById(R.id.next_minutes_unit);
@@ -227,8 +223,13 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void setupAds() {
-        MobileAds.initialize(this, status -> { });
-        AnchoredBannerAd.load(this, adBannerView);
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.main_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
     }
 
     // ---------- navigation ----------
@@ -412,8 +413,21 @@ public class HomeActivity extends AppCompatActivity {
     }
     @Override
     protected void onDestroy() {
+        if (ads != null) ads.destroy();
         super.onDestroy();
         executor.shutdownNow();
         scheduleExecutor.shutdownNow();
+    }
+
+    @Override
+    protected void onPause() {
+        if (ads != null) ads.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) ads.resume();
     }
 }

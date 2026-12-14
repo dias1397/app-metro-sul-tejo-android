@@ -17,13 +17,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
 import com.diasjoao.metrosultejo.feature.tariffs.TariffAdapter;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
@@ -39,6 +37,7 @@ public class TariffsActivity extends AppCompatActivity {
     private MaterialButton[] filters;
     private TextView emptyState;
     private boolean loadFailed;
+    private AdsManager ads;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -148,8 +147,30 @@ public class TariffsActivity extends AppCompatActivity {
     }
 
     private void setupAds() {
-        MobileAds.initialize(this, initializationStatus -> {});
-        AdView adView = findViewById(R.id.adView);
-        AnchoredBannerAd.load(this, adView);
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.tariff_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
+    }
+
+    @Override
+    protected void onPause() {
+        if (ads != null) ads.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) ads.resume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (ads != null) ads.destroy();
+        super.onDestroy();
     }
 }

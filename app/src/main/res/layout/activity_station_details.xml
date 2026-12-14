@@ -146,10 +146,9 @@
         app:iconPadding="8dp"
         app:iconTint="?attr/colorOnPrimary" />
 
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/adView"
+    <FrameLayout
+        android:id="@+id/ad_container"
         style="@style/AppBannerSlot"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:adUnitId="@string/routes_activity_banner_ad" />
+        android:layout_height="wrap_content" />
 </LinearLayout>

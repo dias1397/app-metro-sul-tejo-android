@@ -17,13 +17,11 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.TariffPriceFormatter;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 
@@ -42,6 +40,7 @@ public class TariffDetailsActivity extends AppCompatActivity {
     private MaterialCardView sectionsCard;
     private TextView eligibilityText;
     private LinearLayout sections;
+    private AdsManager ads;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -194,8 +193,30 @@ public class TariffDetailsActivity extends AppCompatActivity {
     }
 
     private void setupAds() {
-        MobileAds.initialize(this, initializationStatus -> {});
-        AdView adView = findViewById(R.id.adView);
-        AnchoredBannerAd.load(this, adView);
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.tariff_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
+    }
+
+    @Override
+    protected void onPause() {
+        if (ads != null) ads.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) ads.resume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (ads != null) ads.destroy();
+        super.onDestroy();
     }
 }

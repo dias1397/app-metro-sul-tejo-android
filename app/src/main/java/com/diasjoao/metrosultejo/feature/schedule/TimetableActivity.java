@@ -26,13 +26,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
 import com.diasjoao.metrosultejo.feature.schedule.TimetableStationAdapter;
 import com.diasjoao.metrosultejo.feature.schedule.TimetableScrollSynchronizer;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
@@ -64,7 +62,7 @@ public class TimetableActivity extends AppCompatActivity {
     private TextView emptyMessage;
     private ProgressBar progressBar;
     private RecyclerView timetable;
-    private AdView adView;
+    private AdsManager ads;
     private TimetableStationAdapter scheduleAdapter;
     private TimetableScrollSynchronizer scrollSync;
 
@@ -91,7 +89,6 @@ public class TimetableActivity extends AppCompatActivity {
         emptyMessage = findViewById(R.id.empty_message);
         progressBar = findViewById(R.id.progress_bar);
         timetable = findViewById(R.id.timetable);
-        adView = findViewById(R.id.adView);
     }
 
     private void setupWindow() {
@@ -221,8 +218,13 @@ public class TimetableActivity extends AppCompatActivity {
     }
 
     private void setupAds() {
-        MobileAds.initialize(this, status -> { });
-        AnchoredBannerAd.load(this, adView);
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.schedule_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
     }
 
     private void loadSchedule() {
@@ -268,7 +270,19 @@ public class TimetableActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         executor.shutdownNow();
-        adView.destroy();
+        if (ads != null) ads.destroy();
         super.onDestroy();
+    }
+
+    @Override
+    protected void onPause() {
+        if (ads != null) ads.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) ads.resume();
     }
 }

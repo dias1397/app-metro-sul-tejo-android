@@ -22,8 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
-import com.google.android.gms.ads.AdView;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
@@ -61,6 +60,7 @@ public class LinesActivity extends AppCompatActivity {
     private StationAdapter stationAdapter;
 
     private int selectedLine;
+    private AdsManager ads;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,7 +73,31 @@ public class LinesActivity extends AppCompatActivity {
         setupToolbar();
         setupStations();
         setupSelectors();
-        AnchoredBannerAd.load(this, (AdView) findViewById(R.id.adView));
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.routes_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
+    }
+
+    @Override
+    protected void onPause() {
+        if (ads != null) ads.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) ads.resume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (ads != null) ads.destroy();
+        super.onDestroy();
     }
 
     private void initViews() {

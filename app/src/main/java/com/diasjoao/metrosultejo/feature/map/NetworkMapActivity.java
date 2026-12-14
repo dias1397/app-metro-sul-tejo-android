@@ -31,11 +31,10 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
 import com.diasjoao.metrosultejo.feature.lines.StationDetailsActivity;
-import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
@@ -118,6 +117,7 @@ public class NetworkMapActivity extends AppCompatActivity {
     private MapDataManager mapDataManager;
     private final Map<String, StationMarker> stationMarkers = new LinkedHashMap<>();
     private final Map<Integer, LineLayer> routeLayers = new LinkedHashMap<>();
+    private AdsManager ads;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -149,7 +149,9 @@ public class NetworkMapActivity extends AppCompatActivity {
         setupMap(savedInstanceState);
         setupMapControls();
         setupStationCardDrag();
-        AnchoredBannerAd.load(this, (AdView) findViewById(R.id.ad_view));
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.map_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
     }
 
     private void setupWindow() {
@@ -172,6 +174,10 @@ public class NetworkMapActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
     }
 
     private void setupLineFilters() {
@@ -694,11 +700,13 @@ public class NetworkMapActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         mapView.onResume();
+        if (ads != null) ads.resume();
     }
 
     @Override
     protected void onPause() {
         mapView.onPause();
+        if (ads != null) ads.pause();
         super.onPause();
     }
 
@@ -723,6 +731,7 @@ public class NetworkMapActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         mapView.onDestroy();
+        if (ads != null) ads.destroy();
         super.onDestroy();
     }
 

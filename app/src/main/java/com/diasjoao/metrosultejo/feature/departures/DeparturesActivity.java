@@ -20,13 +20,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
 import com.diasjoao.metrosultejo.feature.departures.UpcomingDeparturesAdapter;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
 import com.diasjoao.metrosultejo.common.util.DateUtils;
-import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.time.LocalDateTime;
@@ -79,6 +78,7 @@ public class DeparturesActivity extends AppCompatActivity {
     private LocalDateTime timesValidUntil = LocalDateTime.MIN;
 
     private MaterialToolbar toolbar;
+    private AdsManager ads;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -95,7 +95,13 @@ public class DeparturesActivity extends AppCompatActivity {
         setupList();
         loadTimes();
 
-        AnchoredBannerAd.load(this, (AdView) findViewById(R.id.adView));
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.live_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
     }
 
     // ---------- setup ----------
@@ -297,6 +303,24 @@ public class DeparturesActivity extends AppCompatActivity {
     protected void onStop() {
         super.onStop();
         handler.removeCallbacks(tick);
+    }
+
+    @Override
+    protected void onPause() {
+        if (ads != null) ads.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) ads.resume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (ads != null) ads.destroy();
+        super.onDestroy();
     }
 
     @Override

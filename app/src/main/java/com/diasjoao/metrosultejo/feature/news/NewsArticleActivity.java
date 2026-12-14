@@ -21,9 +21,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 import com.squareup.picasso.Picasso;
@@ -47,7 +45,7 @@ public class NewsArticleActivity extends AppCompatActivity {
 
     private TextView newsDetailsTextView;
     private ProgressBar newsProgressBar;
-    private AdView adBannerView;
+    private AdsManager ads;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -176,9 +174,13 @@ public class NewsArticleActivity extends AppCompatActivity {
     }
 
     private void setupAds() {
-        MobileAds.initialize(this, initializationStatus -> { });
-        adBannerView = findViewById(R.id.newsDetailAdView);
-        AnchoredBannerAd.load(this, adBannerView);
+        ads = new AdsManager(this, findViewById(R.id.ad_container),
+                R.string.news_activity_banner_ad, this::updatePrivacyItem);
+        ads.start();
+    }
+
+    private void updatePrivacyItem() {
+        invalidateOptionsMenu();
     }
 
     private void loadArticle() {
@@ -245,9 +247,19 @@ public class NewsArticleActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         executor.shutdownNow();
-        if (adBannerView != null) {
-            adBannerView.destroy();
-        }
+        if (ads != null) ads.destroy();
         super.onDestroy();
+    }
+
+    @Override
+    protected void onPause() {
+        if (ads != null) ads.pause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ads != null) ads.resume();
     }
 }
