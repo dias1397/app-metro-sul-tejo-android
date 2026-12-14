@@ -34,7 +34,7 @@
     <string name="map_v2_location_permission_denied">A localização foi recusada. Pode continuar a usar o mapa.</string>
     <string name="map_v2_location_services_disabled">Ative os serviços de localização para mostrar a sua posição.</string>
     <string name="map_v2_station_not_available">Não foi possível abrir esta estação.</string>
-    <string name="tariffs">Tarifas</string>
+    <string name="tariffs">Tarifários</string>
     <string name="news">Notícias</string>
     <string name="news_detail_title">Notícia</string>
     <string name="news_detail_load_error">Não foi possível carregar esta notícia.</string>
@@ -57,8 +57,8 @@
     <string name="about_v2_operator">Operadora de metro de superfície · Almada e Seixal</string>
     <string name="about_v2_rate">Avaliar a app</string>
 
-    <string name="rate">Avalie</string>
-    <string name="share">Partilhe</string>
+    <string name="rate">Avaliar</string>
+    <string name="share">Partilhar</string>
     <string name="talkWithUs">Fale connosco</string>
 
     <string name="application">Aplicação</string>
@@ -208,6 +208,8 @@
     <string name="tariffs_v2_acquisition">Aquisição</string>
     <string name="tariffs_v2_support">Suporte</string>
     <string name="tariffs_v2_load_error">Não foi possível carregar este tarifário.</string>
+    <string name="tariffs_v2_empty">Não há tarifários disponíveis.</string>
+    <string name="tariffs_v2_filter_empty">Não há tarifários nesta categoria.</string>
 
     <string name="home_next_metro">Próximo metro</string>
     <string name="home_after">Depois</string>
@@ -230,7 +232,7 @@
     <string name="live_line">Linha</string>
     <string name="live_station">Estação</string>
     <string name="live_next_metro">Próximo metro</string>
-    <string name="live_last_metro">Último metro</string>
+    <string name="live_last_metro">Partida anterior</string>
     <string name="live_following">Partidas seguintes</string>
     <string name="live_show_all">Ver todas as partidas</string>
     <string name="live_show_less">Mostrar menos</string>

@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.data.tariffs.TariffPriceFormatter;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
 import com.diasjoao.metrosultejo.feature.tariffs.TariffDetailsActivity;
@@ -97,7 +98,7 @@ public class TariffAdapter extends RecyclerView.Adapter<TariffAdapter.GroupViewH
             TextView freeBadge = row.findViewById(R.id.tariff_free_badge);
             name.setText(tariff.getTitle());
             boolean isFree = tariff.isFree();
-            price.setText(isFree ? null : tariff.getPrice());
+            price.setText(isFree ? null : TariffPriceFormatter.format(tariff.getPrice()));
             price.setVisibility(isFree ? View.GONE : View.VISIBLE);
             freeBadge.setVisibility(isFree ? View.VISIBLE : View.GONE);
             row.setOnClickListener(v -> {

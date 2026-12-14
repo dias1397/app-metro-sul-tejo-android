@@ -41,9 +41,9 @@
                 android:id="@+id/newsDetailImage"
                 android:layout_width="match_parent"
                 android:layout_height="240dp"
-                android:background="@drawable/bg_news_hero"
                 android:contentDescription="@string/news_detail_image_description"
-                android:scaleType="centerCrop" />
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/newsDetailCard"

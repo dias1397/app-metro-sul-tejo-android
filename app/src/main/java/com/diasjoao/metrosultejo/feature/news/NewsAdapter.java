@@ -2,6 +2,7 @@ package com.diasjoao.metrosultejo.feature.news;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,6 +21,7 @@ import java.util.List;
 
 public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder> {
 
+    private static final String TAG = "NewsAdapter";
     private Context context;
     private List<News> newsList;
 
@@ -30,12 +32,14 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
 
     public static class NewsViewHolder extends RecyclerView.ViewHolder {
         ImageView imageViewNews;
+        View imageContainer;
         TextView textViewNewsTitle;
         TextView textViewNewsDate;
 
         public NewsViewHolder(View itemView) {
             super(itemView);
             imageViewNews = itemView.findViewById(R.id.news_image);
+            imageContainer = itemView.findViewById(R.id.news_image_container);
             textViewNewsTitle = itemView.findViewById(R.id.news_title);
             textViewNewsDate = itemView.findViewById(R.id.news_date);
         }
@@ -56,8 +60,26 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
         holder.textViewNewsTitle.setText(news.getTitle());
         holder.textViewNewsDate.setText(news.getDate());
 
-        if (news.getImageUrl() != null && !news.getImageUrl().isEmpty()) {
-            Picasso.get().load(news.getImageUrl()).into(holder.imageViewNews);
+        String imageUrl = news.getImageUrl();
+        Picasso.get().cancelRequest(holder.imageViewNews);
+        holder.imageViewNews.setImageDrawable(null);
+        holder.imageViewNews.setTag(imageUrl);
+        holder.imageContainer.setVisibility(imageUrl == null || imageUrl.isEmpty()
+                ? View.GONE : View.VISIBLE);
+        if (imageUrl != null && !imageUrl.isEmpty()) {
+            Picasso.get().load(imageUrl).into(holder.imageViewNews, new com.squareup.picasso.Callback() {
+                @Override
+                public void onSuccess() {
+                }
+
+                @Override
+                public void onError(Exception exception) {
+                    Log.w(TAG, "Failed to load news thumbnail", exception);
+                    if (imageUrl.equals(holder.imageViewNews.getTag())) {
+                        holder.imageContainer.setVisibility(View.GONE);
+                    }
+                }
+            });
         }
 
         holder.itemView.setOnClickListener(v -> {

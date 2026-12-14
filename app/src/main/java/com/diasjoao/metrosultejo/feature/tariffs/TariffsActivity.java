@@ -1,8 +1,10 @@
 package com.diasjoao.metrosultejo.feature.tariffs;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,14 +27,18 @@ import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TariffsActivity extends AppCompatActivity {
 
+    private static final String TAG = "TariffsActivity";
     private final List<Tariff> tariffs = new ArrayList<>();
     private TariffAdapter adapter;
     private MaterialButton[] filters;
+    private TextView emptyState;
+    private boolean loadFailed;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +48,7 @@ public class TariffsActivity extends AppCompatActivity {
 
         setupWindow();
         loadTariffs();
+        emptyState = findViewById(R.id.tariffs_empty_state);
         setupFilters();
         setupRecycler();
         setupAds();
@@ -70,8 +77,9 @@ public class TariffsActivity extends AppCompatActivity {
         try {
             tariffs.clear();
             tariffs.addAll(TariffRepository.load(this));
-        } catch (Exception exception) {
-            exception.printStackTrace();
+        } catch (IOException | RuntimeException exception) {
+            loadFailed = true;
+            Log.e(TAG, "Failed to load tariffs", exception);
         }
     }
 
@@ -81,6 +89,7 @@ public class TariffsActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
         recyclerView.setItemAnimator(null);
+        updateEmptyState();
     }
 
     private void setupFilters() {
@@ -104,7 +113,30 @@ public class TariffsActivity extends AppCompatActivity {
         filter.setOnClickListener(v -> {
             selectFilter(filter);
             adapter.setCategory(category);
+            updateEmptyState();
         });
+    }
+
+    private void updateEmptyState() {
+        if (loadFailed) {
+            emptyState.setText(R.string.tariffs_v2_load_error);
+            emptyState.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        if (tariffs.isEmpty()) {
+            emptyState.setText(R.string.tariffs_v2_empty);
+            emptyState.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        if (adapter.getItemCount() == 0) {
+            emptyState.setText(R.string.tariffs_v2_filter_empty);
+            emptyState.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        emptyState.setVisibility(View.GONE);
     }
 
     private void selectFilter(MaterialButton selected) {

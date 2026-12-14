@@ -19,6 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.ads.AnchoredBannerAd;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
+import com.diasjoao.metrosultejo.data.tariffs.TariffPriceFormatter;
 import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
 import com.google.android.gms.ads.AdView;
@@ -105,7 +106,7 @@ public class TariffDetailsActivity extends AppCompatActivity {
     private void render(Tariff tariff) {
         categoryBadge.setText(categoryLabel(tariff.getCategory()));
         title.setText(tariff.getTitle());
-        price.setText(tariff.getPrice());
+        price.setText(TariffPriceFormatter.format(tariff.getPrice()));
 
         if (hasText(tariff.getDescription())) {
             eligibilityText.setText(tariff.getDescription().trim());

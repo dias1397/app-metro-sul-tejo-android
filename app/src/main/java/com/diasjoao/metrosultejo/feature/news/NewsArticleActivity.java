@@ -128,8 +128,30 @@ public class NewsArticleActivity extends AppCompatActivity {
 
         String imageUrl = getIntent().getStringExtra("NEWS_IMAGE_URL");
         if (!TextUtils.isEmpty(imageUrl)) {
-            Picasso.get().load(imageUrl).fit().centerCrop().into(imageView);
+            imageView.setVisibility(View.VISIBLE);
+            Picasso.get().load(imageUrl).fit().centerCrop()
+                    .into(imageView, new com.squareup.picasso.Callback() {
+                        @Override
+                        public void onSuccess() {
+                        }
+
+                        @Override
+                        public void onError(Exception exception) {
+                            Log.w(TAG, "Failed to load news image", exception);
+                            imageView.setVisibility(View.GONE);
+                            setArticleCardTopMargin(0);
+                        }
+                    });
+        } else {
+            setArticleCardTopMargin(0);
         }
+    }
+
+    private void setArticleCardTopMargin(int marginTop) {
+        View card = findViewById(R.id.newsDetailCard);
+        ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) card.getLayoutParams();
+        params.topMargin = marginTop;
+        card.setLayoutParams(params);
     }
 
     private void setupArticleCardSizing() {
