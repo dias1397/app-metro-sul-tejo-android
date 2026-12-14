@@ -20,11 +20,7 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".ui.activity.MainActivity"
-            android:exported="true">
-        </activity>
-        <activity
-            android:name=".ui.activity.MainV2Activity"
+            android:name=".feature.home.HomeActivity"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -33,61 +29,34 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.activity.LiveActivity"
+            android:name=".feature.departures.DeparturesActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.LiveV2Activity"
+            android:name=".feature.lines.LinesActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.LinesActivity"
+            android:name=".feature.lines.StationDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.LinesV2Activity"
+            android:name=".feature.schedule.TimetableActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.StationActivity"
+            android:name=".feature.map.NetworkMapActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ScheduleActivity"
+            android:name=".feature.tariffs.TariffsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ScheduleV2Activity"
+            android:name=".feature.tariffs.TariffDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.MapActivity"
+            android:name=".feature.news.NewsArticleActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.MapV2Activity"
+            android:name=".feature.settings.SettingsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.TariffsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.TariffsV2Activity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.TariffActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.TariffDetailV2Activity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.NewsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.NewsDetailActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.SettingsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.SettingsV2Activity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.AboutActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.activity.AboutV2Activity"
+            android:name=".feature.settings.AboutActivity"
             android:exported="false" />
 
         <meta-data

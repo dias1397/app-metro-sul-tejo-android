@@ -4,10 +4,8 @@
     <string name="version">Versão</string>
     <string name="appVersionNumber">2.3</string>
 
-    <string name="line_selection">Selecione a Linha</string>
-    <string name="station_selection">Selecione a Estação</string>
-    <string name="redesigned_route">%1$s → %2$s</string>
-    <plurals name="redesigned_station_count">
+    <string name="line_route">%1$s → %2$s</string>
+    <plurals name="line_station_count">
         <item quantity="one">%d estação · Toque para ver detalhes</item>
         <item quantity="other">%d estações · Toque numa estação para ver detalhes</item>
     </plurals>
@@ -20,7 +18,6 @@
     <string name="station_departures_unavailable">Não foi possível encontrar partidas para esta estação.</string>
     <string name="station_map_preview_description">Pré-visualização do mapa da estação %1$s</string>
 
-    <string name="homepage">Homepage</string>
     <string name="lines">Linhas</string>
     <string name="schedule">Horários</string>
     <string name="map">Mapa</string>
@@ -56,7 +53,6 @@
     <string name="settings_v2_email_error">Nenhuma aplicação de email encontrada</string>
     <string name="settings_v2_confirm">Confirmar</string>
     <string name="settings_v2_cancel">Cancelar</string>
-    <string name="help">Ajuda e Suporte</string>
     <string name="about">Sobre</string>
     <string name="about_v2_operator">Operadora de metro de superfície · Almada e Seixal</string>
     <string name="about_v2_rate">Avaliar a app</string>
@@ -69,25 +65,15 @@
     <string name="idiom">Idioma</string>
     <string name="portuguese">Português</string>
     <string name="theme">Tema</string>
-    <string name="lightMode">Claro</string>
 
     <string name="lastUpdate">Atualizado em</string>
     <string name="lastUpdateDate">Fevereiro 2025</string>
 
     <string name="line_1">Linha 1</string>
-    <string name="line_1_ok">Line 1 OK</string>
-    <string name="line_1_nok">Line 1 NOK</string>
 
     <string name="line_2">Linha 2</string>
-    <string name="line_2_ok">Line 2 OK</string>
-    <string name="line_2_nok">Line 2 NOK</string>
 
     <string name="line_3">Linha 3</string>
-    <string name="line_3_ok">Line 3 OK</string>
-    <string name="line_3_nok">Line 3 NOk</string>
-
-    <string name="line_status_title">Estado das linhas</string>
-    <string name="last_update">Atualizado em 00:00</string>
 
     <string name="next_departures">Próximas Partidas</string>
     <string name="no_times_error_message">Sem mais horários.\nVolte amanhã!</string>
@@ -102,16 +88,10 @@
     <string name="schedule_sunday">Domingo</string>
     <string name="schedule_empty">Não há horários disponíveis para esta seleção.</string>
 
-    <string name="placeholder_text">Placeholder text</string>
-
     <string name="app_logo_description">App logo</string>
-    <string name="bus_icon_description">Bus icon</string>
-    <string name="clock_icon_description">Clock icon</string>
     <string name="map_icon_description">Map icon</string>
-    <string name="euro_icon_description">Euro icon</string>
     <string name="warning_icon_description">Warning icon</string>
     <string name="signal_wifi_off_icon_description">Signal wifi off icon</string>
-    <string name="front_arrow_icon_description">Front arrow icon</string>
 
     <string name="line_11_name">Corroios ⟷ Cacilhas</string>
     <string-array name="line_11_stations">
@@ -205,70 +185,6 @@
         <item>Cacilhas</item>
     </string-array>
 
-    <string-array name="tariff_names">
-        <item>Bilhete Simples</item>
-        <item>Zapping</item>
-        <item>Pré-Comprado (10 Bilhetes)</item>
-        <item>Passe MTS</item>
-        <item>Passe MTS Sub18</item>
-        <item>Passe MTS Sub23</item>
-        <item>Passe MTS 3ª Idade</item>
-        <item>Passe MTS Reformado/Pensionista</item>
-        <item>Complemento MTS</item>
-        <item>Complemento MTS Sub18</item>
-        <item>Complemento MTS Sub23</item>
-        <item>Complemento MTS 3ª Idade</item>
-        <item>Complemento MTS Reformado/Pensionista</item>
-        <item>Navegante Metropolitano</item>
-        <item>Navegante Municipal</item>
-        <item>Navegante 12</item>
-        <item>Navegante +65</item>
-        <item>Navegante Metropolitano sub18 e sub23</item>
-        <item>Navegante Metropolitano Circula PT (A)</item>
-        <item>Navegante Municipal Circula PT (A)</item>
-        <item>Navegante Metropolitano Circula PT (B)</item>
-        <item>Navegante Municipal Circula PT (B)</item>
-        <item>Navegante Metropolitano Família</item>
-        <item>Navegante Municipal Família</item>
-        <item>Antigo Combatente +65 Navegante Metropolitano</item>
-        <item>Antigo Combatente -65 Navegante Municipal</item>
-        <item>Antigo Combatente -65 Navegante Metropolitano</item>
-        <item>Navegante +65 Circula PT (A)</item>
-        <item>Navegante +65 Circula PT (B)</item>
-    </string-array>
-
-    <string-array name="tariff_prices">
-        <item>0,85 €</item>
-        <item>0,85 €</item>
-        <item>0,75 €</item>
-        <item>16,75 €</item>
-        <item>Gratuito</item>
-        <item>Gratuito</item>
-        <item>9,20 €</item>
-        <item>9,20 €</item>
-        <item>9 €</item>
-        <item>Gratuito</item>
-        <item>Gratuito</item>
-        <item>4,95 €</item>
-        <item>4,95 €</item>
-        <item>40 €</item>
-        <item>30 €</item>
-        <item>Gratuito</item>
-        <item>20 €</item>
-        <item>Gratuito</item>
-        <item>20 €</item>
-        <item>15 €</item>
-        <item>30 €</item>
-        <item>22,50 €</item>
-        <item>80 €</item>
-        <item>60 €</item>
-        <item>Gratuito</item>
-        <item>Gratuito</item>
-        <item>10 €</item>
-        <item>10 €</item>
-        <item>15 €</item>
-    </string-array>
-
     <string name="tariffs_v2_title">Tarifários</string>
     <string name="tariffs_v2_filter_all">Todos</string>
     <string name="tariffs_v2_filter_tickets">Bilhetes</string>
@@ -291,7 +207,6 @@
     <string name="home_next_metro">Próximo metro</string>
     <string name="home_after">Depois</string>
     <string name="home_view_all">Ver todas as partidas</string>
-    <string name="schedule_note">Horário programado · atualiza a cada minuto</string>
     <string name="home_no_more">Sem mais partidas hoje</string>
     <string name="home_direction">Sentido %s</string>
 
@@ -318,29 +233,5 @@
     <string name="live_left_now">Partiu agora</string>
     <string name="live_minutes_unit">min</string>
     <string name="live_minutes_badge">%d min</string>
-
-    <string name="tariff_filter_all">Todos</string>
-    <string name="tariff_filter_tickets">Bilhetes</string>
-    <string name="tariff_filter_passes">Passes</string>
-    <string name="tariff_filter_add_ons">Complementos</string>
-    <string name="tariff_filter_navegante">Navegante</string>
-    <string name="tariff_filter_a11y">Filtrar tarifas por categoria</string>
-
-    <string name="tariff_badge_ticket">BILHETE</string>
-    <string name="tariff_badge_pass">PASSE</string>
-    <string name="tariff_badge_add_on">COMPLEMENTO</string>
-    <string name="tariff_badge_navegante">NAVEGANTE</string>
-
-    <string name="tariff_price_label">Preço</string>
-    <string name="tariff_free">Gratuito</string>
-    <string name="tariff_for_whom">Para quem</string>
-    <string name="tariff_section_definition">Definição</string>
-    <string name="tariff_section_validity">Validade</string>
-    <string name="tariff_section_acquisition">Aquisição</string>
-    <string name="tariff_section_support">Suporte</string>
-
-    <string name="tariff_row_a11y">%1$s, preço %2$s</string>
-    <string name="tariff_row_a11y_free">%1$s, gratuito</string>
-    <string name="tariff_state_expanded">Expandido</string>
-    <string name="tariff_state_collapsed">Recolhido</string>
+    <string name="station">Station</string>
 </resources>

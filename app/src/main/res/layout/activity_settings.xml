@@ -5,12 +5,13 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activity.SettingsActivity">
+    android:background="@color/home_window_bg"
+    tools:context=".feature.settings.SettingsActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,267 +25,208 @@
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" >
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/HomeSectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/application"
+                android:textSize="13sp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
+                app:cardBackgroundColor="@color/home_card_bg"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="1dp"
+                app:strokeColor="@color/home_card_stroke"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <com.google.android.material.textview.MaterialTextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/application"
-                        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                        android:paddingVertical="8dp"
-                        android:gravity="center_horizontal"/>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="0.1dp"
-                        android:background="@color/LightGrey">
-                    </View>
-
                     <LinearLayout
-                        android:id="@+id/languageLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="16dp"
-                        android:onClick="clickAction">
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/idiom"
-                            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"/>
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"/>
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:id="@+id/languageTextview"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/portuguese"
-                            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
-                            android:textColor="@color/colorSecondary" />
+                        android:id="@+id/language_row"
+                        style="@style/SettingsActionRow"
+                        android:contentDescription="@string/settings_v2_language_description">
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/ic_arrow_forward"
-                            app:tint="@color/colorSecondary" />
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_language" />
+
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/idiom" />
+
+                        <TextView
+                            style="@style/SettingsRowValue"
+                            android:text="@string/portuguese" />
+
+                        <ImageView
+                            style="@style/SettingsChevron"
+                            android:contentDescription="@null" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="0.1dp"
-                        android:background="@color/LightGrey">
-                    </View>
+                    <View style="@style/SettingsDivider" />
 
                     <LinearLayout
-                        android:id="@+id/themeLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="16dp"
-                        android:onClick="clickAction">
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/theme"
-                            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"/>
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"/>
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:id="@+id/themeTextview"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/lightMode"
-                            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
-                            android:textColor="@color/colorSecondary" />
+                        android:id="@+id/theme_row"
+                        style="@style/SettingsActionRow">
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/ic_arrow_forward"
-                            app:tint="@color/colorSecondary" />
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_dark_mode" />
+
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/theme" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/theme_value"
+                            style="@style/SettingsRowValue"
+                            tools:text="@string/settings_v2_theme_system" />
+
+                        <ImageView
+                            style="@style/SettingsChevron"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <View style="@style/SettingsDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/about_row"
+                        style="@style/SettingsActionRow">
+
+                        <ImageView
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_info" />
+
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/about" />
+
+                        <ImageView
+                            style="@style/SettingsChevron"
+                            android:contentDescription="@null" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/HomeSectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/settings_v2_opinion"
+                android:textSize="13sp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
+                app:cardBackgroundColor="@color/home_card_bg"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="1dp"
+                app:strokeColor="@color/home_card_stroke"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <com.google.android.material.textview.MaterialTextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Opinião"
-                        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                        android:paddingVertical="8dp"
-                        android:gravity="center_horizontal"/>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="0.1dp"
-                        android:background="@color/LightGrey">
-                    </View>
-
                     <LinearLayout
-                        android:id="@+id/rateLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
+                        android:id="@+id/rate_row"
+                        style="@style/SettingsActionRow">
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:paddingEnd="8dp"
-                            android:src="@drawable/ic_star"
-                            app:tint="@color/colorOnSecondary" />
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_star" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/rate"
-                            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"/>
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"/>
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/rate" />
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/ic_arrow_forward"
-                            app:tint="@color/colorSecondary" />
+                            style="@style/SettingsChevron"
+                            android:contentDescription="@null" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="0.1dp"
-                        android:background="@color/LightGrey">
-                    </View>
+                    <View style="@style/SettingsDivider" />
 
                     <LinearLayout
-                        android:id="@+id/shareLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
+                        android:id="@+id/share_row"
+                        style="@style/SettingsActionRow">
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:paddingEnd="8dp"
-                            android:src="@drawable/ic_share"
-                            app:tint="@color/colorOnSecondary" />
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_share" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/share"
-                            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"/>
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"/>
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/share" />
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/ic_arrow_forward"
-                            app:tint="@color/colorSecondary" />
+                            style="@style/SettingsChevron"
+                            android:contentDescription="@null" />
                     </LinearLayout>
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="0.1dp"
-                        android:background="@color/LightGrey">
-                    </View>
+                    <View style="@style/SettingsDivider" />
 
                     <LinearLayout
-                        android:id="@+id/emailLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="16dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="?attr/selectableItemBackground">
+                        android:id="@+id/email_row"
+                        style="@style/SettingsActionRow">
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:paddingEnd="8dp"
-                            android:src="@drawable/ic_email"
-                            app:tint="@color/colorOnSecondary" />
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_email" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/talkWithUs"
-                            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"/>
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"/>
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/talkWithUs" />
 
                         <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/ic_arrow_forward"
-                            app:tint="@color/colorSecondary" />
+                            style="@style/SettingsChevron"
+                            android:contentDescription="@null" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/settings_footer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="12sp"
+                tools:text="Metro Sul Tejo · Versão 2.6.1" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
