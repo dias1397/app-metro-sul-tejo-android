@@ -86,6 +86,30 @@
         <item name="android:letterSpacing">0.05</item>
     </style>
 
+    <style name="AppCountdownBadge">
+        <item name="android:background">@drawable/shape_countdown_badge</item>
+        <item name="android:paddingHorizontal">@dimen/app_countdown_badge_padding_horizontal</item>
+        <item name="android:paddingVertical">@dimen/app_countdown_badge_padding_vertical</item>
+        <item name="android:textColor">@color/countdown_badge_text</item>
+        <item name="android:textSize">@dimen/app_countdown_badge_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppCountdownValue">
+        <item name="android:textSize">@dimen/app_countdown_value_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppCountdownUnit">
+        <item name="android:textSize">@dimen/app_countdown_unit_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppDepartureTime">
+        <item name="android:textSize">@dimen/app_departure_time_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="AppFilterChip" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="android:layout_height">@dimen/app_filter_chip_height</item>
         <item name="android:minHeight">@dimen/app_filter_chip_height</item>

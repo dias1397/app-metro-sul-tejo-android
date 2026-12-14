@@ -19,6 +19,12 @@
     <dimen name="app_row_text_size">14sp</dimen>
     <dimen name="app_chevron_size">18dp</dimen>
     <dimen name="app_divider_height">1dp</dimen>
+    <dimen name="app_countdown_badge_text_size">14sp</dimen>
+    <dimen name="app_countdown_badge_padding_horizontal">10dp</dimen>
+    <dimen name="app_countdown_badge_padding_vertical">5dp</dimen>
+    <dimen name="app_countdown_value_size">56sp</dimen>
+    <dimen name="app_countdown_unit_size">20sp</dimen>
+    <dimen name="app_departure_time_size">24sp</dimen>
 
     <dimen name="line_chip_elevation">1dp</dimen>
     <dimen name="app_card_stroke_width">0dp</dimen>

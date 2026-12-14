@@ -15,24 +15,18 @@
 
         <TextView
             android:id="@+id/time"
+            style="@style/AppDepartureTime"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textColor="?android:attr/textColorPrimary"
-            android:textSize="24sp"
-            android:textStyle="bold"
             tools:text="23:00" />
 
         <TextView
             android:id="@+id/badge"
+            style="@style/AppCountdownBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/shape_badge_green"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="5dp"
-            android:textColor="@color/live_badge_text"
-            android:textSize="14sp"
-            android:textStyle="bold"
             tools:text="25 min" />
     </LinearLayout>
 
