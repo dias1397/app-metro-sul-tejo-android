@@ -29,6 +29,8 @@
     <dimen name="line_chip_elevation">1dp</dimen>
     <dimen name="app_card_stroke_width">0dp</dimen>
     <dimen name="schedule_station_name_width">108dp</dimen>
+    <dimen name="schedule_station_row_height">44dp</dimen>
+    <dimen name="schedule_station_name_size">12sp</dimen>
 
     <dimen name="tariff_card_padding">16dp</dimen>
     <dimen name="tariff_hero_padding">20dp</dimen>

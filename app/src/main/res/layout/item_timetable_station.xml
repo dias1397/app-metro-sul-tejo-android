@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="44dp"
+    android:layout_height="@dimen/schedule_station_row_height"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
@@ -22,7 +22,7 @@
         android:paddingStart="8dp"
         android:paddingEnd="4dp"
         android:textColor="?attr/colorOnSurface"
-        android:textSize="12sp"
+        android:textSize="@dimen/schedule_station_name_size"
         android:textStyle="bold"
         tools:text="Corroios" />
 

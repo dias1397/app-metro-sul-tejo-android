@@ -215,17 +215,13 @@
 
             <TextView
                 android:id="@+id/following_title"
+                style="@style/AppSectionLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.08"
                 android:paddingHorizontal="16dp"
                 android:paddingTop="14dp"
                 android:paddingBottom="12dp"
-                android:text="@string/live_following"
-                android:textAllCaps="true"
-                android:textColor="?attr/colorSecondary"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/live_following" />
 
             <View style="@style/AppDivider" />
 

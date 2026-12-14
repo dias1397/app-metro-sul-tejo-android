@@ -262,12 +262,10 @@
 
             <TextView
                 android:id="@+id/selected_station_name"
+                style="@style/AppScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:text="Cova da Piedade"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="25sp"
-                android:textStyle="bold" />
+                tools:text="Cova da Piedade" />
 
             <LinearLayout
                 android:id="@+id/selected_station_lines"

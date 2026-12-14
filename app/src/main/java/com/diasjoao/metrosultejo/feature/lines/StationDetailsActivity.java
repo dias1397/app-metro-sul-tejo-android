@@ -144,7 +144,11 @@ public class StationDetailsActivity extends AppCompatActivity {
         mapPreview.setContentDescription(getString(R.string.station_map_preview_description, stationName));
         int imageResource = getResources().getIdentifier(
                 "station_" + imageSlug(stationName), "drawable", getPackageName());
-        image.setImageResource(imageResource != 0 ? imageResource : R.drawable.station_image_placeholder);
+        if (imageResource != 0) {
+            image.setImageResource(imageResource);
+        } else {
+            image.setVisibility(View.GONE);
+        }
 
         addServedLineRows();
         setupMapPreview();
