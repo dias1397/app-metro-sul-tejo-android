@@ -12,6 +12,7 @@
     <color name="colorBackground">#F7F9FC</color>  <!-- Light gray for a clean look -->
     <color name="colorSurface">#FFFFFF</color>  <!-- White surface -->
     <color name="colorError">#B00020</color>  <!-- Red for errors -->
+    <color name="app_section_label">@color/colorPrimary</color>
 
     <!-- Text and icons on primary and secondary -->
     <color name="colorOnPrimary">#FFFFFF</color>  <!-- White text on primary -->

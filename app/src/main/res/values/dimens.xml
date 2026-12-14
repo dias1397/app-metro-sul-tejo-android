@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="app_toolbar_title_size">20sp</dimen>
+    <dimen name="app_screen_title_size">20sp</dimen>
+    <dimen name="app_body_text_size">14sp</dimen>
+    <dimen name="app_supporting_text_size">13sp</dimen>
+    <dimen name="app_section_label_size">12sp</dimen>
+    <dimen name="app_card_corner_radius">24dp</dimen>
+    <dimen name="app_card_elevation">2dp</dimen>
+
     <dimen name="line_chip_elevation">1dp</dimen>
     <dimen name="home_card_elevation">2dp</dimen>
     <dimen name="home_card_stroke_width">0dp</dimen>
