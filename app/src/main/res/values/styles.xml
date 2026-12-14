@@ -47,6 +47,11 @@
         <item name="android:textSize">@dimen/app_supporting_text_size</item>
     </style>
 
+    <style name="AppCaptionText" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/app_on_surface_variant</item>
+        <item name="android:textSize">@dimen/app_caption_text_size</item>
+    </style>
+
     <style name="AppScreenContainer">
         <item name="android:paddingHorizontal">@dimen/screen_margin</item>
     </style>
@@ -79,7 +84,7 @@
 
     <style name="AppSectionLabel" parent="TextAppearance.MaterialComponents.Caption">
         <item name="android:textColor">@color/app_section_label</item>
-        <item name="android:textSize">@dimen/app_section_label_size</item>
+        <item name="android:textSize">@dimen/app_caption_text_size</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
@@ -215,7 +220,7 @@
         <item name="android:gravity">center</item>
         <item name="android:maxLines">2</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">@dimen/app_supporting_text_size</item>
         <item name="android:textStyle">bold</item>
     </style>
 

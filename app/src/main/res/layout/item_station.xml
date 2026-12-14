@@ -18,6 +18,6 @@
         android:layout_height="wrap_content"
         android:padding="16dp"
         android:textColor="?attr/colorOnBackground"
-        android:textSize="20sp"
+        android:textSize="@dimen/app_row_text_size"
         android:text="@string/station"/>
 </LinearLayout>

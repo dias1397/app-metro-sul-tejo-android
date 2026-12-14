@@ -112,14 +112,14 @@
             android:layout_weight="1"
             android:text="@string/live_last_metro"
             android:textColor="@color/live_past_text"
-            android:textSize="13sp" />
+            android:textSize="@dimen/app_supporting_text_size" />
 
         <TextView
             android:id="@+id/last_ago"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/live_past_text"
-            android:textSize="13sp"
+            android:textSize="@dimen/app_supporting_text_size"
             android:textStyle="bold"
             tools:text="Partiu há 4 min" />
     </LinearLayout>
@@ -153,7 +153,7 @@
                 android:text="@string/live_next_metro"
                 android:textAllCaps="true"
                 android:textColor="?attr/colorOnPrimary"
-                android:textSize="12sp"
+                android:textSize="@dimen/app_caption_text_size"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -254,7 +254,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/live_show_all"
                     android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="13sp" />
+                    android:textSize="@dimen/app_supporting_text_size" />
 
                 <ImageView
                     android:id="@+id/show_more_icon"

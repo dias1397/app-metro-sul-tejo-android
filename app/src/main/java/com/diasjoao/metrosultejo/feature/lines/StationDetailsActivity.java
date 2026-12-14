@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -239,13 +240,15 @@ public class StationDetailsActivity extends AppCompatActivity {
             TextView lineName = new TextView(this);
             lineName.setText(getString(UNIQUE_LINE_LABELS[lineIndex]));
             lineName.setTextColor(getColor(R.color.colorOnSurface));
-            lineName.setTextSize(14);
+            lineName.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                    getResources().getDimension(R.dimen.app_row_text_size));
             lineName.setTypeface(null, android.graphics.Typeface.BOLD);
 
             TextView direction = new TextView(this);
             direction.setText(getString(UNIQUE_LINE_DIRECTIONS[lineIndex]));
             direction.setTextColor(getColor(R.color.colorOnSurface));
-            direction.setTextSize(12);
+            direction.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                    getResources().getDimension(R.dimen.app_supporting_text_size));
 
             labels.addView(lineName);
             labels.addView(direction);

@@ -9,6 +9,7 @@ import android.graphics.PointF;
 import android.location.LocationManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -409,7 +410,8 @@ public class NetworkMapActivity extends AppCompatActivity {
             MaterialButton chip = new MaterialButton(this,
                     null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
             chip.setText(lineLabelResources[lineIndex]);
-            chip.setTextSize(11);
+            chip.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                    getResources().getDimension(R.dimen.app_caption_text_size));
             chip.setTextColor(Color.WHITE);
             chip.setBackgroundTintList(ColorStateList.valueOf(getColor(FILTER_LINE_COLORS[lineIndex + 1])));
             chip.setStrokeWidth(0);

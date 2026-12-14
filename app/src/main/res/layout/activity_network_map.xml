@@ -47,7 +47,7 @@
             android:paddingVertical="3dp"
             android:text="@string/map_v2_attribution"
             android:textColor="#FFFFFF"
-            android:textSize="9sp" />
+            android:textSize="@dimen/app_caption_text_size" />
 
         <TextView
             android:id="@+id/map_status"
@@ -60,6 +60,7 @@
             android:paddingVertical="10dp"
             android:text="@string/map_v2_loading"
             android:textColor="?attr/colorOnSurface"
+            android:textSize="@dimen/app_body_text_size"
             android:visibility="visible"
             tools:visibility="visible" />
 

@@ -207,13 +207,13 @@
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
+                style="@style/AppCaptionText"
                 android:id="@+id/settings_footer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
                 android:textColor="?android:attr/textColorSecondary"
-                android:textSize="12sp"
                 tools:text="Metro Sul Tejo · Versão 2.6.1" />
         </LinearLayout>
     </ScrollView>

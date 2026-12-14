@@ -91,7 +91,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="?attr/colorOnSurface"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/app_row_text_size"
                     android:textStyle="bold"
                     tools:text="Corroios → Cacilhas" />
 
@@ -101,7 +101,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:textColor="?attr/colorOnSurface"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/app_supporting_text_size"
                     tools:text="13 estações · Toque numa estação para ver detalhes" />
             </LinearLayout>
         </LinearLayout>
