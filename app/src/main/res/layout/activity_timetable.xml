@@ -36,13 +36,15 @@
                 android:id="@+id/filter_controls"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/line_input_layout"
                     style="@style/AppDropdownField"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:hint="@string/schedule_line_direction">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -54,82 +56,40 @@
                         tools:text="Corroios ⟷ Cacilhas" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <LinearLayout
-                    android:id="@+id/filter_options_row"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButtonToggleGroup
-                    android:id="@+id/day_toggle_group"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:layout_marginEnd="8dp"
-                    app:selectionRequired="true"
-                    app:singleSelection="true">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/day_weekdays"
-                        style="@style/AppSegmentedButton"
-                        android:layout_width="wrap_content"
-                        android:text="@string/schedule_weekdays"
-                        app:cornerRadius="20dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/day_saturday"
-                        style="@style/AppSegmentedButton"
-                        android:layout_width="wrap_content"
-                        android:text="@string/schedule_saturday"
-                        app:cornerRadius="20dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/day_sunday"
-                        style="@style/AppSegmentedButton"
-                        android:layout_width="wrap_content"
-                        android:text="@string/schedule_sunday"
-                        app:cornerRadius="20dp" />
-                </com.google.android.material.button.MaterialButtonToggleGroup>
-
-                <LinearLayout
-                    android:id="@+id/season_picker"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <FrameLayout
+                    android:layout_width="@dimen/app_icon_button_size"
+                    android:layout_height="@dimen/app_icon_button_size"
                     android:layout_marginStart="8dp"
-                    android:gravity="center"
-                    android:orientation="horizontal">
+                    android:importantForAccessibility="no">
 
-                    <TextView
-                        android:id="@+id/summer_label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="2dp"
-                        android:text="@string/summer"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="12sp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/schedule_filters_button"
+                        style="@style/AppIconButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/schedule_filters" />
 
-                    <com.google.android.material.switchmaterial.SwitchMaterial
-                        android:id="@+id/season_switch"
-                        style="@style/AppSeasonSwitch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="false"
-                        android:contentDescription="@string/season_of_the_year"
-                        android:minWidth="0dp"
-                        android:padding="0dp" />
-
-                    <TextView
-                        android:id="@+id/winter_label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="2dp"
-                        android:text="@string/winter"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="12sp" />
-                    </LinearLayout>
-                </LinearLayout>
+                    <ImageView
+                        android:layout_width="@dimen/app_icon_button_icon_size"
+                        android:layout_height="@dimen/app_icon_button_icon_size"
+                        android:layout_gravity="center"
+                        android:clickable="false"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_filter_list"
+                        app:tint="?attr/colorOnSurface" />
+                </FrameLayout>
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/selected_filter_summary"
+                style="@style/AppSupportingText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/app_on_surface_variant"
+                tools:text="Dias úteis · Verão" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -177,7 +137,7 @@
                     android:padding="24dp"
                     android:text="@string/schedule_empty"
                     android:textColor="?attr/colorOnSurface"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/schedule_empty_text_size"
                     android:visibility="gone" />
             </FrameLayout>
         </LinearLayout>

@@ -1,18 +1,21 @@
 package com.diasjoao.metrosultejo.feature.schedule;
 
-import android.content.res.Configuration;
+import android.graphics.Typeface;
 import android.os.Bundle;
-import android.view.Gravity;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -33,7 +36,7 @@ import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
@@ -55,16 +58,9 @@ public class TimetableActivity extends AppCompatActivity {
     private int selectedLineId = 1;
     private int requestId;
 
-    private MaterialButton[] dayButtons;
-    private MaterialButtonToggleGroup dayToggleGroup;
-    private LinearLayout filterControls;
-    private LinearLayout filterOptionsRow;
-    private LinearLayout seasonPicker;
-    private SwitchMaterial seasonSwitch;
-    private TextView summerLabel;
-    private TextView winterLabel;
     private TextInputLayout lineInputLayout;
     private AutoCompleteTextView lineDropdown;
+    private TextView selectedFilterSummary;
     private TextView emptyMessage;
     private ProgressBar progressBar;
     private RecyclerView timetable;
@@ -89,20 +85,9 @@ public class TimetableActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        dayToggleGroup = findViewById(R.id.day_toggle_group);
-        filterControls = findViewById(R.id.filter_controls);
-        filterOptionsRow = findViewById(R.id.filter_options_row);
-        seasonPicker = findViewById(R.id.season_picker);
-        dayButtons = new MaterialButton[]{
-                findViewById(R.id.day_weekdays),
-                findViewById(R.id.day_saturday),
-                findViewById(R.id.day_sunday)
-        };
-        seasonSwitch = findViewById(R.id.season_switch);
-        summerLabel = findViewById(R.id.summer_label);
-        winterLabel = findViewById(R.id.winter_label);
         lineInputLayout = findViewById(R.id.line_input_layout);
         lineDropdown = findViewById(R.id.dropdown_line);
+        selectedFilterSummary = findViewById(R.id.selected_filter_summary);
         emptyMessage = findViewById(R.id.empty_message);
         progressBar = findViewById(R.id.progress_bar);
         timetable = findViewById(R.id.timetable);
@@ -144,105 +129,88 @@ public class TimetableActivity extends AppCompatActivity {
         lineDropdown.setText(lineNames[0], false);
         lineDropdown.setOnItemClickListener((parent, view, position, id) -> {
             selectedLineId = position + 1;
+            updateFilterSummary();
             loadSchedule();
         });
+        findViewById(R.id.schedule_filters_button).setOnClickListener(v -> showFilterDialog());
+        updateFilterSummary();
+    }
 
-        dayToggleGroup.setSingleSelection(true);
-        dayToggleGroup.setSelectionRequired(true);
-        dayToggleGroup.check(R.id.day_weekdays);
-        dayToggleGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if (isChecked) {
-                selectedDayId = checkedId == R.id.day_saturday ? 2
-                        : checkedId == R.id.day_sunday ? 3 : 1;
-                updateDayButtons();
-                loadSchedule();
-            }
+    private void showFilterDialog() {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_schedule_filters, null);
+        MaterialButtonToggleGroup dayGroup = dialogView.findViewById(R.id.schedule_day_filter);
+        MaterialButtonToggleGroup seasonGroup = dialogView.findViewById(R.id.schedule_season_filter);
+        dayGroup.check(dayFilterButtonId(selectedDayId));
+        seasonGroup.check(selectedSeasonId == 2 ? R.id.filter_winter : R.id.filter_summer);
+        updateFilterButtonStyles(dayGroup, dayGroup.getCheckedButtonId());
+        updateFilterButtonStyles(seasonGroup, seasonGroup.getCheckedButtonId());
+        dayGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (isChecked) updateFilterButtonStyles(group, checkedId);
+        });
+        seasonGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (isChecked) updateFilterButtonStyles(group, checkedId);
         });
 
-        seasonSwitch.setChecked(selectedSeasonId == 2);
-        seasonSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            selectedSeasonId = isChecked ? 2 : 1;
-            updateSeasonLabels();
-            loadSchedule();
-        });
-        filterOptionsRow.addOnLayoutChangeListener((view, left, top, right, bottom,
-                                                    oldLeft, oldTop, oldRight, oldBottom) ->
-                updateFilterPickerLayout(right - left));
-        filterControls.addOnLayoutChangeListener((view, left, top, right, bottom,
-                                                  oldLeft, oldTop, oldRight, oldBottom) ->
-                updateFilterControlsLayout());
-
-        updateDayButtons();
-        updateSeasonLabels();
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.schedule_filters)
+                .setView(dialogView)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.schedule_apply_filters, null)
+                .create();
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+                    int dayId = dayIdFromButton(dayGroup.getCheckedButtonId());
+                    int seasonId = seasonGroup.getCheckedButtonId() == R.id.filter_winter ? 2 : 1;
+                    boolean changed = selectedDayId != dayId || selectedSeasonId != seasonId;
+                    selectedDayId = dayId;
+                    selectedSeasonId = seasonId;
+                    updateFilterSummary();
+                    dialog.dismiss();
+                    if (changed) loadSchedule();
+                }));
+        dialog.show();
     }
 
-    private void updateFilterControlsLayout() {
-        boolean landscape = getResources().getConfiguration().orientation
-                == Configuration.ORIENTATION_LANDSCAPE;
-        boolean horizontal = filterControls.getOrientation() == LinearLayout.HORIZONTAL;
-        if (landscape != horizontal) {
-            filterControls.setOrientation(landscape ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        }
-
-        LinearLayout.LayoutParams lineParams =
-                (LinearLayout.LayoutParams) lineInputLayout.getLayoutParams();
-        LinearLayout.LayoutParams optionsParams =
-                (LinearLayout.LayoutParams) filterOptionsRow.getLayoutParams();
-        if (landscape) {
-            lineParams.width = 0;
-            lineParams.weight = 1;
-            lineParams.setMargins(0, 0, dp(12), 0);
-            optionsParams.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-            optionsParams.weight = 0;
-            optionsParams.setMargins(0, 0, 0, 0);
-        } else {
-            lineParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
-            lineParams.weight = 0;
-            lineParams.setMargins(0, 0, 0, 0);
-            optionsParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
-            optionsParams.weight = 0;
-            optionsParams.setMargins(0, dp(8), 0, 0);
-        }
-        lineInputLayout.setLayoutParams(lineParams);
-        filterOptionsRow.setLayoutParams(optionsParams);
-        updateFilterPickerLayout(filterOptionsRow.getMeasuredWidth());
+    private int dayFilterButtonId(int dayId) {
+        return switch (dayId) {
+            case 2 -> R.id.filter_saturday;
+            case 3 -> R.id.filter_sunday;
+            default -> R.id.filter_weekdays;
+        };
     }
 
-    private void updateFilterPickerLayout(int rowWidthPx) {
-        int sideBySideWidth = dayToggleGroup.getMeasuredWidth()
-                + seasonPicker.getMeasuredWidth() + dp(16);
-        boolean landscape = getResources().getConfiguration().orientation
-                == Configuration.ORIENTATION_LANDSCAPE;
-        boolean stackPickers = !landscape && rowWidthPx < sideBySideWidth;
-        boolean currentlyStacked = filterOptionsRow.getOrientation() == LinearLayout.VERTICAL;
-        if (stackPickers == currentlyStacked) return;
-
-        filterOptionsRow.setOrientation(stackPickers ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
-        filterOptionsRow.setGravity(stackPickers ? Gravity.CENTER_HORIZONTAL : Gravity.CENTER_VERTICAL);
-
-        LinearLayout.LayoutParams dayParams = (LinearLayout.LayoutParams) dayToggleGroup.getLayoutParams();
-        LinearLayout.LayoutParams seasonParams = (LinearLayout.LayoutParams) seasonPicker.getLayoutParams();
-        dayParams.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-        dayParams.weight = 0;
-        seasonParams.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-        seasonParams.weight = 0;
-        if (stackPickers) {
-            dayParams.setMargins(0, 0, 0, 0);
-
-            seasonParams.setMargins(0, dp(8), 0, 0);
-            seasonPicker.setGravity(Gravity.CENTER);
-        } else {
-            dayParams.setMargins(0, 0, dp(8), 0);
-
-            seasonParams.setMargins(dp(8), 0, 0, 0);
-            seasonPicker.setGravity(Gravity.CENTER_VERTICAL);
-        }
-        dayToggleGroup.setLayoutParams(dayParams);
-        seasonPicker.setLayoutParams(seasonParams);
+    private int dayIdFromButton(int buttonId) {
+        if (buttonId == R.id.filter_saturday) return 2;
+        if (buttonId == R.id.filter_sunday) return 3;
+        return 1;
     }
 
-    private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
+    private void updateFilterButtonStyles(MaterialButtonToggleGroup group, int checkedId) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            MaterialButton button = (MaterialButton) group.getChildAt(i);
+            FilterChipStyler.apply(this, button, button.getId() == checkedId,
+                    R.color.colorPrimary, R.color.colorPrimary);
+        }
+    }
+
+    private void updateFilterSummary() {
+        int dayLabel = switch (selectedDayId) {
+            case 2 -> R.string.schedule_saturday;
+            case 3 -> R.string.schedule_sunday;
+            default -> R.string.schedule_weekdays;
+        };
+        int seasonLabel = selectedSeasonId == 2 ? R.string.winter : R.string.summer;
+        String day = getString(dayLabel);
+        String season = getString(seasonLabel);
+        String summary = getString(R.string.schedule_filter_summary, day, season);
+        SpannableString styledSummary = new SpannableString(summary);
+        int dayStart = summary.indexOf(day);
+        int seasonStart = summary.indexOf(season, dayStart + day.length());
+        styledSummary.setSpan(new StyleSpan(Typeface.BOLD), dayStart,
+                dayStart + day.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        styledSummary.setSpan(new StyleSpan(Typeface.BOLD), seasonStart,
+                seasonStart + season.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        selectedFilterSummary.setText(styledSummary);
     }
 
     private void setupTimetable() {
@@ -255,28 +223,6 @@ public class TimetableActivity extends AppCompatActivity {
     private void setupAds() {
         MobileAds.initialize(this, status -> { });
         AnchoredBannerAd.load(this, adView);
-    }
-
-    private void updateDayButtons() {
-        for (int i = 0; i < dayButtons.length; i++) {
-            styleButton(dayButtons[i], selectedDayId == i + 1, R.color.colorPrimary);
-        }
-    }
-
-    private void updateSeasonLabels() {
-        summerLabel.setTextColor(getColor(selectedSeasonId == 1
-                ? R.color.colorPrimary : R.color.colorOnSurface));
-        summerLabel.setTypeface(null, selectedSeasonId == 1
-                ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
-        winterLabel.setTextColor(getColor(selectedSeasonId == 2
-                ? R.color.colorPrimary : R.color.colorOnSurface));
-        winterLabel.setTypeface(null, selectedSeasonId == 2
-                ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
-    }
-
-    private void styleButton(MaterialButton button, boolean selected, int selectedColor) {
-        FilterChipStyler.apply(
-                this, button, selected, selectedColor, R.color.colorPrimary);
     }
 
     private void loadSchedule() {

@@ -25,12 +25,18 @@
     <dimen name="app_countdown_value_size">56sp</dimen>
     <dimen name="app_countdown_unit_size">20sp</dimen>
     <dimen name="app_departure_time_size">24sp</dimen>
+    <dimen name="app_icon_button_size">48dp</dimen>
+    <dimen name="app_icon_button_icon_size">22dp</dimen>
 
     <dimen name="line_chip_elevation">1dp</dimen>
     <dimen name="app_card_stroke_width">0dp</dimen>
     <dimen name="schedule_station_name_width">108dp</dimen>
-    <dimen name="schedule_station_row_height">44dp</dimen>
-    <dimen name="schedule_station_name_size">12sp</dimen>
+    <dimen name="schedule_station_row_height">48dp</dimen>
+    <dimen name="schedule_station_name_size">14sp</dimen>
+    <dimen name="schedule_departure_time_size">15sp</dimen>
+    <dimen name="schedule_departure_time_cell_width">64dp</dimen>
+    <dimen name="schedule_filter_text_size">14sp</dimen>
+    <dimen name="schedule_empty_text_size">16sp</dimen>
 
     <dimen name="tariff_card_padding">16dp</dimen>
     <dimen name="tariff_hero_padding">20dp</dimen>

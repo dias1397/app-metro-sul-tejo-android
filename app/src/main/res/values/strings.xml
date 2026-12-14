@@ -83,6 +83,11 @@
     <string name="summer">Verão</string>
     <string name="winter">Inverno</string>
     <string name="schedule_line_direction">Linha e sentido</string>
+    <string name="schedule_filters">Filtros</string>
+    <string name="schedule_apply_filters">Aplicar</string>
+    <string name="schedule_day_type">Dia</string>
+    <string name="schedule_season">Estação</string>
+    <string name="schedule_filter_summary">Horários para %1$s, no %2$s.</string>
     <string name="schedule_weekdays">Dias úteis</string>
     <string name="schedule_saturday">Sábado</string>
     <string name="schedule_sunday">Domingo</string>

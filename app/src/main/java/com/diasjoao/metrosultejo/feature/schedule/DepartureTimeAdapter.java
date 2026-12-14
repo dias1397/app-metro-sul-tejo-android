@@ -1,5 +1,6 @@
 package com.diasjoao.metrosultejo.feature.schedule;
 
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,10 +27,13 @@ public class DepartureTimeAdapter extends RecyclerView.Adapter<DepartureTimeAdap
     @Override
     public TimeViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         TextView textView = new TextView(parent.getContext());
-        textView.setLayoutParams(new ViewGroup.LayoutParams(dp(parent, 60), ViewGroup.LayoutParams.MATCH_PARENT));
+        textView.setLayoutParams(new ViewGroup.LayoutParams(
+                parent.getResources().getDimensionPixelSize(R.dimen.schedule_departure_time_cell_width),
+                ViewGroup.LayoutParams.MATCH_PARENT));
         textView.setGravity(Gravity.CENTER);
         textView.setIncludeFontPadding(false);
-        textView.setTextSize(13);
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                parent.getResources().getDimension(R.dimen.schedule_departure_time_size));
         textView.setTextColor(parent.getContext().getColor(R.color.colorOnSurface));
         return new TimeViewHolder(textView);
     }
@@ -42,10 +46,6 @@ public class DepartureTimeAdapter extends RecyclerView.Adapter<DepartureTimeAdap
     @Override
     public int getItemCount() {
         return times.size();
-    }
-
-    private int dp(ViewGroup parent, int value) {
-        return Math.round(value * parent.getResources().getDisplayMetrics().density);
     }
 
     static final class TimeViewHolder extends RecyclerView.ViewHolder {
