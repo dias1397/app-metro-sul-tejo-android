@@ -79,7 +79,6 @@
     <string name="no_times_error_message">Sem mais horários.\nVolte amanhã!</string>
     <string name="no_news_error_message">Sem conexão.\nVerifique a conexão à internet\ne tente novamente.</string>
 
-    <string name="season_of_the_year">Estação do ano</string>
     <string name="summer">Verão</string>
     <string name="winter">Inverno</string>
     <string name="schedule_line_direction">Linha e sentido</string>

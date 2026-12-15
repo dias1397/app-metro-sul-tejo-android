@@ -13,9 +13,6 @@
     <color name="colorSurface">#1E1E1E</color>  <!-- Darker surface color -->
     <color name="colorError">#CF6679</color>
     <color name="app_section_label">@color/home_label</color>
-    <color name="app_switch_thumb_unchecked">#BDBDBD</color>
-    <color name="app_switch_track_checked">#668AB4FF</color>
-    <color name="app_switch_track_unchecked">#61FFFFFF</color>
 
     <!-- Text and icons in dark mode -->
     <color name="colorOnPrimary">#FFFFFF</color>  <!-- White text on primary -->
@@ -26,7 +23,6 @@
     <color name="rowPrimary">#1E1E1E</color>
     <color name="rowAlternate">#121212</color>
 
-    <color name="home_window_bg">#0F0F0F</color>
     <color name="home_label">#FFB067</color>
     <color name="home_accent">#8AB4FF</color>
     <color name="home_chip_bg">#2A2A2A</color>

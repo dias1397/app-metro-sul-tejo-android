@@ -13,9 +13,6 @@
     <color name="colorSurface">#FFFFFF</color>  <!-- White surface -->
     <color name="colorError">#B00020</color>  <!-- Red for errors -->
     <color name="app_section_label">@color/home_label</color>
-    <color name="app_switch_thumb_unchecked">#F1F1F1</color>
-    <color name="app_switch_track_checked">#66005DAA</color>
-    <color name="app_switch_track_unchecked">#61000000</color>
 
     <!-- Text and icons on primary and secondary -->
     <color name="colorOnPrimary">#FFFFFF</color>  <!-- White text on primary -->
@@ -30,7 +27,6 @@
     <color name="linha2">#f7941d</color>
     <color name="linha3">#a2a730</color>
 
-    <color name="home_window_bg">#EEF1F6</color>
     <color name="home_label">#B05A0F</color>
     <color name="home_accent">#005DAA</color>
     <color name="home_chip_bg">#E6EAF0</color>
@@ -51,6 +47,5 @@
     <color name="tariff_hero_secondary_text">#D9FFFFFF</color>
     <color name="tariff_hero_badge_bg">#33FFFFFF</color>
 
-    <color name="White">#FFFFFF</color>
     <color name="Black">#000000</color>
 </resources>

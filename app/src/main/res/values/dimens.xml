@@ -28,7 +28,6 @@
     <dimen name="app_icon_button_size">48dp</dimen>
     <dimen name="app_icon_button_icon_size">22dp</dimen>
 
-    <dimen name="line_chip_elevation">1dp</dimen>
     <dimen name="app_card_stroke_width">0dp</dimen>
     <dimen name="schedule_station_name_width">108dp</dimen>
     <dimen name="schedule_station_row_height">48dp</dimen>

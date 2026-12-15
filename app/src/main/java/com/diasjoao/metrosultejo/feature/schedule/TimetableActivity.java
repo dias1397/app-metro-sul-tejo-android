@@ -53,7 +53,6 @@ public class TimetableActivity extends AppCompatActivity {
     private int selectedLineId = 1;
     private int requestId;
 
-    private TextInputLayout lineInputLayout;
     private AutoCompleteTextView lineDropdown;
     private TextView selectedFilterSummary;
     private TextView emptyMessage;
@@ -80,7 +79,6 @@ public class TimetableActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        lineInputLayout = findViewById(R.id.line_input_layout);
         lineDropdown = findViewById(R.id.dropdown_line);
         selectedFilterSummary = findViewById(R.id.selected_filter_summary);
         emptyMessage = findViewById(R.id.empty_message);
