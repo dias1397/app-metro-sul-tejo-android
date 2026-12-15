@@ -27,17 +27,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
-import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
-import com.diasjoao.metrosultejo.feature.schedule.TimetableStationAdapter;
-import com.diasjoao.metrosultejo.feature.schedule.TimetableScrollSynchronizer;
+import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;

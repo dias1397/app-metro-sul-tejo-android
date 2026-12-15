@@ -168,6 +168,25 @@ public class LinesActivity extends AppCompatActivity {
         stationAdapter.submit(stations, color, selectedLine * 2 + 1);
     }
 
+    private static final class StationViewHolder extends RecyclerView.ViewHolder {
+        final TextView name;
+        final View connectorBefore;
+        final View connectorAfter;
+        final View dot;
+        final ViewGroup interchanges;
+        final View separator;
+
+        StationViewHolder(@NonNull View itemView) {
+            super(itemView);
+            name = itemView.findViewById(R.id.station_name);
+            connectorBefore = itemView.findViewById(R.id.station_connector_before);
+            connectorAfter = itemView.findViewById(R.id.station_connector_after);
+            dot = itemView.findViewById(R.id.station_dot);
+            interchanges = itemView.findViewById(R.id.station_interchanges);
+            separator = itemView.findViewById(R.id.station_separator);
+        }
+    }
+
     private final class StationAdapter extends RecyclerView.Adapter<StationViewHolder> {
         private String[] stations = new String[0];
         private int lineColor;
@@ -238,7 +257,8 @@ public class LinesActivity extends AppCompatActivity {
 
             for (int i = 0; i < ALL_LINE_STATION_RESOURCES.length; i++) {
                 int candidateColor = getColor(ALL_LINE_COLORS[i]);
-                if (candidateColor == activeLineColor || interchangeColors.contains(candidateColor)) continue;
+                if (candidateColor == activeLineColor || interchangeColors.contains(candidateColor))
+                    continue;
 
                 String[] lineStations = getResources().getStringArray(ALL_LINE_STATION_RESOURCES[i]);
                 for (String lineStation : lineStations) {
@@ -274,25 +294,6 @@ public class LinesActivity extends AppCompatActivity {
                 case "montedecaparica" -> "montedacaparica";
                 default -> normalized;
             };
-        }
-    }
-
-    private static final class StationViewHolder extends RecyclerView.ViewHolder {
-        final TextView name;
-        final View connectorBefore;
-        final View connectorAfter;
-        final View dot;
-        final ViewGroup interchanges;
-        final View separator;
-
-        StationViewHolder(@NonNull View itemView) {
-            super(itemView);
-            name = itemView.findViewById(R.id.station_name);
-            connectorBefore = itemView.findViewById(R.id.station_connector_before);
-            connectorAfter = itemView.findViewById(R.id.station_connector_after);
-            dot = itemView.findViewById(R.id.station_dot);
-            interchanges = itemView.findViewById(R.id.station_interchanges);
-            separator = itemView.findViewById(R.id.station_separator);
         }
     }
 }

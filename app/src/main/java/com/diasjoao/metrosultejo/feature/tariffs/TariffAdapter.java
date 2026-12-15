@@ -5,17 +5,16 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.data.tariffs.TariffPriceFormatter;
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
-import com.diasjoao.metrosultejo.feature.tariffs.TariffDetailsActivity;
+import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +41,7 @@ public class TariffAdapter extends RecyclerView.Adapter<TariffAdapter.GroupViewH
         for (TariffCategory current : categories) {
             List<Tariff> grouped = new ArrayList<>();
             for (Tariff tariff : tariffs) {
-                if (tariff.getCategory() == current) {
+                if (tariff.category() == current) {
                     grouped.add(tariff);
                 }
             }
@@ -96,14 +95,14 @@ public class TariffAdapter extends RecyclerView.Adapter<TariffAdapter.GroupViewH
             TextView name = row.findViewById(R.id.tariff_name);
             TextView price = row.findViewById(R.id.tariff_price);
             TextView freeBadge = row.findViewById(R.id.tariff_free_badge);
-            name.setText(tariff.getTitle());
+            name.setText(tariff.title());
             boolean isFree = tariff.isFree();
-            price.setText(isFree ? null : TariffPriceFormatter.format(tariff.getPrice()));
+            price.setText(isFree ? null : TariffPriceFormatter.format(tariff.price()));
             price.setVisibility(isFree ? View.GONE : View.VISIBLE);
             freeBadge.setVisibility(isFree ? View.VISIBLE : View.GONE);
             row.setOnClickListener(v -> {
                 Intent intent = new Intent(context, TariffDetailsActivity.class);
-                intent.putExtra(TariffDetailsActivity.EXTRA_TARIFF_INDEX, tariff.getSourceIndex());
+                intent.putExtra(TariffDetailsActivity.EXTRA_TARIFF_INDEX, tariff.sourceIndex());
                 context.startActivity(intent);
             });
             holder.rows.addView(row);
@@ -120,14 +119,7 @@ public class TariffAdapter extends RecyclerView.Adapter<TariffAdapter.GroupViewH
         }
     }
 
-    static class Row {
-        final TariffCategory category;
-        final List<Tariff> tariffs;
-
-        Row(TariffCategory category, List<Tariff> tariffs) {
-            this.category = category;
-            this.tariffs = tariffs;
-        }
+    record Row(TariffCategory category, List<Tariff> tariffs) {
     }
 
     static class GroupViewHolder extends RecyclerView.ViewHolder {

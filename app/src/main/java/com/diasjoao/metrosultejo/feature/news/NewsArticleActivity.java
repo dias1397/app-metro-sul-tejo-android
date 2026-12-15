@@ -159,7 +159,7 @@ public class NewsArticleActivity extends AppCompatActivity {
         MaterialCardView card = findViewById(R.id.newsDetailCard);
 
         scrollView.addOnLayoutChangeListener((view, left, top, right, bottom,
-                                               oldLeft, oldTop, oldRight, oldBottom) -> {
+                                              oldLeft, oldTop, oldRight, oldBottom) -> {
             int viewportHeight = bottom - top;
             if (viewportHeight <= 0 || image.getHeight() <= 0) {
                 return;

@@ -4,8 +4,12 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,15 +24,17 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
-import com.diasjoao.metrosultejo.feature.news.News;
-import com.diasjoao.metrosultejo.feature.news.NewsAdapter;
+import com.diasjoao.metrosultejo.common.util.NetworkUtils;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
+import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
+import com.diasjoao.metrosultejo.feature.departures.ScheduleTimes;
 import com.diasjoao.metrosultejo.feature.lines.LinesActivity;
 import com.diasjoao.metrosultejo.feature.map.NetworkMapActivity;
+import com.diasjoao.metrosultejo.feature.news.News;
+import com.diasjoao.metrosultejo.feature.news.NewsAdapter;
 import com.diasjoao.metrosultejo.feature.schedule.TimetableActivity;
 import com.diasjoao.metrosultejo.feature.settings.SettingsActivity;
 import com.diasjoao.metrosultejo.feature.tariffs.TariffsActivity;
-import com.diasjoao.metrosultejo.common.util.NetworkUtils;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 
@@ -38,20 +44,13 @@ import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
-import android.os.Handler;
-import android.os.Looper;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
-import com.diasjoao.metrosultejo.feature.departures.ScheduleTimes;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -64,38 +63,29 @@ public class HomeActivity extends AppCompatActivity {
     private static final String THEME_KEY = "theme_mode";
     private static final String NEWS_URL = "https://www.mts.pt/category/noticias/";
     private static final int MAX_NEWS = 15;
-
-    private enum NewsState { LOADING, CONTENT, ERROR }
-
-    private MaterialToolbar toolbar;
-
-    private MaterialCardView nextCard;
-    private android.widget.TextView nextStation, nextLine, nextMinutes, nextTime;
-    private android.widget.TextView chip1, chip2, chip3;
-
-    private RecyclerView newsRecyclerView;
-    private View newsProgressBar, noNewsLayout;
-    private AdsManager ads;
-
-    private final List<News> newsItems = new ArrayList<>();
-    private NewsAdapter newsAdapter;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
-
-    private View nextRow, afterRow;
-    private TextView nextMinutesUnit, nextEmpty;
-
+    private final List<News> newsItems = new ArrayList<>();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final ExecutorService scheduleExecutor = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
-        @Override public void run() {
+        @Override
+        public void run() {
             refresh();
             // fire again at the start of the next minute
             handler.postDelayed(this, 60_000L - (System.currentTimeMillis() % 60_000L));
         }
     };
-
+    private MaterialToolbar toolbar;
+    private MaterialCardView nextCard;
+    private android.widget.TextView nextStation, nextLine, nextMinutes, nextTime;
+    private android.widget.TextView chip1, chip2, chip3;
+    private RecyclerView newsRecyclerView;
+    private View newsProgressBar, noNewsLayout;
+    private AdsManager ads;
+    private NewsAdapter newsAdapter;
+    private View nextRow, afterRow;
+    private TextView nextMinutesUnit, nextEmpty;
     private List<LocalDateTime> stationTimes = new ArrayList<>();
     private LocalDateTime timesValidUntil = LocalDateTime.MIN;
     private boolean loadingTimes;
@@ -117,13 +107,13 @@ public class HomeActivity extends AppCompatActivity {
         loadNews();
     }
 
-    // ---------- setup ----------
-
     private void applySavedTheme() {
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         AppCompatDelegate.setDefaultNightMode(
                 prefs.getInt(THEME_KEY, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM));
     }
+
+    // ---------- setup ----------
 
     private void initViews() {
         toolbar = findViewById(R.id.toolbar);
@@ -238,9 +228,17 @@ public class HomeActivity extends AppCompatActivity {
         startActivity(new Intent(this, target));
     }
 
-    private void openLines() { open(LinesActivity.class); }
-    private void openMap() { open(NetworkMapActivity.class); }
-    private void openTariffs() { open(TariffsActivity.class); }
+    private void openLines() {
+        open(LinesActivity.class);
+    }
+
+    private void openMap() {
+        open(NetworkMapActivity.class);
+    }
+
+    private void openTariffs() {
+        open(TariffsActivity.class);
+    }
 
     private void openSchedule() {
         Intent intent = new Intent(this, TimetableActivity.class);
@@ -304,7 +302,9 @@ public class HomeActivity extends AppCompatActivity {
         return list;
     }
 
-    /** Runs at the start of every minute. Schedule is loaded in the background when needed. */
+    /**
+     * Runs at the start of every minute. Schedule is loaded in the background when needed.
+     */
     private void refresh() {
         LocalDateTime now = LocalDateTime.now();
         if (!now.isBefore(timesValidUntil)) {   // first run, or crossed 03:00
@@ -411,6 +411,7 @@ public class HomeActivity extends AppCompatActivity {
         super.onStop();
         handler.removeCallbacks(tick);
     }
+
     @Override
     protected void onDestroy() {
         if (ads != null) ads.destroy();
@@ -430,4 +431,6 @@ public class HomeActivity extends AppCompatActivity {
         super.onResume();
         if (ads != null) ads.resume();
     }
+
+    private enum NewsState {LOADING, CONTENT, ERROR}
 }

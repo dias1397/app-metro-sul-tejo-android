@@ -25,8 +25,8 @@ import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
 import com.diasjoao.metrosultejo.feature.map.NetworkMapActivity;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import org.osmdroid.config.Configuration;
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
@@ -212,18 +212,6 @@ public class StationDetailsActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private static class StationRoute {
-        final int lineId;
-        final int stationIndex;
-        final String destination;
-
-        StationRoute(int lineId, int stationIndex, String destination) {
-            this.lineId = lineId;
-            this.stationIndex = stationIndex;
-            this.destination = destination;
-        }
-    }
-
     private void addServedLineRows() {
         for (int lineIndex = 0; lineIndex < UNIQUE_LINE_STATIONS.length; lineIndex++) {
             String[] stations = getResources().getStringArray(UNIQUE_LINE_STATIONS[lineIndex]);
@@ -371,5 +359,8 @@ public class StationDetailsActivity extends AppCompatActivity {
         if (mapPreview != null) mapPreview.onDetach();
         if (ads != null) ads.destroy();
         super.onDestroy();
+    }
+
+    private record StationRoute(int lineId, int stationIndex, String destination) {
     }
 }

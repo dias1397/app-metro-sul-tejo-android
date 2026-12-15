@@ -21,11 +21,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
-import com.diasjoao.metrosultejo.data.schedule.model.Station;
-import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
-import com.diasjoao.metrosultejo.feature.departures.UpcomingDeparturesAdapter;
-import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
 import com.diasjoao.metrosultejo.common.util.DateUtils;
+import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
+import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.time.LocalDateTime;
@@ -52,7 +50,8 @@ public class DeparturesActivity extends AppCompatActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
-        @Override public void run() {
+        @Override
+        public void run() {
             refresh(false);
             // fire again at the start of the next minute
             handler.postDelayed(this, 60_000L - (System.currentTimeMillis() % 60_000L));
@@ -202,7 +201,9 @@ public class DeparturesActivity extends AppCompatActivity {
 
     // ---------- data ----------
 
-    /** Reads the schedule for the current selection. Called on selection change and after 03:00. */
+    /**
+     * Reads the schedule for the current selection. Called on selection change and after 03:00.
+     */
     private void loadTimes() {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime serviceNow = now.minusHours(3);   // service day ends at 03:00
@@ -231,7 +232,9 @@ public class DeparturesActivity extends AppCompatActivity {
         animateContentIn();
     }
 
-    /** Recomputes minutes from the cached times. No file reading here. */
+    /**
+     * Recomputes minutes from the cached times. No file reading here.
+     */
     private void refresh(boolean scrollToTop) {
         LocalDateTime now = LocalDateTime.now();
         if (!now.isBefore(timesValidUntil)) loadTimes();   // crossed 03:00 while open

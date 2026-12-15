@@ -1,9 +1,9 @@
 package com.diasjoao.metrosultejo.feature.map;
 
-import android.content.res.Configuration;
-import android.content.res.ColorStateList;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.location.LocationManager;
@@ -12,8 +12,8 @@ import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -101,7 +101,8 @@ public class NetworkMapActivity extends AppCompatActivity {
     private static final int[] FILTER_LINE_COLORS = {
             0, R.color.linha1, R.color.linha2, R.color.linha3
     };
-
+    private final Map<String, StationMarker> stationMarkers = new LinkedHashMap<>();
+    private final Map<Integer, LineLayer> routeLayers = new LinkedHashMap<>();
     private MapView mapView;
     private MapLibreMap mapLibreMap;
     private ActivityResultLauncher<String[]> locationPermissionLauncher;
@@ -115,8 +116,6 @@ public class NetworkMapActivity extends AppCompatActivity {
     private int selectedLineFilter = -1;
     private boolean locationRequested;
     private MapDataManager mapDataManager;
-    private final Map<String, StationMarker> stationMarkers = new LinkedHashMap<>();
-    private final Map<Integer, LineLayer> routeLayers = new LinkedHashMap<>();
     private AdsManager ads;
 
     @Override
@@ -445,9 +444,9 @@ public class NetworkMapActivity extends AppCompatActivity {
 
         View handle = findViewById(R.id.station_card_handle);
         handle.setOnTouchListener(new View.OnTouchListener() {
+            private final int touchSlop = ViewConfiguration.get(NetworkMapActivity.this).getScaledTouchSlop();
             private float downY;
             private boolean dragging;
-            private final int touchSlop = ViewConfiguration.get(NetworkMapActivity.this).getScaledTouchSlop();
 
             @Override
             public boolean onTouch(View view, MotionEvent event) {
@@ -748,19 +747,10 @@ public class NetworkMapActivity extends AppCompatActivity {
         }
     }
 
-    private static final class StationRouteSelection {
-        final int lineId;
-        final int stationIndex;
-        final String destination;
-
+    private record StationRouteSelection(int lineId, int stationIndex, String destination) {
         StationRouteSelection(int lineId, int stationIndex) {
             this(lineId, stationIndex, null);
         }
 
-        StationRouteSelection(int lineId, int stationIndex, String destination) {
-            this.lineId = lineId;
-            this.stationIndex = stationIndex;
-            this.destination = destination;
-        }
     }
 }

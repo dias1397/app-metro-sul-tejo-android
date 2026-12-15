@@ -10,9 +10,6 @@ import java.util.Set;
 public class TimetableScrollSynchronizer {
 
     private final Set<RecyclerView> recyclers = Collections.newSetFromMap(new IdentityHashMap<>());
-    private int scrollOffset;
-    private boolean syncing;
-
     private final RecyclerView.OnScrollListener listener = new RecyclerView.OnScrollListener() {
         @Override
         public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
@@ -25,6 +22,8 @@ public class TimetableScrollSynchronizer {
             syncing = false;
         }
     };
+    private int scrollOffset;
+    private boolean syncing;
 
     public void add(RecyclerView recyclerView) {
         if (!recyclers.add(recyclerView)) return;

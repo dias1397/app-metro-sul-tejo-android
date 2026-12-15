@@ -3,9 +3,9 @@ package com.diasjoao.metrosultejo.feature.departures;
 import android.content.Context;
 
 import com.diasjoao.metrosultejo.R;
-import com.diasjoao.metrosultejo.data.schedule.model.Station;
-import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
 import com.diasjoao.metrosultejo.common.util.DateUtils;
+import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
+import com.diasjoao.metrosultejo.data.schedule.model.Station;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -31,7 +31,9 @@ public final class ScheduleTimes {
         this.validUntil = validUntil;
     }
 
-    /** Reads schedule.json: call off the main thread. Indexes are 0-based. */
+    /**
+     * Reads schedule.json: call off the main thread. Indexes are 0-based.
+     */
     public static ScheduleTimes load(Context context, int lineIndex, int stationIndex) {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime serviceNow = now.minusHours(3);   // service day ends at 03:00

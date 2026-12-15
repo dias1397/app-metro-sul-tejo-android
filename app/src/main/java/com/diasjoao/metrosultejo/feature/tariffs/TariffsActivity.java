@@ -19,9 +19,8 @@ import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
-import com.diasjoao.metrosultejo.feature.tariffs.TariffAdapter;
+import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 

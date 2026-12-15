@@ -20,10 +20,13 @@ public class UpcomingDeparturesAdapter extends ListAdapter<Row, UpcomingDepartur
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
 
     private static final DiffUtil.ItemCallback<Row> DIFF = new DiffUtil.ItemCallback<Row>() {
-        @Override public boolean areItemsTheSame(@NonNull Row a, @NonNull Row b) {
+        @Override
+        public boolean areItemsTheSame(@NonNull Row a, @NonNull Row b) {
             return a.time.equals(b.time);
         }
-        @Override public boolean areContentsTheSame(@NonNull Row a, @NonNull Row b) {
+
+        @Override
+        public boolean areContentsTheSame(@NonNull Row a, @NonNull Row b) {
             return a.equals(b);
         }
     };
@@ -51,6 +54,7 @@ public class UpcomingDeparturesAdapter extends ListAdapter<Row, UpcomingDepartur
     static class VH extends RecyclerView.ViewHolder {
         final TextView time, badge;
         final View divider;
+
         VH(View v) {
             super(v);
             time = v.findViewById(R.id.time);

@@ -18,10 +18,10 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
-import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.TariffPriceFormatter;
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
+import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
+import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 
@@ -103,25 +103,25 @@ public class TariffDetailsActivity extends AppCompatActivity {
     }
 
     private void render(Tariff tariff) {
-        categoryBadge.setText(categoryLabel(tariff.getCategory()));
-        title.setText(tariff.getTitle());
-        price.setText(TariffPriceFormatter.format(tariff.getPrice()));
+        categoryBadge.setText(categoryLabel(tariff.category()));
+        title.setText(tariff.title());
+        price.setText(TariffPriceFormatter.format(tariff.price()));
 
-        if (hasText(tariff.getDescription())) {
-            eligibilityText.setText(tariff.getDescription().trim());
+        if (hasText(tariff.description())) {
+            eligibilityText.setText(tariff.description().trim());
             eligibilityCard.setVisibility(View.VISIBLE);
         } else {
             eligibilityCard.setVisibility(View.GONE);
         }
 
         boolean firstSection = true;
-        firstSection = addSection(tariff.getDefinition(), R.string.tariffs_v2_definition,
+        firstSection = addSection(tariff.definition(), R.string.tariffs_v2_definition,
                 R.drawable.ic_info, firstSection);
-        firstSection = addSection(tariff.getValidity(), R.string.tariffs_v2_validity,
+        firstSection = addSection(tariff.validity(), R.string.tariffs_v2_validity,
                 R.drawable.ic_clock, firstSection);
-        firstSection = addSection(tariff.getAcquisition(), R.string.tariffs_v2_acquisition,
+        firstSection = addSection(tariff.acquisition(), R.string.tariffs_v2_acquisition,
                 R.drawable.ic_euro, firstSection);
-        addSection(tariff.getSupport(), R.string.tariffs_v2_support,
+        addSection(tariff.support(), R.string.tariffs_v2_support,
                 R.drawable.ic_credit_card, firstSection);
         if (sections.getChildCount() > 0) {
             View lastDivider = sections.getChildAt(sections.getChildCount() - 1)

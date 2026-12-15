@@ -76,7 +76,8 @@ public class SettingsActivity extends AppCompatActivity {
                 new AlertDialog.Builder(this)
                         .setTitle(R.string.idiom)
                         .setSingleChoiceItems(new String[]{getString(R.string.portuguese)}, 0,
-                                (dialog, which) -> { })
+                                (dialog, which) -> {
+                                })
                         .setPositiveButton(R.string.settings_v2_confirm, null)
                         .setNegativeButton(R.string.settings_v2_cancel, null)
                         .show());

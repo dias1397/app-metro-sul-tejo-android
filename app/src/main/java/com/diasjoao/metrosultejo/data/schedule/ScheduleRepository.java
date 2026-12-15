@@ -11,13 +11,14 @@ import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class ScheduleRepository {
 
-    private Context context;
+    private final Context context;
     private final String FILENAME = "schedule.json";
 
     public ScheduleRepository(Context context) {
@@ -26,7 +27,7 @@ public class ScheduleRepository {
 
     private InputStreamReader getJsonReader() throws IOException {
         InputStream is = context.getAssets().open(FILENAME);
-        return new InputStreamReader(is, "UTF-8");
+        return new InputStreamReader(is, StandardCharsets.UTF_8);
     }
 
     public List<Station> findStationsBySeasonAndDayAndLine(int seasonId, int dayId, int lineId) {

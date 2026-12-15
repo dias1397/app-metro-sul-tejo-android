@@ -45,7 +45,9 @@ public final class DeparturesUi {
         return new DeparturesUi(last, next, following);
     }
 
-    /** minutes = until departure (future rows) or since departure (last row). */
+    /**
+     * minutes = until departure (future rows) or since departure (last row).
+     */
     public static final class Row {
         public final LocalDateTime time;
         public final long minutes;
@@ -59,13 +61,14 @@ public final class DeparturesUi {
             return minutes <= MAX_MINUTES_SHOWN;
         }
 
-        @Override public boolean equals(Object o) {
-            if (!(o instanceof Row)) return false;
-            Row r = (Row) o;
+        @Override
+        public boolean equals(Object o) {
+            if (!(o instanceof Row r)) return false;
             return time.equals(r.time) && minutes == r.minutes;
         }
 
-        @Override public int hashCode() {
+        @Override
+        public int hashCode() {
             return Objects.hash(time, minutes);
         }
     }

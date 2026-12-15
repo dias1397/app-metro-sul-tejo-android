@@ -27,7 +27,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Manages consent and the adaptive banner belonging to one activity. */
 public final class AdsManager {
 
     private static final Object INITIALIZATION_LOCK = new Object();
@@ -72,6 +71,18 @@ public final class AdsManager {
                 return true;
             }
         });
+    }
+
+    private static void onAdsInitialized() {
+        List<AdsManager> pending;
+        synchronized (INITIALIZATION_LOCK) {
+            initialized = true;
+            pending = new ArrayList<>(PENDING_INITIALIZATIONS);
+            PENDING_INITIALIZATIONS.clear();
+        }
+        for (AdsManager manager : pending) {
+            manager.loadBannerOnUiThread();
+        }
     }
 
     public void start() {
@@ -148,18 +159,6 @@ public final class AdsManager {
 
         if (initialize) {
             MobileAds.initialize(activity.getApplicationContext(), status -> onAdsInitialized());
-        }
-    }
-
-    private static void onAdsInitialized() {
-        List<AdsManager> pending;
-        synchronized (INITIALIZATION_LOCK) {
-            initialized = true;
-            pending = new ArrayList<>(PENDING_INITIALIZATIONS);
-            PENDING_INITIALIZATIONS.clear();
-        }
-        for (AdsManager manager : pending) {
-            manager.loadBannerOnUiThread();
         }
     }
 

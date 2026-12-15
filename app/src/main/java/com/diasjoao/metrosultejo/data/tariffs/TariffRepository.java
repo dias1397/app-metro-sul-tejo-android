@@ -2,8 +2,8 @@ package com.diasjoao.metrosultejo.data.tariffs;
 
 import android.content.Context;
 
-import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
+import com.diasjoao.metrosultejo.data.tariffs.model.TariffCategory;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
