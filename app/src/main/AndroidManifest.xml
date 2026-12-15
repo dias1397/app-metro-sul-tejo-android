@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"
         tools:ignore="MissingPermission" />
@@ -18,8 +20,8 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".ui.activity.MainActivity"
-            android:exported="true">
+            android:name=".feature.home.HomeActivity"
+            android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -27,31 +29,34 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.activity.LiveActivity"
+            android:name=".feature.departures.DeparturesActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.LinesActivity"
+            android:name=".feature.lines.LinesActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.ScheduleActivity"
+            android:name=".feature.lines.StationDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.MapActivity"
+            android:name=".feature.schedule.TimetableActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.TariffsActivity"
+            android:name=".feature.map.NetworkMapActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.TariffActivity"
+            android:name=".feature.tariffs.TariffsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.NewsActivity"
+            android:name=".feature.tariffs.TariffDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.SettingsActivity"
+            android:name=".feature.news.NewsArticleActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activity.AboutActivity"
+            android:name=".feature.settings.SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".feature.settings.AboutActivity"
             android:exported="false" />
 
         <meta-data

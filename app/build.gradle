@@ -11,8 +11,8 @@ android {
         compileSdkVersion 37
         minSdkVersion 26
         targetSdkVersion 37
-        versionCode 20
-        versionName "2.6.1"
+        versionCode 21
+        versionName "3.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         manifestPlaceholders = [ads_application_id: appProperties['ads_application_id']]
@@ -55,9 +55,11 @@ dependencies {
     implementation 'com.github.chrisbanes:PhotoView:2.3.0'
     implementation 'com.github.AppIntro:AppIntro:5.1.0'
     implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'com.google.code.gson:gson:2.15.0'
     implementation 'com.squareup.picasso:picasso:2.71828'
+    implementation 'org.maplibre.gl:android-sdk:13.8.0'
 
     implementation 'org.jsoup:jsoup:1.24.1'
     implementation 'org.osmdroid:osmdroid-android:6.1.20'

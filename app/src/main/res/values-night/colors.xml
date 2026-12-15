@@ -11,16 +11,35 @@
     <!-- Background and surface colors -->
     <color name="colorBackground">#121212</color>  <!-- Dark gray background -->
     <color name="colorSurface">#1E1E1E</color>  <!-- Darker surface color -->
+    <color name="colorError">#CF6679</color>
+    <color name="app_section_label">@color/home_label</color>
 
     <!-- Text and icons in dark mode -->
     <color name="colorOnPrimary">#FFFFFF</color>  <!-- White text on primary -->
     <color name="colorOnSecondary">#FFFFFF</color>  <!-- White text on secondary -->
-    <color name="colorOnBackground">#E0E0E0</color>  <!-- Light gray for better readability -->
     <color name="colorOnSurface">#E0E0E0</color>  <!-- Light gray text on surfaces -->
-
-    <!-- Error text color -->
-    <color name="colorOnError">#FFFFFF</color>  <!-- White text on error -->
+    <color name="app_on_surface_variant">#A9B0BD</color>
 
     <color name="rowPrimary">#1E1E1E</color>
     <color name="rowAlternate">#121212</color>
+
+    <color name="home_label">#FFB067</color>
+    <color name="home_accent">#8AB4FF</color>
+    <color name="home_chip_bg">#2A2A2A</color>
+    <color name="app_divider">#555B66</color>
+    <color name="app_card_stroke">#2E2E2E</color>
+    <color name="home_shortcut_bg">#005DAA</color>
+    <color name="line_chip_border">#454B55</color>
+    <color name="line_chip_text">#E0E0E0</color>
+
+    <color name="countdown_badge_bg">#1F3322</color>
+    <color name="countdown_badge_text">#8FD19A</color>
+    <color name="live_past_bg">#2A2A2D</color>
+    <color name="live_past_text">#A9B0BD</color>
+
+    <color name="tariff_free_bg">#1F3322</color>
+    <color name="tariff_free_fg">#8FD19A</color>
+    <color name="tariff_detail_hero">#1D4F91</color>
+    <color name="tariff_hero_secondary_text">#D9FFFFFF</color>
+    <color name="tariff_hero_badge_bg">#33FFFFFF</color>
 </resources>

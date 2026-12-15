@@ -4,65 +4,102 @@
     <string name="version">Versão</string>
     <string name="appVersionNumber">2.3</string>
 
-    <string name="line_selection">Selecione a Linha</string>
-    <string name="station_selection">Selecione a Estação</string>
+    <string name="line_route">%1$s → %2$s</string>
+    <plurals name="line_station_count">
+        <item quantity="one">%d estação · Toque para ver detalhes</item>
+        <item quantity="other">%d estações · Toque numa estação para ver detalhes</item>
+    </plurals>
+    <string name="station_open_description">Abrir detalhes da estação</string>
+    <string name="station_image_description">Imagem da estação %1$s</string>
+    <string name="station_lines_heading">LINHAS NESTA ESTAÇÃO</string>
+    <string name="station_open_map">Abrir no mapa</string>
+    <string name="station_departures_choose_route">Escolha a linha e o sentido</string>
+    <string name="station_departures_route">%1$s · %2$s → %3$s</string>
+    <string name="station_departures_unavailable">Não foi possível encontrar partidas para esta estação.</string>
+    <string name="station_map_preview_description">Pré-visualização do mapa da estação %1$s</string>
 
-    <string name="homepage">Homepage</string>
     <string name="lines">Linhas</string>
     <string name="schedule">Horários</string>
     <string name="map">Mapa</string>
-    <string name="tariffs">Tarifas</string>
+    <string name="map_v2_all_lines">Todas</string>
+    <string name="map_v2_view_station">Ver estação</string>
+    <string name="map_v2_dismiss_station_card">Puxe para baixo para fechar os detalhes da estação</string>
+    <string name="map_v2_attribution">© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</string>
+    <string name="map_v2_attribution_description">Mapa por OpenFreeMap e OpenMapTiles, com dados de OpenStreetMap</string>
+    <string name="map_v2_loading">A carregar mapa…</string>
+    <string name="map_v2_error">Não foi possível carregar o mapa. Verifique a ligação à internet.</string>
+    <string name="map_v2_zoom_in">Aumentar zoom</string>
+    <string name="map_v2_zoom_out">Diminuir zoom</string>
+    <string name="map_v2_center_map">Mostrar a minha localização</string>
+    <string name="map_v2_location_permission_denied">A localização foi recusada. Pode continuar a usar o mapa.</string>
+    <string name="map_v2_location_services_disabled">Ative os serviços de localização para mostrar a sua posição.</string>
+    <string name="map_v2_station_not_available">Não foi possível abrir esta estação.</string>
+    <string name="tariffs">Tarifários</string>
     <string name="news">Notícias</string>
+    <string name="news_detail_title">Notícia</string>
+    <string name="news_detail_load_error">Não foi possível carregar esta notícia.</string>
+    <string name="news_detail_image_description">Imagem da notícia</string>
     <string name="settings">Definições</string>
-    <string name="help">Ajuda e Suporte</string>
+    <string name="settings_v2_opinion">Opinião</string>
+    <string name="settings_v2_theme_system">Sistema</string>
+    <string name="settings_v2_theme_light">Claro</string>
+    <string name="settings_v2_theme_dark">Escuro</string>
+    <string name="settings_v2_favorite_route">Linha favorita</string>
+    <string name="settings_v2_favorite_station">Estação favorita</string>
+    <string name="settings_v2_favorite_route_description">Linha favorita: %1$s</string>
+    <string name="settings_v2_favorite_station_description">Estação favorita: %1$s</string>
+    <string name="settings_v2_footer">%1$s · Versão %2$s</string>
+    <string name="settings_v2_language_description">Idioma, Português</string>
+    <string name="settings_v2_share_message">Descubra esta aplicação incrível!\n\nDescarregue agora na Play Store:\n%1$s</string>
+    <string name="settings_v2_share_chooser">Partilhar aplicação via</string>
+    <string name="settings_v2_email_subject">Feedback sobre a aplicação</string>
+    <string name="settings_v2_email_chooser">Enviar email via</string>
+    <string name="settings_v2_email_error">Nenhuma aplicação de email encontrada</string>
+    <string name="settings_v2_confirm">Confirmar</string>
+    <string name="settings_v2_cancel">Cancelar</string>
     <string name="about">Sobre</string>
+    <string name="about_v2_operator">Operadora de metro de superfície · Almada e Seixal</string>
+    <string name="about_v2_rate">Avaliar a app</string>
 
-    <string name="rate">Avalie</string>
-    <string name="share">Partilhe</string>
+    <string name="rate">Avaliar</string>
+    <string name="share">Partilhar</string>
     <string name="talkWithUs">Fale connosco</string>
 
     <string name="application">Aplicação</string>
     <string name="idiom">Idioma</string>
     <string name="portuguese">Português</string>
     <string name="theme">Tema</string>
-    <string name="lightMode">Claro</string>
 
     <string name="lastUpdate">Atualizado em</string>
     <string name="lastUpdateDate">Fevereiro 2025</string>
 
     <string name="line_1">Linha 1</string>
-    <string name="line_1_ok">Line 1 OK</string>
-    <string name="line_1_nok">Line 1 NOK</string>
 
     <string name="line_2">Linha 2</string>
-    <string name="line_2_ok">Line 2 OK</string>
-    <string name="line_2_nok">Line 2 NOK</string>
 
     <string name="line_3">Linha 3</string>
-    <string name="line_3_ok">Line 3 OK</string>
-    <string name="line_3_nok">Line 3 NOk</string>
-
-    <string name="line_status_title">Estado das linhas</string>
-    <string name="last_update">Atualizado em 00:00</string>
 
     <string name="next_departures">Próximas Partidas</string>
     <string name="no_times_error_message">Sem mais horários.\nVolte amanhã!</string>
     <string name="no_news_error_message">Sem conexão.\nVerifique a conexão à internet\ne tente novamente.</string>
 
-    <string name="season_of_the_year">Estação do ano</string>
     <string name="summer">Verão</string>
     <string name="winter">Inverno</string>
-
-    <string name="placeholder_text">Placeholder text</string>
+    <string name="schedule_line_direction">Linha e sentido</string>
+    <string name="schedule_filters">Filtros</string>
+    <string name="schedule_apply_filters">Aplicar</string>
+    <string name="schedule_day_type">Dia</string>
+    <string name="schedule_season">Estação</string>
+    <string name="schedule_filter_summary">Horários para %1$s, no %2$s.</string>
+    <string name="schedule_weekdays">Dias úteis</string>
+    <string name="schedule_saturday">Sábado</string>
+    <string name="schedule_sunday">Domingo</string>
+    <string name="schedule_empty">Não há horários disponíveis para esta seleção.</string>
 
     <string name="app_logo_description">App logo</string>
-    <string name="bus_icon_description">Bus icon</string>
-    <string name="clock_icon_description">Clock icon</string>
     <string name="map_icon_description">Map icon</string>
-    <string name="euro_icon_description">Euro icon</string>
     <string name="warning_icon_description">Warning icon</string>
     <string name="signal_wifi_off_icon_description">Signal wifi off icon</string>
-    <string name="front_arrow_icon_description">Front arrow icon</string>
 
     <string name="line_11_name">Corroios ⟷ Cacilhas</string>
     <string-array name="line_11_stations">
@@ -156,67 +193,56 @@
         <item>Cacilhas</item>
     </string-array>
 
-    <string-array name="tariff_names">
-        <item>Bilhete Simples</item>
-        <item>Zapping</item>
-        <item>Pré-Comprado (10 Bilhetes)</item>
-        <item>Passe MTS</item>
-        <item>Passe MTS Sub18</item>
-        <item>Passe MTS Sub23</item>
-        <item>Passe MTS 3ª Idade</item>
-        <item>Passe MTS Reformado/Pensionista</item>
-        <item>Complemento MTS</item>
-        <item>Complemento MTS Sub18</item>
-        <item>Complemento MTS Sub23</item>
-        <item>Complemento MTS 3ª Idade</item>
-        <item>Complemento MTS Reformado/Pensionista</item>
-        <item>Navegante Metropolitano</item>
-        <item>Navegante Municipal</item>
-        <item>Navegante 12</item>
-        <item>Navegante +65</item>
-        <item>Navegante Metropolitano sub18 e sub23</item>
-        <item>Navegante Metropolitano Circula PT (A)</item>
-        <item>Navegante Municipal Circula PT (A)</item>
-        <item>Navegante Metropolitano Circula PT (B)</item>
-        <item>Navegante Municipal Circula PT (B)</item>
-        <item>Navegante Metropolitano Família</item>
-        <item>Navegante Municipal Família</item>
-        <item>Antigo Combatente +65 Navegante Metropolitano</item>
-        <item>Antigo Combatente -65 Navegante Municipal</item>
-        <item>Antigo Combatente -65 Navegante Metropolitano</item>
-        <item>Navegante +65 Circula PT (A)</item>
-        <item>Navegante +65 Circula PT (B)</item>
-    </string-array>
+    <string name="tariffs_v2_title">Tarifários</string>
+    <string name="tariffs_v2_filter_all">Todos</string>
+    <string name="tariffs_v2_filter_tickets">Bilhetes</string>
+    <string name="tariffs_v2_filter_passes">Passes</string>
+    <string name="tariffs_v2_filter_complements">Complementos</string>
+    <string name="tariffs_v2_filter_navegante">Navegante</string>
+    <string name="tariffs_v2_free">Gratuito</string>
+    <string name="tariffs_v2_price_label">Preço</string>
+    <string name="tariffs_v2_for_whom">Para quem</string>
+    <string name="tariffs_v2_category_tickets">Bilhete</string>
+    <string name="tariffs_v2_category_pass">Passe</string>
+    <string name="tariffs_v2_category_complement">Complemento</string>
+    <string name="tariffs_v2_category_navegante">Navegante</string>
+    <string name="tariffs_v2_definition">Definição</string>
+    <string name="tariffs_v2_validity">Validade</string>
+    <string name="tariffs_v2_acquisition">Aquisição</string>
+    <string name="tariffs_v2_support">Suporte</string>
+    <string name="tariffs_v2_load_error">Não foi possível carregar este tarifário.</string>
+    <string name="tariffs_v2_empty">Não há tarifários disponíveis.</string>
+    <string name="tariffs_v2_filter_empty">Não há tarifários nesta categoria.</string>
 
-    <string-array name="tariff_prices">
-        <item>0,85 €</item>
-        <item>0,85 €</item>
-        <item>0,75 €</item>
-        <item>16,75 €</item>
-        <item>Gratuito</item>
-        <item>Gratuito</item>
-        <item>9,20 €</item>
-        <item>9,20 €</item>
-        <item>9 €</item>
-        <item>Gratuito</item>
-        <item>Gratuito</item>
-        <item>4,95 €</item>
-        <item>4,95 €</item>
-        <item>40 €</item>
-        <item>30 €</item>
-        <item>Gratuito</item>
-        <item>20 €</item>
-        <item>Gratuito</item>
-        <item>20 €</item>
-        <item>15 €</item>
-        <item>30 €</item>
-        <item>22,50 €</item>
-        <item>80 €</item>
-        <item>60 €</item>
-        <item>Gratuito</item>
-        <item>Gratuito</item>
-        <item>10 €</item>
-        <item>10 €</item>
-        <item>15 €</item>
-    </string-array>
+    <string name="home_next_metro">Próximo metro</string>
+    <string name="home_after">Depois</string>
+    <string name="home_view_all">Ver todas as partidas</string>
+    <string name="home_no_more">Sem mais partidas hoje</string>
+    <string name="home_direction">Sentido %s</string>
+
+    <string name="home_placeholder">--</string>
+    <string name="home_schedule_note">Horário programado</string>
+
+    <string name="home_a11y_in">Próximo metro dentro de %1$s, às %2$s.</string>
+    <string name="home_a11y_at">Próximo metro às %1$s.</string>
+    <string name="home_a11y_after">Depois, às %1$s.</string>
+
+    <plurals name="home_a11y_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+
+    <string name="live_line">Linha</string>
+    <string name="live_station">Estação</string>
+    <string name="live_next_metro">Próximo metro</string>
+    <string name="live_last_metro">Partida anterior</string>
+    <string name="live_following">Partidas seguintes</string>
+    <string name="live_show_all">Ver todas as partidas</string>
+    <string name="live_show_less">Mostrar menos</string>
+    <string name="live_left_ago">Partiu há %d min</string>
+    <string name="live_left_now">Partiu agora</string>
+    <string name="live_minutes_unit">min</string>
+    <string name="live_minutes_badge">%d min</string>
+    <string name="station">Station</string>
+    <string name="privacy_options">Privacy options</string>
 </resources>

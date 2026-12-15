@@ -1,22 +1,250 @@
 <resources>
     <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary brand colors -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
-
-        <!-- Secondary brand colors -->
         <item name="colorSecondary">@color/colorSecondary</item>
         <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
-
-        <!-- Background, Surface, and Error colors -->
         <item name="android:colorBackground">@color/colorBackground</item>
         <item name="colorSurface">@color/colorSurface</item>
         <item name="colorError">@color/colorError</item>
-
-        <!-- Text and icon colors -->
         <item name="colorOnPrimary">@color/colorOnPrimary</item>
         <item name="colorOnSecondary">@color/colorOnSecondary</item>
         <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="toolbarStyle">@style/AppToolbar</item>
+        <item name="android:statusBarColor">@color/colorPrimary</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
+
+    <style name="AppToolbar" parent="Widget.MaterialComponents.Toolbar.Primary">
+        <item name="android:background">?attr/colorPrimary</item>
+        <item name="titleTextAppearance">@style/AppToolbarTitle</item>
+        <item name="titleTextColor">?attr/colorOnPrimary</item>
+        <item name="navigationIconTint">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="AppBannerSlot">
+        <item name="android:background">@color/colorSurface</item>
+    </style>
+
+    <style name="AppToolbarTitle" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="android:textSize">@dimen/app_toolbar_title_size</item>
+    </style>
+
+    <style name="AppScreenTitle" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">@dimen/app_screen_title_size</item>
+    </style>
+
+    <style name="AppBodyText" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">@dimen/app_body_text_size</item>
+    </style>
+
+    <style name="AppSupportingText" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">@dimen/app_supporting_text_size</item>
+    </style>
+
+    <style name="AppCaptionText" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/app_on_surface_variant</item>
+        <item name="android:textSize">@dimen/app_caption_text_size</item>
+    </style>
+
+    <style name="AppCard" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="cardCornerRadius">@dimen/app_card_corner_radius</item>
+        <item name="cardElevation">@dimen/app_card_elevation</item>
+        <item name="strokeColor">@color/app_card_stroke</item>
+        <item name="strokeWidth">@dimen/app_card_stroke_width</item>
+    </style>
+
+    <style name="AppListRowText" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">@dimen/app_row_text_size</item>
+    </style>
+
+    <style name="AppChevron">
+        <item name="android:layout_width">@dimen/app_chevron_size</item>
+        <item name="android:layout_height">@dimen/app_chevron_size</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="android:tint">@color/app_on_surface_variant</item>
+    </style>
+
+    <style name="AppDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/app_divider_height</item>
+        <item name="android:background">@color/app_divider</item>
+    </style>
+
+    <style name="AppSectionLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/app_section_label</item>
+        <item name="android:textSize">@dimen/app_caption_text_size</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <style name="AppCountdownBadge">
+        <item name="android:background">@drawable/shape_countdown_badge</item>
+        <item name="android:paddingHorizontal">@dimen/app_countdown_badge_padding_horizontal</item>
+        <item name="android:paddingVertical">@dimen/app_countdown_badge_padding_vertical</item>
+        <item name="android:textColor">@color/countdown_badge_text</item>
+        <item name="android:textSize">@dimen/app_countdown_badge_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppCountdownValue">
+        <item name="android:textSize">@dimen/app_countdown_value_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppCountdownUnit">
+        <item name="android:textSize">@dimen/app_countdown_unit_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppDepartureTime">
+        <item name="android:textSize">@dimen/app_departure_time_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppFilterChip" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_height">@dimen/app_filter_chip_height</item>
+        <item name="android:minHeight">@dimen/app_filter_chip_height</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingHorizontal">@dimen/app_filter_chip_padding_horizontal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/app_filter_chip_text_size</item>
+        <item name="cornerRadius">@dimen/app_filter_chip_corner_radius</item>
+        <item name="strokeWidth">@dimen/app_filter_chip_stroke_width</item>
+    </style>
+
+    <style name="AppSegmentedButton" parent="AppFilterChip">
+        <item name="android:textSize">@dimen/schedule_filter_text_size</item>
+        <item name="android:paddingHorizontal">8dp</item>
+    </style>
+
+    <style name="AppIconButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="strokeColor">@color/line_chip_border</item>
+        <item name="strokeWidth">@dimen/app_filter_chip_stroke_width</item>
+        <item name="cornerRadius">@dimen/app_button_corner_radius</item>
+        <item name="iconSize">@dimen/app_icon_button_icon_size</item>
+    </style>
+
+    <style name="AppButtonPrimary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_height">@dimen/app_button_height</item>
+        <item name="android:minHeight">@dimen/app_button_height</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/app_button_text_size</item>
+        <item name="cornerRadius">@dimen/app_button_corner_radius</item>
+    </style>
+
+    <style name="AppButtonSecondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_height">@dimen/app_button_height</item>
+        <item name="android:minHeight">@dimen/app_button_height</item>
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="strokeColor">@color/line_chip_border</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/app_button_text_size</item>
+        <item name="cornerRadius">@dimen/app_button_corner_radius</item>
+    </style>
+
+    <style name="AppDropdownField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu" />
+
+    <style name="HomeChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:background">@drawable/shape_chip</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:paddingVertical">5dp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    
+    <style name="HomeShortcutItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:background">@drawable/bg_shortcut_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="HomeShortcutIcon">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@drawable/bg_shortcut_circle</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="HomeShortcutLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textSize">@dimen/app_supporting_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AboutLogoShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="SettingsActionRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">12dp</item>
+    </style>
+
+    <style name="SettingsIcon">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:background">@drawable/bg_settings_icon</item>
+        <item name="android:padding">7dp</item>
+        <item name="android:tint">@color/home_accent</item>
+    </style>
+
+    <style name="SettingsRowLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">@dimen/app_row_text_size</item>
+    </style>
+
+    <style name="SettingsRowValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:textColor">@color/home_accent</item>
+        <item name="android:textSize">@dimen/app_supporting_text_size</item>
+    </style>
+
 </resources>

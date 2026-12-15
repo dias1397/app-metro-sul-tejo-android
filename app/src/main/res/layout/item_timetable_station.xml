@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/schedule_station_row_height"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@+id/line_accent"
+        android:layout_width="4dp"
+        android:layout_height="match_parent"
+        android:background="@color/linha1" />
+
+    <TextView
+        android:id="@+id/station_name"
+        android:layout_width="@dimen/schedule_station_name_width"
+        android:layout_height="match_parent"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:paddingStart="8dp"
+        android:paddingEnd="4dp"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/schedule_station_name_size"
+        android:textStyle="bold"
+        tools:text="Corroios" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/station_times"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never" />
+</LinearLayout>

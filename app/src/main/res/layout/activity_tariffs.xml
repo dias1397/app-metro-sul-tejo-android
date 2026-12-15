@@ -1,42 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activity.TariffsActivity">
+    android:background="?android:attr/colorBackground"
+    tools:context=".feature.tariffs.TariffsActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="?attr/colorPrimary"
+        style="@style/AppToolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="?attr/colorOnPrimary"
-        app:title="@string/tariffs"
-        app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline5"
-        app:titleTextColor="?attr/colorOnPrimary" />
+        app:title="@string/tariffs_v2_title" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_view"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        tools:listitem="@layout/item_tariff"
-        app:layout_constraintBottom_toTopOf="@+id/adView"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
-
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/adView"
+    <HorizontalScrollView
+        android:id="@+id/filter_scroll"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:adSize="BANNER"
-        app:adUnitId="@string/tariff_activity_banner_ad"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filter_all"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/tariffs_v2_filter_all" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filter_tickets"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/tariffs_v2_filter_tickets" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filter_passes"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/tariffs_v2_filter_passes" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filter_complements"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/tariffs_v2_filter_complements" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filter_navegante"
+                style="@style/AppFilterChip"
+                android:layout_width="wrap_content"
+                android:text="@string/tariffs_v2_filter_navegante" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/ad_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filter_scroll">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tariffs_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="8dp"
+            android:paddingBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tariffs_empty_state"
+            style="@style/AppBodyText"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone"
+            tools:text="@string/tariffs_v2_empty" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/ad_container"
+        style="@style/AppBannerSlot"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
