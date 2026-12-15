@@ -27,6 +27,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
+import com.diasjoao.metrosultejo.common.util.FavoriteRoutePreferences;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
 import com.diasjoao.metrosultejo.data.schedule.model.Station;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -116,9 +117,10 @@ public class TimetableActivity extends AppCompatActivity {
                 getString(R.string.line_21_name), getString(R.string.line_22_name),
                 getString(R.string.line_31_name), getString(R.string.line_32_name)
         };
+        selectedLineId = FavoriteRoutePreferences.getLineId(this);
         lineDropdown.setAdapter(new ArrayAdapter<>(
                 this, android.R.layout.simple_list_item_1, lineNames));
-        lineDropdown.setText(lineNames[0], false);
+        lineDropdown.setText(lineNames[selectedLineId - 1], false);
         lineDropdown.setOnItemClickListener((parent, view, position, id) -> {
             selectedLineId = position + 1;
             updateFilterSummary();

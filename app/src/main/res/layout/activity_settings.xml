@@ -83,6 +83,60 @@
                     <View style="@style/AppDivider" />
 
                     <LinearLayout
+                        android:id="@+id/favorite_route_row"
+                        style="@style/SettingsActionRow">
+
+                        <ImageView
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_train" />
+
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/settings_v2_favorite_route" />
+
+                        <TextView
+                            android:id="@+id/favorite_route_value"
+                            style="@style/SettingsRowValue"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            tools:text="Corroios ⟷ Cacilhas" />
+
+                        <ImageView
+                            style="@style/AppChevron"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <View style="@style/AppDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/favorite_station_row"
+                        style="@style/SettingsActionRow">
+
+                        <ImageView
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_location_pin" />
+
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/settings_v2_favorite_station" />
+
+                        <TextView
+                            android:id="@+id/favorite_station_value"
+                            style="@style/SettingsRowValue"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            tools:text="Corroios" />
+
+                        <ImageView
+                            style="@style/AppChevron"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <View style="@style/AppDivider" />
+
+                    <LinearLayout
                         android:id="@+id/theme_row"
                         style="@style/SettingsActionRow">
 

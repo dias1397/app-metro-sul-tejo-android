@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
+import com.diasjoao.metrosultejo.common.util.FavoriteRoutePreferences;
 import com.diasjoao.metrosultejo.common.util.NetworkUtils;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesUi;
@@ -53,11 +54,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class HomeActivity extends AppCompatActivity {
-
-    // Default selection for the next-departure card.
-    // Temporary: will be replaced by the user's favourite line/station (future feature).
-    private static final int DEFAULT_LINE_INDEX = 0;      // Corroios ⟷ Cacilhas
-    private static final int DEFAULT_STATION_INDEX = 0;   // Corroios
 
     private static final String PREFS_NAME = "settings";
     private static final String THEME_KEY = "theme_mode";
@@ -89,6 +85,8 @@ public class HomeActivity extends AppCompatActivity {
     private List<LocalDateTime> stationTimes = new ArrayList<>();
     private LocalDateTime timesValidUntil = LocalDateTime.MIN;
     private boolean loadingTimes;
+    private int favoriteLineIndex;
+    private int favoriteStationIndex;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -176,16 +174,28 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.tariffs_button).setOnClickListener(v -> openTariffs());
     }
 
-    private void setupNextDepartureCard() {
-        nextStation.setText(ScheduleTimes.stationName(this, DEFAULT_LINE_INDEX, DEFAULT_STATION_INDEX));
-        nextLine.setText(getString(R.string.home_direction, ScheduleTimes.terminal(DEFAULT_LINE_INDEX)));
+    private void updateFavoriteSelection() {
+        int lineIndex = FavoriteRoutePreferences.getLineId(this) - 1;
+        int stationIndex = FavoriteRoutePreferences.getStationIndex(this);
+        boolean changed = lineIndex != favoriteLineIndex || stationIndex != favoriteStationIndex;
+        favoriteLineIndex = lineIndex;
+        favoriteStationIndex = stationIndex;
+        nextStation.setText(ScheduleTimes.stationName(this, favoriteLineIndex, favoriteStationIndex));
+        nextLine.setText(getString(R.string.home_direction, ScheduleTimes.terminal(favoriteLineIndex)));
+        if (changed) {
+            stationTimes = new ArrayList<>();
+            timesValidUntil = LocalDateTime.MIN;
+        }
+    }
 
+    private void setupNextDepartureCard() {
         nextCard.setOnClickListener(v -> {
             Intent intent = new Intent(this, DeparturesActivity.class);
-            intent.putExtra("lineId", DEFAULT_LINE_INDEX + 1);   // live screen expects 1-based
-            intent.putExtra("stationId", DEFAULT_STATION_INDEX);
+            intent.putExtra("lineId", favoriteLineIndex + 1);   // live screen expects 1-based
+            intent.putExtra("stationId", favoriteStationIndex);
             startActivity(intent);
         });
+        updateFavoriteSelection();
 
         // TalkBack announces "double tap to ver todas as partidas"
         ViewCompat.replaceAccessibilityAction(nextCard,
@@ -317,12 +327,18 @@ public class HomeActivity extends AppCompatActivity {
     private void loadTimes() {
         if (loadingTimes) return;
         loadingTimes = true;
+        int lineIndex = favoriteLineIndex;
+        int stationIndex = favoriteStationIndex;
         scheduleExecutor.execute(() -> {
             ScheduleTimes schedule = ScheduleTimes.load(
-                    getApplicationContext(), DEFAULT_LINE_INDEX, DEFAULT_STATION_INDEX);
+                    getApplicationContext(), lineIndex, stationIndex);
             runOnUiThread(() -> {
                 loadingTimes = false;
                 if (isFinishing() || isDestroyed()) return;
+                if (lineIndex != favoriteLineIndex || stationIndex != favoriteStationIndex) {
+                    refresh();
+                    return;
+                }
                 stationTimes = schedule.times;
                 timesValidUntil = schedule.validUntil;
                 renderNext(DeparturesUi.from(stationTimes, LocalDateTime.now()));
@@ -403,6 +419,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        updateFavoriteSelection();
         handler.post(tick);                 // refreshes now, then every minute
     }
 

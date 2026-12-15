@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
+import com.diasjoao.metrosultejo.common.util.FavoriteRoutePreferences;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
@@ -132,7 +133,10 @@ public class LinesActivity extends AppCompatActivity {
     }
 
     private void setupSelectors() {
-        selectedLine = Math.max(0, Math.min(getIntent().getIntExtra("lineId", 0), 2));
+        int initialLine = getIntent().hasExtra("lineId")
+                ? getIntent().getIntExtra("lineId", 0)
+                : FavoriteRoutePreferences.getLineGroupIndex(this);
+        selectedLine = Math.max(0, Math.min(initialLine, 2));
         for (int i = 0; i < LINE_BUTTON_IDS.length; i++) {
             final int lineIndex = i;
             findViewById(LINE_BUTTON_IDS[i]).setOnClickListener(v -> {

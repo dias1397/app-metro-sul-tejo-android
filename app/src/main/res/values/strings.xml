@@ -44,6 +44,10 @@
     <string name="settings_v2_theme_system">Sistema</string>
     <string name="settings_v2_theme_light">Claro</string>
     <string name="settings_v2_theme_dark">Escuro</string>
+    <string name="settings_v2_favorite_route">Linha favorita</string>
+    <string name="settings_v2_favorite_station">Estação favorita</string>
+    <string name="settings_v2_favorite_route_description">Linha favorita: %1$s</string>
+    <string name="settings_v2_favorite_station_description">Estação favorita: %1$s</string>
     <string name="settings_v2_footer">%1$s · Versão %2$s</string>
     <string name="settings_v2_language_description">Idioma, Português</string>
     <string name="settings_v2_share_message">Descubra esta aplicação incrível!\n\nDescarregue agora na Play Store:\n%1$s</string>

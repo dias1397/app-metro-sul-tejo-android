@@ -19,6 +19,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.util.FavoriteRoutePreferences;
 import com.google.android.material.appbar.MaterialToolbar;
 
 public class SettingsActivity extends AppCompatActivity {
@@ -33,6 +34,8 @@ public class SettingsActivity extends AppCompatActivity {
 
     private SharedPreferences preferences;
     private TextView themeValue;
+    private TextView favoriteRouteValue;
+    private TextView favoriteStationValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +46,7 @@ public class SettingsActivity extends AppCompatActivity {
         setupWindow();
         preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         setupLanguage();
+        setupFavoriteRoute();
         setupThemeOptions();
         findViewById(R.id.about_row).setOnClickListener(v -> openAbout());
         setupOpinionActions();
@@ -81,6 +85,67 @@ public class SettingsActivity extends AppCompatActivity {
                         .setPositiveButton(R.string.settings_v2_confirm, null)
                         .setNegativeButton(R.string.settings_v2_cancel, null)
                         .show());
+    }
+
+    private void setupFavoriteRoute() {
+        favoriteRouteValue = findViewById(R.id.favorite_route_value);
+        favoriteStationValue = findViewById(R.id.favorite_station_value);
+        renderFavoriteRoute();
+        findViewById(R.id.favorite_route_row).setOnClickListener(v -> showFavoriteRouteDialog());
+        findViewById(R.id.favorite_station_row).setOnClickListener(v -> showFavoriteStationDialog());
+    }
+
+    private void showFavoriteRouteDialog() {
+        String[] lineNames = FavoriteRoutePreferences.getLineNames(this);
+        int currentLineId = FavoriteRoutePreferences.getLineId(this);
+        int[] selectedIndex = {currentLineId - 1};
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.settings_v2_favorite_route)
+                .setSingleChoiceItems(lineNames, selectedIndex[0],
+                        (shownDialog, which) -> selectedIndex[0] = which)
+                .setNegativeButton(R.string.settings_v2_cancel, null)
+                .setPositiveButton(R.string.settings_v2_confirm, null)
+                .create();
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(view -> {
+                    int lineId = selectedIndex[0] + 1;
+                    if (lineId != currentLineId) {
+                        FavoriteRoutePreferences.save(this, lineId, 0);
+                        renderFavoriteRoute();
+                    }
+                    dialog.dismiss();
+                }));
+        dialog.show();
+    }
+
+    private void showFavoriteStationDialog() {
+        int lineId = FavoriteRoutePreferences.getLineId(this);
+        int selectedStation = FavoriteRoutePreferences.getStationIndex(this);
+        String[] stationNames = FavoriteRoutePreferences.getStationNames(this, lineId);
+        int[] selectedIndex = {selectedStation};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.settings_v2_favorite_station)
+                .setSingleChoiceItems(stationNames, selectedStation,
+                        (dialog, which) -> selectedIndex[0] = which)
+                .setNegativeButton(R.string.settings_v2_cancel, null)
+                .setPositiveButton(R.string.settings_v2_confirm, (dialog, which) -> {
+                    FavoriteRoutePreferences.save(this, lineId, selectedIndex[0]);
+                    renderFavoriteRoute();
+                })
+                .show();
+    }
+
+    private void renderFavoriteRoute() {
+        int lineId = FavoriteRoutePreferences.getLineId(this);
+        int stationIndex = FavoriteRoutePreferences.getStationIndex(this);
+        String lineName = FavoriteRoutePreferences.getLineNames(this)[lineId - 1];
+        String stationName = FavoriteRoutePreferences.getStationNames(this, lineId)[stationIndex];
+        favoriteRouteValue.setText(lineName);
+        favoriteStationValue.setText(stationName);
+        findViewById(R.id.favorite_route_row).setContentDescription(getString(
+                R.string.settings_v2_favorite_route_description, lineName));
+        findViewById(R.id.favorite_station_row).setContentDescription(getString(
+                R.string.settings_v2_favorite_station_description, stationName));
     }
 
     private void setupThemeOptions() {
