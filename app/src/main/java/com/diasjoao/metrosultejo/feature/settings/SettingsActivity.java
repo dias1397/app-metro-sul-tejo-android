@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,7 +20,11 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.common.util.FavoriteRoutePreferences;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.UserMessagingPlatform;
 import com.google.android.material.appbar.MaterialToolbar;
 
 public class SettingsActivity extends AppCompatActivity {
@@ -36,6 +41,8 @@ public class SettingsActivity extends AppCompatActivity {
     private TextView themeValue;
     private TextView favoriteRouteValue;
     private TextView favoriteStationValue;
+    private View privacySection;
+    private ConsentInformation consentInformation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +55,7 @@ public class SettingsActivity extends AppCompatActivity {
         setupLanguage();
         setupFavoriteRoute();
         setupThemeOptions();
+        setupPrivacyOptions();
         findViewById(R.id.about_row).setOnClickListener(v -> openAbout());
         setupOpinionActions();
 
@@ -153,6 +161,41 @@ public class SettingsActivity extends AppCompatActivity {
         renderThemeValue(preferences.getInt(THEME_KEY,
                 AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM));
         findViewById(R.id.theme_row).setOnClickListener(v -> showThemeDialog());
+    }
+
+    private void setupPrivacyOptions() {
+        privacySection = findViewById(R.id.privacy_section);
+        consentInformation = UserMessagingPlatform.getConsentInformation(this);
+        findViewById(R.id.privacy_options_row).setOnClickListener(v -> showPrivacyOptions());
+        updatePrivacyOptionsVisibility();
+
+        consentInformation.requestConsentInfoUpdate(this,
+                new ConsentRequestParameters.Builder().build(),
+                this::updatePrivacyOptionsVisibility,
+                error -> updatePrivacyOptionsVisibility());
+    }
+
+    private void updatePrivacyOptionsVisibility() {
+        if (isFinishing() || isDestroyed()) return;
+        boolean required = consentInformation.getPrivacyOptionsRequirementStatus()
+                == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
+        privacySection.setVisibility(required ? View.VISIBLE : View.GONE);
+    }
+
+    private void showPrivacyOptions() {
+        if (consentInformation.getPrivacyOptionsRequirementStatus()
+                != ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED) {
+            updatePrivacyOptionsVisibility();
+            return;
+        }
+        UserMessagingPlatform.showPrivacyOptionsForm(this, error -> {
+            if (error != null) {
+                Toast.makeText(this, R.string.privacy_options_error, Toast.LENGTH_SHORT).show();
+            } else {
+                AdsManager.notifyConsentOptionsUpdated();
+            }
+            updatePrivacyOptionsVisibility();
+        });
     }
 
     private void showThemeDialog() {

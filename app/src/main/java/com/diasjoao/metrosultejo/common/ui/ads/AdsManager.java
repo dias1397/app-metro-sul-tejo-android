@@ -31,6 +31,7 @@ public final class AdsManager {
 
     private static final Object INITIALIZATION_LOCK = new Object();
     private static final List<AdsManager> PENDING_INITIALIZATIONS = new ArrayList<>();
+    private static final List<AdsManager> ACTIVE_MANAGERS = new ArrayList<>();
     private static boolean initializationStarted;
     private static boolean initialized;
 
@@ -43,6 +44,7 @@ public final class AdsManager {
     private AdView adView;
     private boolean started;
     private boolean released;
+    private boolean activityResumed;
 
     public AdsManager(Activity activity, FrameLayout container, int adUnitIdResource,
                       Runnable onConsentChanged) {
@@ -51,6 +53,9 @@ public final class AdsManager {
         this.adUnitIdResource = adUnitIdResource;
         this.onConsentChanged = onConsentChanged;
         this.consent = UserMessagingPlatform.getConsentInformation(activity);
+        synchronized (INITIALIZATION_LOCK) {
+            ACTIVE_MANAGERS.add(this);
+        }
 
         ((MenuHost) activity).addMenuProvider(new MenuProvider() {
             @Override
@@ -93,7 +98,13 @@ public final class AdsManager {
 
         consent.requestConsentInfoUpdate(activity, new ConsentRequestParameters.Builder().build(),
                 () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity,
-                        formError -> onConsentResolved()),
+                        formError -> {
+                            if (formError != null) {
+                                onConsentResolved();
+                            } else {
+                                refreshAdsAfterConsentChange();
+                            }
+                        }),
                 requestError -> onConsentResolved());
 
         startAdsIfAllowed();
@@ -106,27 +117,50 @@ public final class AdsManager {
 
     public void showPrivacyOptions() {
         UserMessagingPlatform.showPrivacyOptionsForm(activity,
-                formError -> onConsentResolved());
+                formError -> {
+                    if (formError != null) {
+                        onConsentResolved();
+                    } else {
+                        notifyConsentOptionsUpdated();
+                    }
+                });
     }
 
     public void pause() {
+        activityResumed = false;
         if (adView != null) {
             adView.pause();
         }
     }
 
     public void resume() {
-        if (adView != null) {
+        activityResumed = true;
+        if (!consent.canRequestAds()) {
+            removeBanner();
+            adLoadStarted.set(false);
+        } else if (adView != null) {
             adView.resume();
+        } else {
+            startAdsIfAllowed();
         }
     }
 
     public void destroy() {
         released = true;
-        if (adView != null) {
-            container.removeView(adView);
-            adView.destroy();
-            adView = null;
+        synchronized (INITIALIZATION_LOCK) {
+            PENDING_INITIALIZATIONS.remove(this);
+            ACTIVE_MANAGERS.remove(this);
+        }
+        removeBanner();
+    }
+
+    public static void notifyConsentOptionsUpdated() {
+        List<AdsManager> managers;
+        synchronized (INITIALIZATION_LOCK) {
+            managers = new ArrayList<>(ACTIVE_MANAGERS);
+        }
+        for (AdsManager manager : managers) {
+            manager.activity.runOnUiThread(manager::refreshAdsAfterConsentChange);
         }
     }
 
@@ -135,7 +169,24 @@ public final class AdsManager {
             return;
         }
         onConsentChanged.run();
-        startAdsIfAllowed();
+        if (!consent.canRequestAds()) {
+            removeBanner();
+            adLoadStarted.set(false);
+        } else {
+            startAdsIfAllowed();
+        }
+    }
+
+    private void refreshAdsAfterConsentChange() {
+        if (released || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        onConsentChanged.run();
+        removeBanner();
+        adLoadStarted.set(false);
+        if (consent.canRequestAds() && activityResumed) {
+            startAdsIfAllowed();
+        }
     }
 
     private void startAdsIfAllowed() {
@@ -150,7 +201,9 @@ public final class AdsManager {
                 loadBannerOnUiThread();
                 return;
             }
-            PENDING_INITIALIZATIONS.add(this);
+            if (!PENDING_INITIALIZATIONS.contains(this)) {
+                PENDING_INITIALIZATIONS.add(this);
+            }
             if (!initializationStarted) {
                 initializationStarted = true;
                 initialize = true;
@@ -167,6 +220,10 @@ public final class AdsManager {
             if (released || activity.isFinishing() || activity.isDestroyed()) {
                 return;
             }
+            if (!consent.canRequestAds()) {
+                adLoadStarted.set(false);
+                return;
+            }
             if (container.getWidth() > 0) {
                 loadBanner();
                 return;
@@ -181,6 +238,10 @@ public final class AdsManager {
                         return;
                     }
                     container.removeOnLayoutChangeListener(this);
+                    if (!consent.canRequestAds()) {
+                        adLoadStarted.set(false);
+                        return;
+                    }
                     loadBanner();
                 }
             });
@@ -189,6 +250,10 @@ public final class AdsManager {
 
     private void loadBanner() {
         if (released || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        if (!consent.canRequestAds()) {
+            adLoadStarted.set(false);
             return;
         }
 
@@ -205,6 +270,7 @@ public final class AdsManager {
                 banner.destroy();
                 if (adView == banner) {
                     adView = null;
+                    adLoadStarted.set(false);
                 }
             }
         });
@@ -215,5 +281,14 @@ public final class AdsManager {
         container.addView(banner, params);
         adView = banner;
         banner.loadAd(new AdRequest.Builder().build());
+    }
+
+    private void removeBanner() {
+        if (adView == null) {
+            return;
+        }
+        container.removeView(adView);
+        adView.destroy();
+        adView = null;
     }
 }

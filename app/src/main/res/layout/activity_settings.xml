@@ -181,6 +181,47 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <LinearLayout
+                android:id="@+id/privacy_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/AppSectionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/settings_v2_privacy" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/AppCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:id="@+id/privacy_options_row"
+                        style="@style/SettingsActionRow">
+
+                        <ImageView
+                            style="@style/SettingsIcon"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_info" />
+
+                        <TextView
+                            style="@style/SettingsRowLabel"
+                            android:text="@string/privacy_options" />
+
+                        <ImageView
+                            style="@style/AppChevron"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
             <TextView
                 style="@style/AppSectionLabel"
                 android:layout_width="wrap_content"
