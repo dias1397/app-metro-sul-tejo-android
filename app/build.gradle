@@ -1,4 +1,5 @@
 apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
 
 def appPropertiesFile = rootProject.file("app/src/main/assets/app.properties")
 def appProperties = new Properties()
@@ -45,24 +46,27 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.activity:activity:1.13.0'
+    implementation 'androidx.activity:activity:1.13.1'
     implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
     implementation 'androidx.test:monitor:1.8.0'
 
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
     implementation 'com.github.chrisbanes:PhotoView:2.3.0'
     implementation 'com.github.AppIntro:AppIntro:5.1.0'
-    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'com.google.code.gson:gson:2.15.0'
+    implementation 'com.google.firebase:firebase-analytics'
     implementation 'com.squareup.picasso:picasso:2.71828'
-    implementation 'org.maplibre.gl:android-sdk:13.8.0'
+    implementation 'org.maplibre.gl:android-sdk:13.8.1'
 
     implementation 'org.jsoup:jsoup:1.24.1'
     implementation 'org.osmdroid:osmdroid-android:6.1.20'
+
+    implementation platform('com.google.firebase:firebase-bom:35.3.0')
 
     androidTestImplementation 'androidx.test:runner:1.7.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
