@@ -24,6 +24,7 @@ import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.ui.adapter.NewsAdapter;
 import com.diasjoao.metrosultejo.model.News;
 import com.diasjoao.metrosultejo.ui.fragment.SearchFragment;
+import com.diasjoao.metrosultejo.util.BetaVersionUtils;
 import com.diasjoao.metrosultejo.util.NetworkUtils;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
@@ -152,6 +153,8 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(MainActivity.this, MapActivity.class));
             } else if (id == R.id.nav_fares) {
                 startActivity(new Intent(MainActivity.this, TariffsActivity.class));
+            } else if (id == R.id.nav_beta) {
+                BetaVersionUtils.openBetaProgram(MainActivity.this);
             } else if (id == R.id.nav_settings) {
                 startActivity(new Intent(MainActivity.this, SettingsActivity.class));
             } else if (id == R.id.nav_about) {

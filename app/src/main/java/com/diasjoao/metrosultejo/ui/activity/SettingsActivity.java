@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.util.BetaVersionUtils;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.textview.MaterialTextView;
 
@@ -31,6 +32,7 @@ public class SettingsActivity extends AppCompatActivity {
     private MaterialTextView languageTextview;
 
     private LinearLayout rateLayout;
+    private LinearLayout betaLayout;
     private LinearLayout shareLayout;
     private LinearLayout emailLayout;
 
@@ -83,6 +85,9 @@ public class SettingsActivity extends AppCompatActivity {
 
         rateLayout = findViewById(R.id.rateLayout);
         rateLayout.setOnClickListener(view -> openPlayStoreForRating());
+
+        betaLayout = findViewById(R.id.betaLayout);
+        betaLayout.setOnClickListener(view -> BetaVersionUtils.openBetaProgram(this));
 
         shareLayout = findViewById(R.id.shareLayout);
         shareLayout.setOnClickListener(view -> shareApp());

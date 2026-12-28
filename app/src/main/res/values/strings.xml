@@ -20,6 +20,10 @@
     <string name="rate">Avalie</string>
     <string name="share">Partilhe</string>
     <string name="talkWithUs">Fale connosco</string>
+    <string name="try_beta">Descubra o novo design</string>
+    <string name="beta_nav">Novo visual</string>
+    <string name="beta_opt_in_url">https://play.google.com/apps/testing/com.diasjoao.metrosultejo</string>
+    <string name="beta_link_error">Não foi possível abrir a página da versão beta.</string>
 
     <string name="application">Aplicação</string>
     <string name="idiom">Idioma</string>
