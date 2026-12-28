@@ -226,7 +226,7 @@
     <string name="home_direction">Sentido %s</string>
 
     <string name="home_placeholder">--</string>
-    <string name="home_schedule_note">Horário programado</string>
+    <string name="home_schedule_note">Horário previsto e sujeito a alterações</string>
 
     <string name="home_a11y_in">Próximo metro dentro de %1$s, às %2$s.</string>
     <string name="home_a11y_at">Próximo metro às %1$s.</string>
