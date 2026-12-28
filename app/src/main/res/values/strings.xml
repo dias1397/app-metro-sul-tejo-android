@@ -36,6 +36,8 @@
     <string name="map_v2_station_not_available">Não foi possível abrir esta estação.</string>
     <string name="tariffs">Tarifários</string>
     <string name="news">Notícias</string>
+    <string name="news_view_all">Ver todas as notícias</string>
+    <string name="news_list_load_error">Não foi possível carregar as notícias. Verifique a ligação à internet e tente novamente.</string>
     <string name="news_detail_title">Notícia</string>
     <string name="news_detail_load_error">Não foi possível carregar esta notícia.</string>
     <string name="news_detail_image_description">Imagem da notícia</string>

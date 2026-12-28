@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -30,32 +31,27 @@ import com.diasjoao.metrosultejo.feature.lines.LinesActivity;
 import com.diasjoao.metrosultejo.feature.map.NetworkMapActivity;
 import com.diasjoao.metrosultejo.feature.news.News;
 import com.diasjoao.metrosultejo.feature.news.NewsAdapter;
+import com.diasjoao.metrosultejo.feature.news.NewsListActivity;
+import com.diasjoao.metrosultejo.feature.news.NewsRepository;
 import com.diasjoao.metrosultejo.feature.schedule.TimetableActivity;
 import com.diasjoao.metrosultejo.feature.settings.SettingsActivity;
 import com.diasjoao.metrosultejo.feature.tariffs.TariffsActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.nodes.Element;
-import org.jsoup.select.Elements;
-
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class HomeActivity extends AppCompatActivity {
 
+    private static final String TAG = "HomeActivity";
     private static final String PREFS_NAME = "settings";
     private static final String THEME_KEY = "theme_mode";
-    private static final String NEWS_URL = "https://www.mts.pt/category/noticias/";
-    private static final int MAX_NEWS = 15;
+    private static final int NEWS_PREVIEW_SIZE = 2;
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
     private final List<News> newsItems = new ArrayList<>();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -196,8 +192,9 @@ public class HomeActivity extends AppCompatActivity {
 
     private void setupNews() {
         newsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        newsAdapter = new NewsAdapter(this, newsItems);
+        newsAdapter = new NewsAdapter(this, newsItems, NEWS_PREVIEW_SIZE);
         newsRecyclerView.setAdapter(newsAdapter);
+        findViewById(R.id.news_view_all).setOnClickListener(v -> open(NewsListActivity.class));
         setNewsState(NewsState.LOADING);
     }
 
@@ -249,9 +246,9 @@ public class HomeActivity extends AppCompatActivity {
             List<News> fetched = null;
             if (NetworkUtils.isInternetAvailable(this)) {
                 try {
-                    fetched = fetchNews();
-                } catch (Exception e) {      // IOException, or a page layout change (null)
-                    e.printStackTrace();
+                    fetched = NewsRepository.fetchNews();
+                } catch (Exception exception) {
+                    Log.e(TAG, "Failed to load news", exception);
                 }
             }
 
@@ -268,27 +265,6 @@ public class HomeActivity extends AppCompatActivity {
                 }
             });
         });
-    }
-
-    private List<News> fetchNews() throws IOException {
-        List<News> list = new ArrayList<>();
-        Document doc = Jsoup.connect(NEWS_URL).get();
-
-        Element main = doc.getElementById("main");
-        Elements elements = Objects.requireNonNull(main).select("div > section > ul").first().children();
-
-        for (Element e : elements.subList(0, Math.min(elements.size(), MAX_NEWS))) {
-            News news = new News();
-            news.setTitle(e.select("a > h4.pages-news__title").text());
-            news.setUrl(e.select("a").attr("href"));
-            news.setDetails(e.select("p").text());
-            news.setDate(e.select("h6.pages-news__date").text());
-            news.setImageUrl(Objects.requireNonNull(e.selectFirst("figure.pages-news__figure"))
-                    .attr("style")
-                    .replaceAll(".*url\\(['\"]?(.*?)['\"]?\\).*", "$1"));
-            list.add(news);
-        }
-        return list;
     }
 
     /**

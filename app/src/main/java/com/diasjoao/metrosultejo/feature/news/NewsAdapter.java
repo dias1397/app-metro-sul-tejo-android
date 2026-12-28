@@ -22,10 +22,16 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
     private static final String TAG = "NewsAdapter";
     private final Context context;
     private final List<News> newsList;
+    private final int maxItems;
 
     public NewsAdapter(Context context, List<News> newsList) {
+        this(context, newsList, Integer.MAX_VALUE);
+    }
+
+    public NewsAdapter(Context context, List<News> newsList, int maxItems) {
         this.context = context;
         this.newsList = newsList;
+        this.maxItems = maxItems;
     }
 
     @NonNull
@@ -78,7 +84,7 @@ public class NewsAdapter extends RecyclerView.Adapter<NewsAdapter.NewsViewHolder
 
     @Override
     public int getItemCount() {
-        return newsList.size();
+        return Math.min(newsList.size(), maxItems);
     }
 
     public static class NewsViewHolder extends RecyclerView.ViewHolder {

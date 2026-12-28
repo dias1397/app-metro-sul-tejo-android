@@ -267,11 +267,9 @@
             <com.google.android.material.card.MaterialCardView
                 style="@style/AppCard"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
+                android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginVertical="12dp"
-                android:layout_weight="1"
-                android:minHeight="160dp">
+                android:layout_marginVertical="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -331,6 +329,27 @@
                                 android:textColor="@color/home_label" />
                         </LinearLayout>
                     </FrameLayout>
+
+                    <View style="@style/AppDivider" />
+
+                    <TextView
+                        android:id="@+id/news_view_all"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="0.05"
+                        android:minHeight="48dp"
+                        android:paddingHorizontal="18dp"
+                        android:text="@string/news_view_all"
+                        android:textAllCaps="true"
+                        android:textColor="@color/home_accent"
+                        android:textSize="@dimen/app_button_text_size"
+                        android:textStyle="bold"
+                        app:drawableEndCompat="@drawable/ic_chevron_right"
+                        app:drawableTint="@color/app_on_surface_variant" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
