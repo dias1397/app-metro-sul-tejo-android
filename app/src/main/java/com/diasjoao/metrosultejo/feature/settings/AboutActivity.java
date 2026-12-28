@@ -4,16 +4,12 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.ViewGroup;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.google.android.material.appbar.MaterialToolbar;
 
 public class AboutActivity extends AppCompatActivity {
@@ -30,21 +26,11 @@ public class AboutActivity extends AppCompatActivity {
     }
 
     private void setupWindow() {
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        int toolbarBaseHeight = toolbar.getLayoutParams().height;
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            ViewGroup.LayoutParams layoutParams = toolbar.getLayoutParams();
-            layoutParams.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(layoutParams);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-            view.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(
+                this,
+                findViewById(R.id.main),
+                findViewById(R.id.toolbar)
+        );
     }
 
     private void setupToolbar() {

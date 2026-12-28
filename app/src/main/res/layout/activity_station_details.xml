@@ -128,23 +128,22 @@
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/next_departures_button"
+                    style="@style/AppButtonPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="4dp"
+                    android:gravity="center"
+                    android:text="@string/next_departures"
+                    app:icon="@drawable/ic_clock"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:iconTint="?attr/colorOnPrimary" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/next_departures_button"
-        style="@style/AppButtonPrimary"
-        android:layout_width="match_parent"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="8dp"
-        android:gravity="center"
-        android:text="@string/next_departures"
-        app:icon="@drawable/ic_clock"
-        app:iconGravity="textStart"
-        app:iconPadding="8dp"
-        app:iconTint="?attr/colorOnPrimary" />
 
     <FrameLayout
         android:id="@+id/ad_container"

@@ -14,13 +14,10 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
 import androidx.core.text.HtmlCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
@@ -68,23 +65,11 @@ public class NewsArticleActivity extends AppCompatActivity {
     }
 
     private void setupSystemBars() {
-        MaterialToolbar toolbar = findViewById(R.id.newsDetailToolbar);
-        int toolbarBaseHeight = toolbar.getLayoutParams().height;
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.newsDetailRoot), (root, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-
-            ViewGroup.LayoutParams layoutParams = toolbar.getLayoutParams();
-            layoutParams.height = toolbarBaseHeight + systemBars.top;
-            toolbar.setLayoutParams(layoutParams);
-            toolbar.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
-
-            root.setPadding(0, 0, 0, systemBars.bottom);
-            return insets;
-        });
-
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(
+                this,
+                findViewById(R.id.newsDetailRoot),
+                findViewById(R.id.newsDetailToolbar)
+        );
     }
 
     private void setupToolbar() {

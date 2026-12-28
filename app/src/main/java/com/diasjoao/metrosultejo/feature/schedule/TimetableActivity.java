@@ -7,7 +7,6 @@ import android.text.Spanned;
 import android.text.style.StyleSpan;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.ProgressBar;
@@ -17,15 +16,12 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.common.util.FavoriteRoutePreferences;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
@@ -48,6 +44,10 @@ public class TimetableActivity extends AppCompatActivity {
             R.color.linha2, R.color.linha3, R.color.linha3
     };
 
+    private static final String STATE_SEASON_ID = "season_id";
+    private static final String STATE_DAY_ID = "day_id";
+    private static final String STATE_LINE_ID = "line_id";
+
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private int selectedSeasonId = 1;
     private int selectedDayId = 1;
@@ -69,7 +69,14 @@ public class TimetableActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_timetable);
 
-        selectedSeasonId = getIntent().getIntExtra("seasonId", 1);
+        if (savedInstanceState != null) {
+            selectedSeasonId = savedInstanceState.getInt(STATE_SEASON_ID, 1);
+            selectedDayId = savedInstanceState.getInt(STATE_DAY_ID, 1);
+            selectedLineId = savedInstanceState.getInt(STATE_LINE_ID, 1);
+        } else {
+            selectedSeasonId = getIntent().getIntExtra("seasonId", 1);
+            selectedLineId = FavoriteRoutePreferences.getLineId(this);
+        }
         initViews();
         setupWindow();
         setupToolbar();
@@ -88,19 +95,11 @@ public class TimetableActivity extends AppCompatActivity {
     }
 
     private void setupWindow() {
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        int toolbarBaseHeight = toolbar.getLayoutParams().height;
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            ViewGroup.LayoutParams params = toolbar.getLayoutParams();
-            params.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(params);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-            view.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(
+                this,
+                findViewById(R.id.main),
+                findViewById(R.id.toolbar)
+        );
     }
 
     private void setupToolbar() {
@@ -117,10 +116,9 @@ public class TimetableActivity extends AppCompatActivity {
                 getString(R.string.line_21_name), getString(R.string.line_22_name),
                 getString(R.string.line_31_name), getString(R.string.line_32_name)
         };
-        selectedLineId = FavoriteRoutePreferences.getLineId(this);
         lineDropdown.setAdapter(new ArrayAdapter<>(
                 this, android.R.layout.simple_list_item_1, lineNames));
-        lineDropdown.setText(lineNames[selectedLineId - 1], false);
+        lineDropdown.setText(lineNames[Math.max(0, Math.min(selectedLineId - 1, lineNames.length - 1))], false);
         lineDropdown.setOnItemClickListener((parent, view, position, id) -> {
             selectedLineId = position + 1;
             updateFilterSummary();
@@ -262,6 +260,14 @@ public class TimetableActivity extends AppCompatActivity {
         scheduleAdapter.submitStations(stations, getColor(LINE_COLORS[selectedLineId - 1]));
         timetable.setVisibility(View.VISIBLE);
         emptyMessage.setVisibility(View.GONE);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_SEASON_ID, selectedSeasonId);
+        outState.putInt(STATE_DAY_ID, selectedDayId);
+        outState.putInt(STATE_LINE_ID, selectedLineId);
     }
 
     @Override

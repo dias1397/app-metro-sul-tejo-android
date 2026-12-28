@@ -3,20 +3,16 @@ package com.diasjoao.metrosultejo.feature.tariffs;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
 import com.diasjoao.metrosultejo.data.tariffs.model.Tariff;
@@ -31,9 +27,19 @@ import java.util.List;
 public class TariffsActivity extends AppCompatActivity {
 
     private static final String TAG = "TariffsActivity";
+    private static final String STATE_FILTER_INDEX = "filter_index";
+    private static final TariffCategory[] FILTER_CATEGORIES = {
+            null,
+            TariffCategory.BILHETES,
+            TariffCategory.PASSES,
+            TariffCategory.COMPLEMENTOS,
+            TariffCategory.NAVEGANTE
+    };
+
     private final List<Tariff> tariffs = new ArrayList<>();
     private TariffAdapter adapter;
     private MaterialButton[] filters;
+    private int selectedFilterIndex;
     private TextView emptyState;
     private boolean loadFailed;
     private AdsManager ads;
@@ -43,6 +49,12 @@ public class TariffsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tariffs);
+
+        if (savedInstanceState != null) {
+            selectedFilterIndex = Math.max(0, Math.min(
+                    savedInstanceState.getInt(STATE_FILTER_INDEX, 0),
+                    FILTER_CATEGORIES.length - 1));
+        }
 
         setupWindow();
         loadTariffs();
@@ -54,20 +66,7 @@ public class TariffsActivity extends AppCompatActivity {
 
     private void setupWindow() {
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        final int toolbarBaseHeight = toolbar.getLayoutParams().height;
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            ViewGroup.LayoutParams layoutParams = toolbar.getLayoutParams();
-            layoutParams.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(layoutParams);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-            v.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
-
+        WindowInsetsHelper.applyEdgeToEdge(this, findViewById(R.id.main), toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
     }
 
@@ -87,6 +86,7 @@ public class TariffsActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
         recyclerView.setItemAnimator(null);
+        adapter.setCategory(FILTER_CATEGORIES[selectedFilterIndex]);
         updateEmptyState();
     }
 
@@ -99,16 +99,15 @@ public class TariffsActivity extends AppCompatActivity {
                 findViewById(R.id.filter_navegante)
         };
 
-        bindFilter(filters[0], null);
-        bindFilter(filters[1], TariffCategory.BILHETES);
-        bindFilter(filters[2], TariffCategory.PASSES);
-        bindFilter(filters[3], TariffCategory.COMPLEMENTOS);
-        bindFilter(filters[4], TariffCategory.NAVEGANTE);
-        selectFilter(filters[0]);
+        for (int i = 0; i < filters.length; i++) {
+            bindFilter(i, filters[i], FILTER_CATEGORIES[i]);
+        }
+        selectFilter(filters[selectedFilterIndex]);
     }
 
-    private void bindFilter(MaterialButton filter, TariffCategory category) {
+    private void bindFilter(int index, MaterialButton filter, TariffCategory category) {
         filter.setOnClickListener(v -> {
+            selectedFilterIndex = index;
             selectFilter(filter);
             adapter.setCategory(category);
             updateEmptyState();
@@ -165,6 +164,12 @@ public class TariffsActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (ads != null) ads.resume();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_FILTER_INDEX, selectedFilterIndex);
     }
 
     @Override

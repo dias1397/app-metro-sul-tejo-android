@@ -1,18 +1,12 @@
 package com.diasjoao.metrosultejo.common.ui.ads;
 
 import android.app.Activity;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
-import androidx.core.view.MenuHost;
-import androidx.core.view.MenuProvider;
 
-import com.diasjoao.metrosultejo.R;
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
@@ -56,26 +50,6 @@ public final class AdsManager {
         synchronized (INITIALIZATION_LOCK) {
             ACTIVE_MANAGERS.add(this);
         }
-
-        ((MenuHost) activity).addMenuProvider(new MenuProvider() {
-            @Override
-            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
-                if (isPrivacyOptionsRequired()) {
-                    menu.add(Menu.NONE, R.id.action_privacy_options, Menu.NONE,
-                                    R.string.privacy_options)
-                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-                }
-            }
-
-            @Override
-            public boolean onMenuItemSelected(@NonNull MenuItem item) {
-                if (item.getItemId() != R.id.action_privacy_options) {
-                    return false;
-                }
-                showPrivacyOptions();
-                return true;
-            }
-        });
     }
 
     private static void onAdsInitialized() {

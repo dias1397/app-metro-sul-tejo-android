@@ -3,7 +3,6 @@ package com.diasjoao.metrosultejo.feature.tariffs;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -11,12 +10,9 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.tariffs.TariffPriceFormatter;
 import com.diasjoao.metrosultejo.data.tariffs.TariffRepository;
@@ -66,20 +62,7 @@ public class TariffDetailsActivity extends AppCompatActivity {
 
     private void setupWindow() {
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        final int toolbarBaseHeight = toolbar.getLayoutParams().height;
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            ViewGroup.LayoutParams layoutParams = toolbar.getLayoutParams();
-            layoutParams.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(layoutParams);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-            view.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(this, findViewById(R.id.main), toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
     }
 

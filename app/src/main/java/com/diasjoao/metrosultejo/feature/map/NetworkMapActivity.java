@@ -24,13 +24,10 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
@@ -112,8 +109,12 @@ public class NetworkMapActivity extends AppCompatActivity {
     private LinearLayout selectedStationLines;
     private GeoJsonSource stationSource;
     private GeoJsonSource selectedStationSource;
+    private static final String STATE_LINE_FILTER = "selected_line_filter";
+    private static final String STATE_SELECTED_STATION = "selected_station_name";
+
     private StationMarker selectedStation;
     private int selectedLineFilter = -1;
+    private String pendingStationSelection;
     private boolean locationRequested;
     private MapDataManager mapDataManager;
     private AdsManager ads;
@@ -142,6 +143,13 @@ public class NetworkMapActivity extends AppCompatActivity {
         selectedStationLines = findViewById(R.id.selected_station_lines);
         mapDataManager = new MapDataManager(this);
 
+        if (savedInstanceState != null) {
+            selectedLineFilter = savedInstanceState.getInt(STATE_LINE_FILTER, -1);
+            pendingStationSelection = savedInstanceState.getString(STATE_SELECTED_STATION);
+        } else {
+            pendingStationSelection = getIntent().getStringExtra(EXTRA_STATION_NAME);
+        }
+
         setupWindow();
         setupToolbar();
         setupLineFilters();
@@ -154,19 +162,11 @@ public class NetworkMapActivity extends AppCompatActivity {
     }
 
     private void setupWindow() {
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        int toolbarBaseHeight = toolbar.getLayoutParams().height;
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
-            toolbarParams.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(toolbarParams);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-            view.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(
+                this,
+                findViewById(R.id.main),
+                findViewById(R.id.toolbar)
+        );
     }
 
     private void setupToolbar() {
@@ -252,12 +252,12 @@ public class NetworkMapActivity extends AppCompatActivity {
                         .build());
                 map.addOnMapClickListener(point -> selectStationAt(point));
                 mapStatus.setVisibility(View.GONE);
-                String initialStation = getIntent().getStringExtra(EXTRA_STATION_NAME);
-                if (initialStation != null) {
-                    String stationKey = canonicalName(initialStation);
+                if (pendingStationSelection != null) {
+                    String stationKey = canonicalName(pendingStationSelection);
                     if (stationMarkers.containsKey(stationKey)) {
                         selectStation(stationKey);
                     }
+                    pendingStationSelection = null;
                 }
                 if (locationRequested && hasLocationPermission()) enableUserLocation();
             });
@@ -719,6 +719,10 @@ public class NetworkMapActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         mapView.onSaveInstanceState(outState);
+        outState.putInt(STATE_LINE_FILTER, selectedLineFilter);
+        if (selectedStation != null) {
+            outState.putString(STATE_SELECTED_STATION, selectedStation.name);
+        }
     }
 
     @Override

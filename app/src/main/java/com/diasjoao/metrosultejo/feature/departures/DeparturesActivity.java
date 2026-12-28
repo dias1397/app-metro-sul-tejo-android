@@ -5,21 +5,17 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.common.util.DateUtils;
 import com.diasjoao.metrosultejo.data.schedule.ScheduleRepository;
@@ -129,23 +125,7 @@ public class DeparturesActivity extends AppCompatActivity {
     }
 
     private void setupWindow() {
-        final int toolbarBaseHeight = toolbar.getLayoutParams().height;   // actionBarSize in px
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-
-            // The toolbar grows to sit behind the status bar, so the blue goes edge to edge
-            ViewGroup.LayoutParams lp = toolbar.getLayoutParams();
-            lp.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(lp);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-
-            // Content only needs the bottom inset (keeps the ad above the nav bar)
-            v.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(this, findViewById(R.id.main), toolbar);
 
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
     }

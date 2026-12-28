@@ -7,7 +7,6 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -15,12 +14,9 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.res.ResourcesCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.diasjoao.metrosultejo.R;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.data.map.MapDataManager;
 import com.diasjoao.metrosultejo.feature.departures.DeparturesActivity;
@@ -118,21 +114,11 @@ public class StationDetailsActivity extends AppCompatActivity {
     }
 
     private void setupWindow() {
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        int toolbarBaseHeight = toolbar.getLayoutParams().height;
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-
-            ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
-            toolbarParams.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(toolbarParams);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-
-            view.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(
+                this,
+                findViewById(R.id.main),
+                findViewById(R.id.toolbar)
+        );
     }
 
     private void setupToolbar() {

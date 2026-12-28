@@ -13,15 +13,12 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.diasjoao.metrosultejo.R;
 import com.diasjoao.metrosultejo.common.ui.FilterChipStyler;
+import com.diasjoao.metrosultejo.common.ui.WindowInsetsHelper;
 import com.diasjoao.metrosultejo.common.ui.ads.AdsManager;
 import com.diasjoao.metrosultejo.common.util.FavoriteRoutePreferences;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -60,6 +57,8 @@ public class LinesActivity extends AppCompatActivity {
     private RecyclerView stationsList;
     private StationAdapter stationAdapter;
 
+    private static final String STATE_SELECTED_LINE = "selected_line";
+
     private int selectedLine;
     private AdsManager ads;
 
@@ -73,7 +72,7 @@ public class LinesActivity extends AppCompatActivity {
         setupWindow();
         setupToolbar();
         setupStations();
-        setupSelectors();
+        setupSelectors(savedInstanceState);
         ads = new AdsManager(this, findViewById(R.id.ad_container),
                 R.string.routes_activity_banner_ad, this::updatePrivacyItem);
         ads.start();
@@ -96,6 +95,12 @@ public class LinesActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_SELECTED_LINE, selectedLine);
+    }
+
+    @Override
     protected void onDestroy() {
         if (ads != null) ads.destroy();
         super.onDestroy();
@@ -109,21 +114,11 @@ public class LinesActivity extends AppCompatActivity {
     }
 
     private void setupWindow() {
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        int toolbarBaseHeight = toolbar.getLayoutParams().height;
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-
-            ViewGroup.LayoutParams toolbarParams = toolbar.getLayoutParams();
-            toolbarParams.height = toolbarBaseHeight + bars.top;
-            toolbar.setLayoutParams(toolbarParams);
-            toolbar.setPadding(bars.left, bars.top, bars.right, 0);
-
-            view.setPadding(0, 0, 0, bars.bottom);
-            return insets;
-        });
-        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
-                .setAppearanceLightStatusBars(false);
+        WindowInsetsHelper.applyEdgeToEdge(
+                this,
+                findViewById(R.id.main),
+                findViewById(R.id.toolbar)
+        );
     }
 
     private void setupToolbar() {
@@ -132,10 +127,15 @@ public class LinesActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
     }
 
-    private void setupSelectors() {
-        int initialLine = getIntent().hasExtra("lineId")
-                ? getIntent().getIntExtra("lineId", 0)
-                : FavoriteRoutePreferences.getLineGroupIndex(this);
+    private void setupSelectors(Bundle savedInstanceState) {
+        int initialLine;
+        if (savedInstanceState != null) {
+            initialLine = savedInstanceState.getInt(STATE_SELECTED_LINE, 0);
+        } else if (getIntent().hasExtra("lineId")) {
+            initialLine = getIntent().getIntExtra("lineId", 0);
+        } else {
+            initialLine = FavoriteRoutePreferences.getLineGroupIndex(this);
+        }
         selectedLine = Math.max(0, Math.min(initialLine, 2));
         for (int i = 0; i < LINE_BUTTON_IDS.length; i++) {
             final int lineIndex = i;
